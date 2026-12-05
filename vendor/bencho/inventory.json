@@ -1,0 +1,1002 @@
+{
+  "commit": "2702ce8f983519794a9268bb61abd8c282b66fa7",
+  "blocks": [
+    {
+      "id": "bencho-action-node",
+      "version": 1,
+      "sourceFolder": "action-node",
+      "component": "ActionNode",
+      "module": "ActionNode.tsx",
+      "name": "Action node",
+      "description": "An automation step card with its controls folded into the corner.\r",
+      "availability": [
+        "content"
+      ],
+      "category": "Navigation",
+      "kind": "utility",
+      "styles": [
+        "ActionNode.css"
+      ],
+      "properties": [
+        "| `bounce` | Bounce | `20` | 0–40 |  |\r",
+        "| `stagger` | Stagger | `55` | 0–100 | all at once, or one after another |\r",
+        "| `count` | Buttons | `4` | 2–4 |  |\r",
+        "| `corner` | Corner | `20` | 0–32 px |  |\r"
+      ],
+      "status": "imported-unverified"
+    },
+    {
+      "id": "bencho-ascii-wake",
+      "version": 1,
+      "sourceFolder": "ascii-wake",
+      "component": "AsciiWake",
+      "module": "AsciiWake.tsx",
+      "name": "ASCII wake",
+      "description": "A cube drawn in ink dots: the pointer drags a wake of characters through it that thicken under the hand and cool back to dots behind it, and a press sends a ring out.\r",
+      "availability": [
+        "content"
+      ],
+      "category": "Interactive",
+      "kind": "utility",
+      "styles": [
+        "AsciiWake.css"
+      ],
+      "properties": [
+        "| `glyphs` | Glyphs | `\"Classic\"` | `\"Classic\"`, `\"Blocks\"`, `\"Dots\"`, `\"Binary\"` |  |\r",
+        "| `reach` | Reach | `60` | 0–100 | how wide the wake is |\r",
+        "| `trail` | Trail | `1.2` | 0.2–4 s | seconds for the wake to cool |\r",
+        "| `pull` | Pull | `40` | 0–100 | how far the characters lean toward the pointer |\r",
+        "| `size` | Size | `10` | 8–20 px |  |\r"
+      ],
+      "status": "imported-unverified"
+    },
+    {
+      "id": "bencho-aspect",
+      "version": 1,
+      "sourceFolder": "aspect",
+      "component": "Aspect",
+      "module": "Aspect.tsx",
+      "name": "Aspect ratio",
+      "description": "Switch the crop between 4:3, 1:1 and 3:4, keeping the same area each time.\r",
+      "availability": [
+        "content"
+      ],
+      "category": "Media",
+      "kind": "utility",
+      "styles": [
+        "Aspect.css"
+      ],
+      "properties": [
+        "| `morph` | Morph | `50` | 0–100 | how quickly it changes shape |\r",
+        "| `corner` | Corner | `20` | 0–40 | the picture's radius |\r"
+      ],
+      "status": "imported-unverified"
+    },
+    {
+      "id": "bencho-asset-swap",
+      "version": 1,
+      "sourceFolder": "asset-swap",
+      "component": "Swap",
+      "module": "Swap.tsx",
+      "name": "Asset swap",
+      "description": "Flip the arrow to reverse the swap; tap a coin to pick another.\r",
+      "availability": [
+        "content"
+      ],
+      "category": "Interactive",
+      "kind": "utility",
+      "styles": [
+        "Swap.css"
+      ],
+      "properties": [
+        "| `assets` | Assets | `\"Crypto\"` | `\"Crypto\"`, `\"Currency\"` |  |\r",
+        "| `bounce` | Bounce | `30` | 0–100 | how far the arrow overshoots as it turns |\r",
+        "| `corner` | Corner | `20` | 0–40 px |  |\r"
+      ],
+      "status": "imported-unverified"
+    },
+    {
+      "id": "bencho-card-swap",
+      "version": 1,
+      "sourceFolder": "card-swap",
+      "component": "CardSwap",
+      "module": "CardSwap.tsx",
+      "name": "Card swap",
+      "description": "A stack of photo cards in depth: press the front card or fling it and it goes straight to the back while the rest step forward, or switch Auto on to have it swap by itself.\r",
+      "availability": [
+        "content"
+      ],
+      "category": "Interactive",
+      "kind": "utility",
+      "styles": [
+        "CardSwap.css"
+      ],
+      "properties": [
+        "| `auto` | Auto | `false` | `true` / `false` | swap by itself every few seconds |\r",
+        "| `every` | Every | `4` | 2–8 s | seconds between swaps, with Auto on |\r"
+      ],
+      "status": "imported-unverified"
+    },
+    {
+      "id": "bencho-carousel",
+      "version": 1,
+      "sourceFolder": "carousel",
+      "component": "Carousel",
+      "module": "Carousel.tsx",
+      "name": "Carousel",
+      "description": "Cards on a turntable that drift, lean under your pointer and swipe round.\r",
+      "availability": [
+        "content"
+      ],
+      "category": "Media",
+      "kind": "utility",
+      "styles": [
+        "Carousel.css"
+      ],
+      "properties": [
+        "| `orbit` | Spread | `138` | 110–150 px | how far round the ring reaches |\r",
+        "| `depth` | Depth | `100` | 0–150 | how much smaller the back gets |\r",
+        "| `corner` | Corner | `20` | 0–40 px |  |\r",
+        "| `float` | Float | `15` | 0–100 | how much they drift at rest |\r",
+        "| `sink` | Sink | `50` | 0–100 | how deep the pointer presses |\r",
+        "| `settle` | Settle | `50` | 0–100 | how quickly a throw lands |\r"
+      ],
+      "status": "imported-unverified"
+    },
+    {
+      "id": "bencho-checklist",
+      "version": 1,
+      "sourceFolder": "checklist",
+      "component": "Checklist",
+      "module": "Checklist.tsx",
+      "name": "Checklist",
+      "description": "Tick a task and the box fills, the tick draws in and the words strike out.\r",
+      "availability": [
+        "content"
+      ],
+      "category": "Forms & Controls",
+      "kind": "utility",
+      "styles": [
+        "Checklist.css"
+      ],
+      "properties": [
+        "| `corner` | Corner | `20` | 0–40 px |  |\r",
+        "| `box` | Box | `18` | 14–28 px | the checkbox |\r",
+        "| `bounce` | Bounce | `50` | 0–100 | how far the box swells past full |\r"
+      ],
+      "status": "imported-unverified"
+    },
+    {
+      "id": "bencho-context-meter",
+      "version": 1,
+      "sourceFolder": "context-meter",
+      "component": "ContextMeter",
+      "module": "ContextMeter.tsx",
+      "name": "Context meter",
+      "description": "A context window as one stacked bar, or a field of dots. Point at a kind to light it; Compact squeezes the chat down with a sound to match.\r",
+      "availability": [
+        "content"
+      ],
+      "category": "Feedback",
+      "kind": "utility",
+      "styles": [
+        "ContextMeter.css"
+      ],
+      "properties": [
+        "| `style` | Style | `\"Bar\"` | `\"Bar\"`, `\"Field\"` | one stacked bar, or a field of dots |\r",
+        "| `colour` | Colour | `\"Colour\"` | `\"Colour\"`, `\"Mono\"` |  |\r"
+      ],
+      "status": "imported-unverified"
+    },
+    {
+      "id": "bencho-dock",
+      "version": 1,
+      "sourceFolder": "dock",
+      "component": "GlassDock",
+      "module": "GlassDock.tsx",
+      "name": "Magnifying dock",
+      "description": "A dock whose icons swell toward your cursor, the nearest growing most.\r",
+      "availability": [
+        "content"
+      ],
+      "category": "Navigation",
+      "kind": "utility",
+      "styles": [
+        "GlassDock.css"
+      ],
+      "properties": [
+        "| `magnify` | Magnify | `1.32` | 1–2 × |  |\r",
+        "| `lift` | Lift | `8` | 0–22 px |  |\r",
+        "| `spread` | Reach | `2` | 0–4 | glyphs either side that feel it |\r"
+      ],
+      "status": "imported-unverified"
+    },
+    {
+      "id": "bencho-drag-ball",
+      "version": 1,
+      "sourceFolder": "drag-ball",
+      "component": "Ball",
+      "module": "Ball.tsx",
+      "name": "Dragging ball",
+      "description": "A ball you grab: it swells under the pointer and squeezes as you hold it.\r",
+      "availability": [
+        "content"
+      ],
+      "category": "Interactive",
+      "kind": "utility",
+      "styles": [
+        "Ball.css"
+      ],
+      "properties": [
+        "| `stretch` | Stretch | `36` | 0–70 | how much it deforms as it moves |\r",
+        "| `give` | Give | `50` | 10–100 | how quickly it rounds back out |\r",
+        "| `grip` | Grip | `50` | 0–100 | how hard it squeezes when held |\r",
+        "| `size` | Size | `56` | 32–84 px | the ball |\r"
+      ],
+      "status": "imported-unverified"
+    },
+    {
+      "id": "bencho-emoji-reactions",
+      "version": 1,
+      "sourceFolder": "emoji-reactions",
+      "component": "Reactions",
+      "module": "Reactions.tsx",
+      "name": "Emoji reactions",
+      "description": "Press the button and the message turns into a pill of emoji; pick one and it flies down to its reaction chip as the count rolls up.\r",
+      "availability": [
+        "content"
+      ],
+      "category": "Feedback",
+      "kind": "utility",
+      "styles": [
+        "Reactions.css"
+      ],
+      "properties": [
+        "| `magnify` | Magnify | `50` | 0–100 | how big the emoji under the pointer pops |\r",
+        "| `bounce` | Bounce | `45` | 0–100 | how springy the pill and the landings are |\r",
+        "| `set` | Set | `\"Work\"` | `\"Work\"`, `\"Classic\"`, `\"Hearts\"` |  |\r",
+        "| `corner` | Corner | `20` | 0–20 px |  |\r"
+      ],
+      "status": "imported-unverified"
+    },
+    {
+      "id": "bencho-eye-tracker",
+      "version": 1,
+      "sourceFolder": "eye-tracker",
+      "component": "Watcher",
+      "module": "Watcher.tsx",
+      "name": "Eye tracker",
+      "description": "Two eyes on a soft cube that turn to follow your cursor around the block.\r",
+      "availability": [
+        "content"
+      ],
+      "category": "Interactive",
+      "kind": "utility",
+      "styles": [
+        "Watcher.css"
+      ],
+      "properties": [
+        "| `follow` | Follow | `60` | 0–100 | how far it turns to look |\r",
+        "| `bounce` | Bounce | `30` | 0–100 | how much the turn overshoots |\r",
+        "| `shape` | Shape | `\"Cube\"` | `\"Cube\"`, `\"Pill\"`, `\"Hexagon\"` |  |\r",
+        "| `eyes` | Eyes | `\"Slant\"` | `\"Slant\"`, `\"Dots\"`, `\"Squares\"` |  |\r",
+        "| `size` | Size | `100` | 60–180 px |  |\r"
+      ],
+      "status": "imported-unverified"
+    },
+    {
+      "id": "bencho-folding-bill",
+      "version": 1,
+      "sourceFolder": "folding-bill",
+      "component": "FoldingBill",
+      "module": "FoldingBill.tsx",
+      "name": "Folding bill",
+      "description": "A bill you can grab, drag and fold; plain or with the dollar print.\r",
+      "availability": [
+        "content"
+      ],
+      "category": "Interactive",
+      "kind": "utility",
+      "styles": [
+        "FoldingBill.css"
+      ],
+      "properties": [
+        "| `print` | Print | `\"Plain\"` | `\"Plain\"`, `\"Print\"` |  |\r",
+        "| `stiffness` | Stiffness | `40` | 0–100 | silk at one end, card at the other |\r",
+        "| `settle` | Settle | `0` | 0–100 | how quickly it smooths out and comes home |\r"
+      ],
+      "status": "imported-unverified"
+    },
+    {
+      "id": "bencho-generate",
+      "version": 1,
+      "sourceFolder": "generate",
+      "component": "Generate",
+      "module": "Generate.tsx",
+      "name": "Generate",
+      "description": "Press Generate and an image resolves under glass, broad shapes first.\r",
+      "availability": [
+        "content"
+      ],
+      "category": "Feedback",
+      "kind": "utility",
+      "styles": [
+        "Generate.css"
+      ],
+      "properties": [
+        "| `pace` | Pace | `5` | 3–8 s | seconds from the press to the picture |\r",
+        "| `ripple` | Ripple | `50` | 0–100 | how liquid the surface is while it forms |\r",
+        "| `corner` | Corner | `20` | 0–40 px |  |\r"
+      ],
+      "status": "imported-unverified"
+    },
+    {
+      "id": "bencho-glass-bubble",
+      "version": 1,
+      "sourceFolder": "glass-bubble",
+      "component": "LiquidGlass",
+      "module": "LiquidGlass.tsx",
+      "name": "Glass bubble",
+      "description": "Drag a ball of glass over a photo and watch it bend the picture beneath.\r",
+      "availability": [
+        "content"
+      ],
+      "category": "Interactive",
+      "kind": "utility",
+      "styles": [
+        "LiquidGlass.css"
+      ],
+      "properties": [
+        "| `size` | Size | `180` | 100–280 px | the ball, not the picture |\r",
+        "| `bend` | Bend | `60` | 0–100 | how hard the rim bends |\r",
+        "| `fringe` | Fringe | `30` | 0–40 | how far the colours part at the edge |\r",
+        "| `corner` | Corner | `20` | 0–60 px |  |\r"
+      ],
+      "status": "imported-unverified"
+    },
+    {
+      "id": "bencho-heat-word",
+      "version": 1,
+      "sourceFolder": "heat-word",
+      "component": "HeatWord",
+      "module": "HeatWord.tsx",
+      "name": "Heat map",
+      "description": "Dots that melt into a heat map under your cursor; press for the next shape.\r",
+      "availability": [
+        "content"
+      ],
+      "category": "Interactive",
+      "kind": "utility",
+      "styles": [
+        "HeatWord.css"
+      ],
+      "properties": [
+        "| `shape` | Shape | `\"Dots\"` | `\"Dots\"`, `\"Asterisk\"`, `\"Word\"` |  |\r",
+        "| `colors` | Colors | `\"Neon\"` | `\"Neon\"`, `\"Fire\"`, `\"Sea\"`, `\"Pop\"` |  |\r",
+        "| `heat` | Heat | `60` | 0–100 | how much the cursor melts the letters |\r",
+        "| `area` | Area | `50` | 0–100 | how big the patch under the cursor is |\r",
+        "| `soft` | Softness | `40` | 0–100 | how far the heat spreads from each stroke |\r"
+      ],
+      "status": "imported-unverified"
+    },
+    {
+      "id": "bencho-huddle",
+      "version": 1,
+      "sourceFolder": "huddle",
+      "component": "Huddle",
+      "module": "Huddle.tsx",
+      "name": "Huddle",
+      "description": "A voice room with two people in it. Join and your blue orb pops in while the others shuffle up, and a sound wave plays over whoever is talking.\r",
+      "availability": [
+        "content"
+      ],
+      "category": "Interactive",
+      "kind": "utility",
+      "styles": [
+        "Huddle.css"
+      ],
+      "properties": [],
+      "status": "imported-unverified"
+    },
+    {
+      "id": "bencho-image-accordion",
+      "version": 1,
+      "sourceFolder": "image-accordion",
+      "component": "Accordion",
+      "module": "Accordion.tsx",
+      "name": "Image accordion",
+      "description": "Hover a photo and it opens while its neighbours give way around it.\r",
+      "availability": [
+        "content"
+      ],
+      "category": "Media",
+      "kind": "utility",
+      "styles": [
+        "Accordion.css"
+      ],
+      "properties": [
+        "| `open` | Open | `50` | 0–100 | how much the one you point at takes |\r",
+        "| `reach` | Reach | `35` | 0–100 | how far the swell carries into the neighbours |\r",
+        "| `bounce` | Bounce | `10` | 0–100 |  |\r",
+        "| `gap` | Gap | `8` | 0–20 px | the air between pictures — the corner follows it |\r"
+      ],
+      "status": "imported-unverified"
+    },
+    {
+      "id": "bencho-image-compare",
+      "version": 1,
+      "sourceFolder": "image-compare",
+      "component": "Compare",
+      "module": "Compare.tsx",
+      "name": "Image compare",
+      "description": "Drag the line to compare two pictures; flick it and it glides to the edge.\r",
+      "availability": [
+        "content"
+      ],
+      "category": "Media",
+      "kind": "utility",
+      "styles": [
+        "Compare.css"
+      ],
+      "properties": [
+        "| `labels` | Labels | `true` | `true` / `false` | the Before and After tags |\r",
+        "| `corner` | Corner | `20` | 0–28 px |  |\r"
+      ],
+      "status": "imported-unverified"
+    },
+    {
+      "id": "bencho-label-input",
+      "version": 1,
+      "sourceFolder": "label-input",
+      "component": "LabelInput",
+      "module": "LabelInput.tsx",
+      "name": "Label input",
+      "description": "A field whose label lifts into the top edge as you focus it.\r",
+      "availability": [
+        "content"
+      ],
+      "category": "Forms & Controls",
+      "kind": "utility",
+      "styles": [
+        "LabelInput.css"
+      ],
+      "properties": [
+        "| `field` | Field | `\"Email\"` | `\"Email\"`, `\"Password\"` |  |\r",
+        "| `corner` | Corner | `20` | 0–26 px |  |\r"
+      ],
+      "status": "imported-unverified"
+    },
+    {
+      "id": "bencho-like",
+      "version": 1,
+      "sourceFolder": "like",
+      "component": "Like",
+      "module": "Like.tsx",
+      "name": "Like",
+      "description": "Press the heart and it pops with a burst while the count rolls up a digit.\r",
+      "availability": [
+        "content"
+      ],
+      "category": "Feedback",
+      "kind": "utility",
+      "styles": [
+        "Like.css"
+      ],
+      "properties": [
+        "| `color` | Color | `\"Red\"` | `\"Red\"`, `\"Ink\"` |  |\r",
+        "| `effect` | Effect | `\"Bloom\"` | `\"Bloom\"`, `\"Firework\"` | how the like lands |\r",
+        "| `burst` | Burst | `50` | 0–100 | how far the particles fly |\r",
+        "| `corner` | Corner | `22` | 0–22 px |  |\r"
+      ],
+      "status": "imported-unverified"
+    },
+    {
+      "id": "bencho-liq-create",
+      "version": 1,
+      "sourceFolder": "liq-create",
+      "component": "Create",
+      "module": "Create.tsx",
+      "name": "Create menu",
+      "description": "Press the pill and it spreads into the create menu it was all along.\r",
+      "availability": [
+        "content"
+      ],
+      "category": "Navigation",
+      "kind": "utility",
+      "styles": [
+        "Create.css"
+      ],
+      "properties": [
+        "| `corner` | Corner | `20` | 0–40 px |  |\r"
+      ],
+      "status": "imported-unverified"
+    },
+    {
+      "id": "bencho-liq-toggle",
+      "version": 1,
+      "sourceFolder": "liq-toggle",
+      "component": "Toggle",
+      "module": "Toggle.tsx",
+      "name": "Liquid toggle",
+      "description": "A switch whose droplet stretches as it slides across the track.\r",
+      "availability": [
+        "content"
+      ],
+      "category": "Forms & Controls",
+      "kind": "utility",
+      "styles": [
+        "Toggle.css"
+      ],
+      "properties": [
+        "| `speed` | Speed | `50` | 0–100 |  |\r",
+        "| `stretch` | Stretch | `36` | 0–100 | how much it lengthens as it moves |\r"
+      ],
+      "status": "imported-unverified"
+    },
+    {
+      "id": "bencho-magnet-select",
+      "version": 1,
+      "sourceFolder": "magnet-select",
+      "component": "MagneticSelect",
+      "module": "MagneticSelect.tsx",
+      "name": "Magnetic select",
+      "description": "Press an option and it swells as the rest are pushed out of its way.\r",
+      "availability": [
+        "content"
+      ],
+      "category": "Forms & Controls",
+      "kind": "utility",
+      "styles": [
+        "MagneticSelect.css"
+      ],
+      "properties": [
+        "| `pull` | Pull | `55` | 0–100 | how hard the selected one pushes the rest away |\r",
+        "| `bounce` | Bounce | `55` | 0–100 |  |\r",
+        "| `give` | Give | `50` | 0–100 | how far a chip leans toward the cursor |\r",
+        "| `size` | Size | `\"Large\"` | `\"Small\"`, `\"Large\"` | three options, or seven |\r"
+      ],
+      "status": "imported-unverified"
+    },
+    {
+      "id": "bencho-one-time-code",
+      "version": 1,
+      "sourceFolder": "one-time-code",
+      "component": "Otp",
+      "module": "Otp.tsx",
+      "name": "One-time code",
+      "description": "Six boxes that are one field: paste, autofill and backspace all just work.\r",
+      "availability": [
+        "content"
+      ],
+      "category": "Forms & Controls",
+      "kind": "utility",
+      "styles": [
+        "Otp.css"
+      ],
+      "properties": [
+        "| `answer` | Answer | `\"Accept\"` | `\"Accept\"`, `\"Reject\"` | what a full code gets back |\r",
+        "| `length` | Length | `\"4\"` | `\"4\"`, `\"6\"` |  |\r",
+        "| `corner` | Corner | `12` | 0–22 px |  |\r"
+      ],
+      "status": "imported-unverified"
+    },
+    {
+      "id": "bencho-palette",
+      "version": 1,
+      "sourceFolder": "palette",
+      "component": "Palette",
+      "module": "Palette.tsx",
+      "name": "Palette",
+      "description": "A set of colours that go together; press for a new palette.\r",
+      "availability": [
+        "content"
+      ],
+      "category": "Forms & Controls",
+      "kind": "utility",
+      "styles": [
+        "Palette.css"
+      ],
+      "properties": [
+        "| `count` | Colours | `4` | 3–5 | how many in the set |\r",
+        "| `corner` | Corner | `14` | 0–29 px |  |\r",
+        "| `morph` | Morph | `50` | 0–100 | how quickly a colour changes |\r"
+      ],
+      "status": "imported-unverified"
+    },
+    {
+      "id": "bencho-particles",
+      "version": 1,
+      "sourceFolder": "particles",
+      "component": "Particles",
+      "module": "Particles.tsx",
+      "name": "Particles",
+      "description": "Dots scatter from your pointer and spring home; press for a shockwave.\r",
+      "availability": [
+        "content"
+      ],
+      "category": "Interactive",
+      "kind": "utility",
+      "styles": [
+        "Particles.css"
+      ],
+      "properties": [
+        "| `shape` | Shape | `\"Circle\"` | see the file | the one it opens as; a press moves to the next |\r",
+        "| `reach` | Reach | `80` | 30–160 px | how far the pointer pushes |\r",
+        "| `force` | Force | `60` | 0–100 | how hard it pushes |\r",
+        "| `grain` | Grain | `\"Fine\"` | `\"Fine\"`, `\"Coarse\"` |  |\r"
+      ],
+      "status": "imported-unverified"
+    },
+    {
+      "id": "bencho-picker",
+      "version": 1,
+      "sourceFolder": "picker",
+      "component": "Picker",
+      "module": "Picker.tsx",
+      "name": "Assignees",
+      "description": "Assign people from a list and their faces stack up in the pill.\r",
+      "availability": [
+        "content"
+      ],
+      "category": "Forms & Controls",
+      "kind": "utility",
+      "styles": [
+        "Picker.css"
+      ],
+      "properties": [
+        "| `corner` | Corner | `20` | 0–26 px |  |\r",
+        "| `stack` | Stack | `\"Row\"` | `\"Row\"`, `\"Grid\"` | a growing row, or four packed into the width of one |\r",
+        "| `overlap` | Overlap | `10` | 0–22 px | how far the faces stack over each other |\r"
+      ],
+      "status": "imported-unverified"
+    },
+    {
+      "id": "bencho-pull",
+      "version": 1,
+      "sourceFolder": "pull",
+      "component": "Balance",
+      "module": "Balance.tsx",
+      "name": "Pull to refresh",
+      "description": "Pull the card down and it stretches; let go past the line to refresh.\r",
+      "availability": [
+        "content"
+      ],
+      "category": "Feedback",
+      "kind": "utility",
+      "styles": [
+        "Balance.css"
+      ],
+      "properties": [
+        "| `corner` | Corner | `20` | 0–40 | the card, and the tabs with it |\r",
+        "| `spin` | Spin | `50` | 0–100 | how fast the ring turns while it works |\r",
+        "| `dots` | Dots | `6` | 3–10 | marks in the loading wheel |\r"
+      ],
+      "status": "imported-unverified"
+    },
+    {
+      "id": "bencho-rolling-counter",
+      "version": 1,
+      "sourceFolder": "rolling-counter",
+      "component": "Counter",
+      "module": "Counter.tsx",
+      "name": "Rolling counter",
+      "description": "A number between a minus and a plus whose digits roll like an odometer, carrying column by column: tap, hold to speed up, or drag the number and fling it.\r",
+      "availability": [
+        "content"
+      ],
+      "category": "Forms & Controls",
+      "kind": "utility",
+      "styles": [
+        "Counter.css"
+      ],
+      "properties": [
+        "| `bounce` | Bounce | `45` | 0–100 | how lively a digit lands |\r",
+        "| `stagger` | Stagger | `45` | 0–120 ms | the wait between one column and the next |\r",
+        "| `blur` | Blur | `50` | 0–100 | how much a spinning digit smears |\r",
+        "| `corner` | Corner | `16` | 0–28 px |  |\r"
+      ],
+      "status": "imported-unverified"
+    },
+    {
+      "id": "bencho-seek",
+      "version": 1,
+      "sourceFolder": "seek",
+      "component": "Seek",
+      "module": "Seek.tsx",
+      "name": "Search",
+      "description": "Press the search icon and it opens into the field as one object.\r",
+      "availability": [
+        "content"
+      ],
+      "category": "Media",
+      "kind": "utility",
+      "styles": [
+        "Seek.css"
+      ],
+      "properties": [
+        "| `corner` | Corner | `24` | 0–24 px |  |\r",
+        "| `give` | Give | `50` | 0–100 | how far it leans toward the cursor |\r",
+        "| `spring` | Spring | `20` | 0–100 | how the width settles |\r",
+        "| `width` | Width | `240` | 200–360 px | the field at rest |\r"
+      ],
+      "status": "imported-unverified"
+    },
+    {
+      "id": "bencho-signature",
+      "version": 1,
+      "sourceFolder": "signature",
+      "component": "Signature",
+      "module": "Signature.tsx",
+      "name": "Signature pad",
+      "description": "Sign it; the ink thins with speed, and Clear rewinds it stroke by stroke.\r",
+      "availability": [
+        "content"
+      ],
+      "category": "Forms & Controls",
+      "kind": "utility",
+      "styles": [
+        "Signature.css"
+      ],
+      "properties": [
+        "| `pen` | Pen | `40` | 0–100 | how heavy the nib is |\r",
+        "| `ink` | Ink | `\"Black\"` | `\"Black\"`, `\"Blue\"` |  |\r",
+        "| `smooth` | Smoothing | `50` | 0–100 | how much of the hand's wobble is taken out |\r",
+        "| `rewind` | Rewind | `50` | 0–100 | how fast Clear un-draws |\r",
+        "| `corner` | Corner | `20` | 0–28 px |  |\r"
+      ],
+      "status": "imported-unverified"
+    },
+    {
+      "id": "bencho-slide-confirm",
+      "version": 1,
+      "sourceFolder": "slide-confirm",
+      "component": "SlideConfirm",
+      "module": "SlideConfirm.tsx",
+      "name": "Slide to confirm",
+      "description": "Push the handle across; past the mark it takes over and finishes itself.\r",
+      "availability": [
+        "content"
+      ],
+      "category": "Forms & Controls",
+      "kind": "utility",
+      "styles": [
+        "SlideConfirm.css"
+      ],
+      "properties": [
+        "| `width` | Width | `280` | 220–380 px | the track's length — the handle keeps its size |\r",
+        "| `corner` | Corner | `28` | 0–28 px |  |\r",
+        "| `speed` | Speed | `50` | 0–100 | how fast it takes over once you let go |\r"
+      ],
+      "status": "imported-unverified"
+    },
+    {
+      "id": "bencho-slingshot",
+      "version": 1,
+      "sourceFolder": "slingshot",
+      "component": "Slingshot",
+      "module": "Slingshot.tsx",
+      "name": "Slingshot",
+      "description": "Pull the ball back and the band stretches, clicks and trembles at its limit; let go and it flies, bounces off the walls and comes home.\r",
+      "availability": [
+        "content"
+      ],
+      "category": "Interactive",
+      "kind": "utility",
+      "styles": [
+        "Slingshot.css"
+      ],
+      "properties": [
+        "| `power` | Power | `100` | 50–160 % | how hard the band throws |\r",
+        "| `bounce` | Bounce | `30` | 0–100 | how lively the ball comes off the walls |\r"
+      ],
+      "status": "imported-unverified"
+    },
+    {
+      "id": "bencho-sound",
+      "version": 1,
+      "sourceFolder": "sound",
+      "component": "Sound",
+      "module": "Sound.tsx",
+      "name": "Now playing",
+      "description": "A now-playing bar that opens into a full player and folds back as one.\r",
+      "availability": [
+        "content"
+      ],
+      "category": "Media",
+      "kind": "utility",
+      "styles": [
+        "Sound.css"
+      ],
+      "properties": [
+        "| `corner` | Corner | `16` | 0–36 | the sleeve, and the box around it |\r",
+        "| `morph` | Morph | `50` | 0–100 | how quickly it opens |\r"
+      ],
+      "status": "imported-unverified"
+    },
+    {
+      "id": "bencho-stacked-bars",
+      "version": 1,
+      "sourceFolder": "stacked-bars",
+      "component": "StackedBars",
+      "module": "StackedBars.tsx",
+      "name": "Stacked bars",
+      "description": "A month of visits as stacked bars; run along them and one day is ringed while a tooltip glides beside it, and Day / Week regrows the bars.\r",
+      "availability": [
+        "content"
+      ],
+      "category": "Feedback",
+      "kind": "utility",
+      "styles": [
+        "StackedBars.css"
+      ],
+      "properties": [
+        "| `colour` | Colour | `\"Colour\"` | `\"Mono\"`, `\"Colour\"` |  |\r",
+        "| `bars` | Bars | `20` | 12–30 | how many days or weeks the chart shows |\r",
+        "| `gap` | Gap | `6` | 2–6 px | the air between bars; it gives way before a bar gets thinner than 3px |\r"
+      ],
+      "status": "imported-unverified"
+    },
+    {
+      "id": "bencho-step-player",
+      "version": 1,
+      "sourceFolder": "step-player",
+      "component": "StepPlayer",
+      "module": "StepPlayer.tsx",
+      "name": "Step player",
+      "description": "Press play and each step fills as a bar, then eases on to the next dot.\r",
+      "availability": [
+        "content"
+      ],
+      "category": "Media",
+      "kind": "utility",
+      "styles": [
+        "StepPlayer.css"
+      ],
+      "properties": [
+        "| `wake` | Wake | `100` | 0–100 | how far back the ripple runs |\r",
+        "| `pace` | Pace | `3` | 1–6 s | seconds a step takes to fill |\r",
+        "| `steps` | Steps | `5` | 3–8 |  |\r"
+      ],
+      "status": "imported-unverified"
+    },
+    {
+      "id": "bencho-tilt",
+      "version": 1,
+      "sourceFolder": "tilt",
+      "component": "Tilt",
+      "module": "Tilt.tsx",
+      "name": "Tilt card",
+      "description": "A photo card that sinks under your pointer instead of rising to meet it.\r",
+      "availability": [
+        "content"
+      ],
+      "category": "Interactive",
+      "kind": "utility",
+      "styles": [
+        "Tilt.css"
+      ],
+      "properties": [
+        "| `tilt` | Tilt | `10` | 0–20 | how far it turns under you |\r",
+        "| `shade` | Shade | `60` | 0–100 | how deep the dent reads |\r",
+        "| `corner` | Corner | `20` | 0–40 | the card's radius |\r"
+      ],
+      "status": "imported-unverified"
+    },
+    {
+      "id": "bencho-time-scrubber",
+      "version": 1,
+      "sourceFolder": "time-scrubber",
+      "component": "Scrub",
+      "module": "Scrub.tsx",
+      "name": "Time scrubber",
+      "description": "Drag the ruler to set a time; fling it and it coasts to the nearest step.\r",
+      "availability": [
+        "content"
+      ],
+      "category": "Media",
+      "kind": "utility",
+      "styles": [
+        "Scrub.css"
+      ],
+      "properties": [
+        "| `step` | Step | `\"15\"` | `\"5\"`, `\"15\"`, `\"30\"` | what it settles on, in minutes |\r",
+        "| `momentum` | Momentum | `50` | 0–100 | how far a fling carries |\r",
+        "| `format` | Format | `\"12h\"` | `\"12h\"`, `\"24h\"` |  |\r",
+        "| `corner` | Corner | `20` | 0–32 px |  |\r"
+      ],
+      "status": "imported-unverified"
+    },
+    {
+      "id": "bencho-toast-stack",
+      "version": 1,
+      "sourceFolder": "toast-stack",
+      "component": "ToastStack",
+      "module": "ToastStack.tsx",
+      "name": "Toast stack",
+      "description": "Three toasts stacked at the edge, the two behind peeking out above the front one; point at them and they spring apart into a list.\r",
+      "availability": [
+        "content"
+      ],
+      "category": "Feedback",
+      "kind": "utility",
+      "styles": [
+        "ToastStack.css"
+      ],
+      "properties": [
+        "| `peek` | Peek | `14` | 6–24 px | how much of each tucked toast shows |\r",
+        "| `gap` | Gap | `10` | 4–20 px | the space between toasts once fanned out |\r",
+        "| `corner` | Corner | `20` | 0–32 px |  |\r"
+      ],
+      "status": "imported-unverified"
+    },
+    {
+      "id": "bencho-todo-tower",
+      "version": 1,
+      "sourceFolder": "todo-tower",
+      "component": "Tower",
+      "module": "Tower.tsx",
+      "name": "Todo tower",
+      "description": "A to-do list stacked like bricks; take one out and the rest come down.\r",
+      "availability": [
+        "content"
+      ],
+      "category": "Interactive",
+      "kind": "utility",
+      "styles": [
+        "Tower.css"
+      ],
+      "properties": [
+        "| `gravity` | Gravity | `50` | 0–100 | how hard it falls |\r",
+        "| `count` | Todos | `6` | 3–8 |  |\r",
+        "| `slip` | Slip | `45` | 0–100 | how crooked it stacks, and how far a card skates |\r"
+      ],
+      "status": "imported-unverified"
+    },
+    {
+      "id": "bencho-voice-note",
+      "version": 1,
+      "sourceFolder": "voice-note",
+      "component": "VoiceNote",
+      "module": "VoiceNote.tsx",
+      "name": "Voice note",
+      "description": "Hold to record a waveform, slide left to bin it, let go to play it back.\r",
+      "availability": [
+        "content"
+      ],
+      "category": "Media",
+      "kind": "utility",
+      "styles": [
+        "VoiceNote.css"
+      ],
+      "properties": [
+        "| `bars` | Bars | `28` | 12–48 | how many bars the wave is drawn with |\r",
+        "| `gain` | Sensitivity | `60` | 0–100 | how tall a given level draws |\r",
+        "| `bounce` | Bounce | `40` | 0–100 | how far the pill overshoots as it opens |\r",
+        "| `corner` | Corner | `28` | 0–28 px |  |\r"
+      ],
+      "status": "imported-unverified"
+    },
+    {
+      "id": "bencho-wake-slider",
+      "version": 1,
+      "sourceFolder": "wake-slider",
+      "component": "WakeSlider",
+      "module": "WakeSlider.tsx",
+      "name": "Wake slider",
+      "description": "A range made of thin bars with no thumb; drag fast and the bars you sweep past spring up in a wake behind the hand.\r",
+      "availability": [
+        "content"
+      ],
+      "category": "Forms & Controls",
+      "kind": "utility",
+      "styles": [
+        "WakeSlider.css"
+      ],
+      "properties": [
+        "| `bars` | Bars | `36` | 12–64 | how many bars make the track |\r",
+        "| `wake` | Wake | `60` | 0–100 | how high the bars rise behind a fast drag |\r"
+      ],
+      "status": "imported-unverified"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 import { Modal, Empty } from "./ui";
 import { errorText, field } from "./utils";
-import { lazy, Suspense, useState, type FormEvent } from "react";
+import { lazy, Suspense, useState, useRef, useEffect, type FormEvent } from "react";
 import { useAuthActions } from "@convex-dev/auth/react";
 import { useConvexAuth, useMutation, useQuery } from "convex/react";
 import {
@@ -146,7 +146,7 @@ function Workspace() {
     setError("");
     try {
       const f = new FormData(e.currentTarget);
-      const id = await createSite({ name: field(f, "name") });
+      const id = await createSite({ name: field(f, "name"), projectType: field(f,"projectType") === "store" ? "store" : "content" });
       setCreate(false);
       setSite(id);
     } catch (err) {
@@ -516,6 +516,10 @@ function Workspace() {
       {create && (
         <Modal title="Create website" onClose={() => setCreate(false)}>
           <form onSubmit={createWebsite}>
+            <fieldset className="project-type-options"><legend>What are you building?</legend>
+              <label><input type="radio" name="projectType" value="content" defaultChecked /><strong>Content Site</strong><span>For landing pages, business sites, portfolios and blogs.</span></label>
+              <label><input type="radio" name="projectType" value="store" /><strong>Online Store</strong><span>For sites that sell products.</span></label>
+            </fieldset>
             <label>
               Website name
               <input
@@ -602,6 +606,8 @@ function Workspace() {
   );
 }
 function PublicSite() {
+  const dispose = useRef<()=>void>(()=>{});
+  useEffect(()=>()=>dispose.current(),[]);
   const path = window.location.pathname.split("/");
   const site = useQuery(api.workspace.publicSite, { slug: path[2] });
   if (site === undefined)
@@ -627,7 +633,8 @@ function PublicSite() {
     <iframe
       title={site.name}
       className="public-frame"
-      sandbox="allow-forms allow-popups allow-top-navigation-by-user-activation"
+      sandbox="allow-same-origin allow-scripts allow-forms allow-popups allow-top-navigation-by-user-activation"
+      onLoad={async e=>{const doc=e.currentTarget.contentDocument;dispose.current();if(doc){const {mountContentDocument}=await import('./contentBlocks');if(doc.defaultView && doc.body.isConnected)dispose.current=mountContentDocument(doc);}}}
       srcDoc={documentHtml(
         page,
         site.name,
@@ -636,6 +643,7 @@ function PublicSite() {
           pages.map((p) => [p.id, `/s/${path[2]}/${encodeURIComponent(p.id)}`]),
         ),
         "_top",
+        true,
       )}
     />
   );

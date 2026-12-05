@@ -8,6 +8,7 @@ import {
   type PreviewSession,
 } from "./storefront/commerce";
 import { mountPreviewCommerce } from "./storefront/previewRuntime";
+import { mountContentDocument } from "./contentBlocks";
 
 export function SitePreview({
   pages,
@@ -68,7 +69,7 @@ export function SitePreview({
             ref={frame}
             title="Website page preview"
             style={{ width, maxWidth: "none" }}
-            sandbox="allow-same-origin allow-forms allow-popups"
+            sandbox="allow-same-origin allow-scripts allow-forms allow-popups"
             srcDoc={documentHtml(
               page,
               page.name,
@@ -76,10 +77,14 @@ export function SitePreview({
               Object.fromEntries(
                 pages.map((p) => [p.id, `#monz-preview:${p.id}`]),
               ),
+              "_self",
+              true,
             )}
             onLoad={() => {
               const doc = frame.current?.contentDocument;
               cleanup.current();
+              const disposeBlocks=doc ? mountContentDocument(doc) : ()=>{};
+              cleanup.current=disposeBlocks;
               if (doc && catalog) {
                 const key = `monz-preview:${sessionScope(previewScope, catalog)}`;
                 let stored: string | null = null;
@@ -91,7 +96,7 @@ export function SitePreview({
                 const state =
                   sessions.current.get(key) ||
                   restoreSession(stored, previewScope, catalog);
-                cleanup.current = mountPreviewCommerce(
+                const disposeCommerce = mountPreviewCommerce(
                   doc,
                   catalog,
                   state,
@@ -104,6 +109,7 @@ export function SitePreview({
                     }
                   },
                 );
+                cleanup.current=()=>{disposeCommerce();disposeBlocks();};
               }
               doc?.addEventListener("click", (e) => {
                 const a = (e.target as Element).closest("a");

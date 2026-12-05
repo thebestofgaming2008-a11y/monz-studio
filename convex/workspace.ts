@@ -337,7 +337,7 @@ export const dashboard = query({
   },
 });
 export const createSite = mutation({
-  args: { name: v.string() },
+  args: { name: v.string(), projectType: v.optional(v.union(v.literal("content"), v.literal("store"))) },
   returns: v.id("sites"),
   handler: async (ctx, a) => {
     const u = await owner(ctx);
@@ -360,6 +360,7 @@ export const createSite = mutation({
         "-" +
         crypto.randomUUID().slice(0, 8);
     return await ctx.db.insert("sites", {
+      projectType: a.projectType ?? "store",
       owner: u,
       name,
       slug,

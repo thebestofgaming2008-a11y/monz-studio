@@ -46,6 +46,7 @@ export function duplicateSection(component: Component): Component | undefined {
     }
     if (attrs["data-section-id"])
       attrs["data-section-id"] = `section-${crypto.randomUUID()}`;
+    if(attrs["data-block-instance"])attrs["data-block-instance"]=crypto.randomUUID();
     c.setAttributes(attrs);
   });
   visit(clone, (c) => {

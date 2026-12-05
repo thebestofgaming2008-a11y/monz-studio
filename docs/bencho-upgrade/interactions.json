@@ -1,0 +1,29 @@
+{
+  "results": [
+    {
+      "touch": false,
+      "checks": [
+        "standalone module rendering",
+        "editable input",
+        "switch state",
+        "keyboard comparison",
+        "keyboard confirmation",
+        "toast dismiss"
+      ],
+      "passed": true
+    },
+    {
+      "touch": true,
+      "checks": [
+        "standalone module rendering",
+        "editable input",
+        "switch state",
+        "keyboard comparison",
+        "keyboard confirmation",
+        "toast dismiss"
+      ],
+      "passed": true
+    }
+  ],
+  "errors": []
+}

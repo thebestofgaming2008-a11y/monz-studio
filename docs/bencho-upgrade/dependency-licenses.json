@@ -1,0 +1,128 @@
+[
+  {
+    "name": "react",
+    "version": "19.3.1",
+    "license": "MIT",
+    "source": {
+      "type": "git",
+      "url": "https://github.com/react/react.git",
+      "directory": "packages/react"
+    },
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "react-dom",
+    "version": "19.3.1",
+    "license": "MIT",
+    "source": {
+      "type": "git",
+      "url": "https://github.com/react/react.git",
+      "directory": "packages/react-dom"
+    },
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "scheduler",
+    "version": "0.28.0",
+    "license": "MIT",
+    "source": {
+      "type": "git",
+      "url": "https://github.com/react/react.git",
+      "directory": "packages/scheduler"
+    },
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "framer-motion",
+    "version": "15.0.1",
+    "license": "MIT",
+    "source": "https://github.com/motiondivision/motion/",
+    "notices": [
+      "LICENSE.md"
+    ]
+  },
+  {
+    "name": "motion-dom",
+    "version": "15.0.1",
+    "license": "MIT",
+    "source": "https://github.com/motiondivision/motion",
+    "notices": [
+      "LICENSE.md"
+    ]
+  },
+  {
+    "name": "motion-utils",
+    "version": "15.0.0",
+    "license": "MIT",
+    "source": "https://github.com/motiondivision/motion",
+    "notices": [
+      "LICENSE.md"
+    ]
+  },
+  {
+    "name": "lucide-react",
+    "version": "1.68.0",
+    "license": "ISC",
+    "source": {
+      "type": "git",
+      "url": "https://github.com/lucide-icons/lucide.git",
+      "directory": "packages/lucide-react"
+    },
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "liquid-gooey",
+    "version": "0.2.2",
+    "license": "MIT",
+    "source": {
+      "type": "git",
+      "url": "git+https://github.com/Jakubantalik/Libraries.dev.git",
+      "directory": "packages/liquid-gooey"
+    },
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "three",
+    "version": "0.187.0",
+    "license": "MIT",
+    "source": {
+      "type": "git",
+      "url": "https://github.com/mrdoob/three.js"
+    },
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@outpacelabs/avatars",
+    "version": "0.6.0",
+    "license": "MIT",
+    "source": {
+      "type": "git",
+      "url": "https://github.com/outpacelabs/avatars.git",
+      "directory": "packages/avatars"
+    },
+    "notices": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "@phosphor-icons/react",
+    "version": "2.1.10",
+    "license": "MIT",
+    "source": "phosphor-icons/react",
+    "notices": [
+      "LICENSE"
+    ]
+  }
+]

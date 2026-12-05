@@ -51,7 +51,8 @@ import { SitePreview } from "./SitePreview";
 import { deduplicateStyles } from "./themeModel";
 import { PageComposer } from "./PageComposer";
 import { SectionOutline } from "./SectionOutline";
-import { SectionCatalog } from "./SectionPicker";
+import { ContentLibrary, BlockSettings, registerContentBlocks } from "./contentBlocks";
+import "./contentEditor.css";
 import { publicationIssues } from "./publication";
 import { InspectorFields } from "./InspectorFields";
 
@@ -287,6 +288,7 @@ function EditorLoaded({
   onBack: () => void;
 }) {
   const [mobilePanel, setMobilePanel] = useState("Canvas");
+  const [exporting,setExporting]=useState(false);
   const [themeBusy, setThemeBusy] = useState(false);
   const [previewPages, setPreviewPages] = useState<ExportPage[]>([]);
   const [themeEditor, setThemeEditor] = useState<GEditor | null>(null);
@@ -435,13 +437,16 @@ function EditorLoaded({
           { id: "Mobile", name: "Mobile", width: "390px", widthMedia: "767px" },
         ],
       },
-      plugins: [basic, forms],
+      plugins: [basic, forms, registerContentBlocks],
       pluginsOpts: { [String(basic)]: { flexGrid: true } },
       assetManager: { upload: false, autoAdd: true },
       parser: { optionsHtml: { allowScripts: false, allowUnsafeAttr: false } },
       projectData: cleanProject(JSON.parse(site.project)) as object,
     });
     edRef.current = ed;
+    ed.on('log:error',(event:unknown)=>{
+      if(event && typeof event==='object' && 'target' in event){const target=(event as Event).target as HTMLElement|null;console.error('Editor resource failed',{type:(event as Event).type,tag:target?.tagName,url:target?.getAttribute?.('src') || target?.getAttribute?.('href')});}
+    });
     configure(ed);
     const refreshPages = () => {
       setPages(
@@ -561,6 +566,13 @@ function EditorLoaded({
   async function zip() {
     const z = new JSZip();
     const ps = exportPages();
+    const hasContentBlocks=ps.some(p=>p.html.includes('data-content-block'));
+    if(hasContentBlocks){
+      const response=await fetch('/content-runtime/manifest.json');
+      if(!response.ok)throw new Error('Content runtime is unavailable. Rebuild before exporting.');
+      const files=await response.json() as string[];
+      for(let offset=0;offset<files.length;offset+=8)await Promise.all(files.slice(offset,offset+8).map(async path=>{const asset=await fetch('/'+path);if(!asset.ok)throw new Error('Missing export dependency: '+path);z.file(path,await asset.blob());}));
+    }
     const issues = publicationIssues(ps);
     if (issues.length) throw new Error(issues.join(" "));
     const themeAssets = new Set(
@@ -587,7 +599,7 @@ function EditorLoaded({
               i === 0 ? "index.html" : `${page.id}.html`,
             ]),
           ),
-        ),
+        ).replace('</body>',hasContentBlocks?'<script type="module" src="content-runtime/index.js"></script></body>':'</body>'),
       ),
     );
     z.file(
@@ -807,9 +819,9 @@ function EditorLoaded({
           })}
         </div>
         <div className="toolbar-end">
-          <button title="Browse themes" onClick={() => setDialog("themes")}>
+          {site.projectType!=='content'&&<button title="Browse themes" onClick={() => setDialog("themes")}>
             <Palette size={15} /> Themes
-          </button>
+          </button>}
           <button
             onClick={() =>
               download(
@@ -821,8 +833,8 @@ function EditorLoaded({
           >
             <Download size={15} /> Project
           </button>
-          <button onClick={() => void zip()}>
-            <Download size={15} /> HTML ZIP
+          <button disabled={exporting} onClick={() => {setExporting(true);void zip().catch(e=>setError(errorText(e))).finally(()=>setExporting(false));}}>
+            <Download size={15} /> {exporting?'Exporting…':'HTML ZIP'}
           </button>
           <button onClick={() => setDialog("import")}>
             <Upload size={15} /> Import
@@ -878,14 +890,16 @@ function EditorLoaded({
             )}
           </div>
           <div className="left-content">
-            {left === "Themes" && (
+            {left === "Themes" && site.projectType==='content' && <div className="panel-title"><h3>Page appearance</h3><p>Select an element and use Style to change typography, spacing and surfaces. Content blocks keep their own styles separate from the editor.</p></div>}
+            {left === "Themes" && site.projectType!=='content' && (
               <ThemePanel
                 editor={themeEditor}
                 openLibrary={() => setDialog("themes")}
               />
             )}
             <div hidden={left !== "Insert"}>
-              <SectionCatalog
+              <ContentLibrary
+                projectType={site.projectType ?? "store"}
                 editor={themeEditor}
                 onInserted={() => {
                   setLeft("Layers");
@@ -1186,7 +1200,8 @@ function EditorLoaded({
             )}
           </div>
           <div className="inspector-content">
-            {["Content", "Layout", "Visibility"].includes(right) && (
+            {right === "Content" && <BlockSettings selected={selected} />}
+            {["Content", "Layout", "Visibility"].includes(right) && !(right === "Content" && selected?.getAttributes()["data-content-block"]) && (
               <InspectorFields
                 editor={themeEditor}
                 selected={selected}
@@ -1455,6 +1470,7 @@ function EditorLoaded({
       {dialog === "create-page" && themeEditor && (
         <PageComposer
           editor={themeEditor}
+          projectType={site.projectType ?? 'store'}
           onClose={() => setDialog("")}
           onCreated={() => {
             setDialog("");

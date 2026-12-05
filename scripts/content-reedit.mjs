@@ -1,0 +1,4 @@
+import{chromium}from'playwright-core';import{writeFile}from'node:fs/promises';
+const browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true});const page=await browser.newPage();await page.goto('http://127.0.0.1:4173/scripts/content-qa.html');
+await page.evaluate(async()=>{const {mountContentBlock}=await import('/src/contentBlocks.tsx');const host=document.createElement('div');host.id='reedit-fixture';document.body.append(host);const saved=JSON.parse(JSON.stringify({_text:{'Action needed':'First edit','First edit':'Second edit'}}));await mountContentBlock(host,'bencho-toast-stack',saved);});
+await page.locator('#reedit-fixture').getByText('Second edit',{exact:true}).waitFor();await writeFile('../outputs/content-qa/reedit.json',JSON.stringify({serializedLabelReedit:true}));await browser.close();console.log('Repeated label edits after serialization: passed');

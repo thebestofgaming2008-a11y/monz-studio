@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite --host 127.0.0.1",
     "typecheck": "tsc -b",
-    "build": "npm run typecheck && vite build",
+    "build": "npm run typecheck && node scripts/content-license-audit.mjs && node scripts/build-content-runtime.mjs && vite build",
     "lint": "npm run typecheck && eslint .  --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
     "preview": "vite preview",
     "backend": "convex dev",
@@ -33,16 +33,21 @@
     "@fontsource/barlow": "5.3.0",
     "@fontsource/barlow-condensed": "5.3.0",
     "@fontsource/prata": "5.3.0",
+    "@outpacelabs/avatars": "^0.6.0",
+    "@phosphor-icons/react": "^2.1.10",
     "convex": "^1.44.0",
     "convex-helpers": "^0.1.133",
     "dompurify": "^3.4.17",
+    "framer-motion": "^15.0.1",
     "grapesjs": "^0.23.9",
     "grapesjs-blocks-basic": "^1.0.2",
     "grapesjs-plugin-forms": "^2.0.6",
     "jszip": "^3.10.2",
+    "liquid-gooey": "^0.2.2",
     "lucide-react": "^1.68.0",
     "react": "^19.2.8",
-    "react-dom": "^19.2.8"
+    "react-dom": "^19.2.8",
+    "three": "^0.187.0"
   },
   "devDependencies": {
     "@convex-dev/eslint-plugin": "^5.0.0",

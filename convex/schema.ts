@@ -14,6 +14,7 @@ export default defineSchema({
     email: v.string(),
   }).index("by_key", ["key"]),
   sites: defineTable({
+    projectType: v.optional(v.union(v.literal("content"), v.literal("store"))),
     owner: v.id("users"),
     name: v.string(),
     slug: v.string(),

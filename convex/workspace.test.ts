@@ -43,6 +43,16 @@ async function setup() {
   };
 }
 describe("Private workspace and publishing", () => {
+  it('persists both project types and keeps legacy creation compatible',async()=>{
+    const {one,two}=await setup();
+    for(const projectType of ['content','store'] as const){
+      const id=await one.mutation(api.workspace.createSite,{name:'Isolated type test',projectType});
+      expect((await one.query(api.workspace.getSite,{id}))?.projectType).toBe(projectType);
+      await expect(two.query(api.workspace.getSite,{id})).rejects.toThrow();
+    }
+    const id=await one.mutation(api.workspace.createSite,{name:'Legacy caller'});
+    expect((await one.query(api.workspace.getSite,{id}))?.projectType).toBe('store');
+  });
   it("rejects revoked sessions and a forged owner identity paired with another user's session", async () => {
     const { t, one, userA, sessionA, sessionB } = await setup();
     const id = await one.mutation(api.workspace.createSite, {

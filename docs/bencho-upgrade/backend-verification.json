@@ -1,0 +1,10 @@
+{
+  "deployment": "dev/monz (fortunate-gopher-373)",
+  "backupZipIntegrity": "passed",
+  "backupSha256": "d1f5ee8dd94e6e2d39b608a779f7bf61c8734f9d418454ac50593fa3a6887092",
+  "existingProjectsUnchanged": 1,
+  "projectTypesPersisted": true,
+  "unauthenticatedDraftReadRejected": true,
+  "publishedOnlyQuery": true,
+  "browserPublicationIsolation": "Published corner 8 retained after saved draft corner changed to 24; observed in browser DOM."
+}

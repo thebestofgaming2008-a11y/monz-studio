@@ -25,3 +25,7 @@ dist-ssr
 
 .qa-session.json
 qa-create.mjs
+
+# Rebuilt by scripts/build-content-runtime.mjs
+public/content-runtime/
+vendor/qa-baseline/

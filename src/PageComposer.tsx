@@ -12,10 +12,12 @@ export function PageComposer({
   editor,
   onClose,
   onCreated,
+  projectType = 'store',
 }: {
   editor: Editor;
   onClose: () => void;
   onCreated: () => void;
+  projectType?: 'content'|'store';
 }) {
   const [type, setType] = useState<PageType | "campaign">("content");
   const [name, setName] = useState("");
@@ -82,7 +84,7 @@ export function PageComposer({
               value={type}
               onChange={(e) => setType(e.target.value as typeof type)}
             >
-              {pageTypes.map((p) => (
+              {pageTypes.filter(p=>projectType!=='content'||!['product','collection','cart','search','shipping','returns'].includes(p)).map((p) => (
                 <option key={p} value={p}>
                   {pageNames[p]}
                 </option>
@@ -106,7 +108,7 @@ export function PageComposer({
               onChange={(e) => setTemplate(e.target.value)}
             >
               <option value="blank">Guided blank page</option>
-              {[...storefrontThemes, ...legacyThemes]
+              {(projectType==='content'?[]:[...storefrontThemes, ...legacyThemes])
                 .filter((theme) => type !== "campaign" || storefrontThemes.some((entry) => entry.id === theme.id))
                 .map((t) => (
                   <option key={t.id} value={t.id}>

@@ -1,0 +1,9 @@
+import {chromium} from 'playwright-core';
+const browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true});const page=await browser.newPage({reducedMotion:'reduce'});page.on('pageerror',console.log);
+await page.goto('http://127.0.0.1:4173/scripts/content-qa.html');await page.waitForFunction(()=>window.contentQA);
+for(const id of ['bencho-ascii-wake','bencho-drag-ball']){
+await page.evaluate(id=>window.contentQA.insert(id),id);await page.waitForTimeout(1000);await page.evaluate(()=>window.contentQA.roundTrip());await page.waitForTimeout(300);await page.evaluate(()=>window.contentQA.preview());const iframe=page.locator('iframe[title="Published output"]');await iframe.scrollIntoViewIfNeeded();await page.waitForTimeout(3000);
+console.log(id,await page.frameLocator('iframe[title="Published output"]').locator('[data-content-block]').evaluate(el=>({html:el.shadowRoot.innerHTML.slice(-1500),canvas:[...el.shadowRoot.querySelectorAll('canvas')].map(c=>({width:c.width,height:c.height,box:c.getBoundingClientRect().toJSON(),styles:{opacity:getComputedStyle(c).opacity,visibility:getComputedStyle(c).visibility,display:getComputedStyle(c).display},parent:c.parentElement.getBoundingClientRect().toJSON(),color:getComputedStyle(c).color,pixels:c.getContext('2d')?Array.from(c.getContext('2d').getImageData(0,0,c.width,c.height).data).filter((v,i)=>i%4===3&&v>0).length:0}))})));
+console.log(await page.frameLocator('iframe[title="Published output"]').locator('[data-content-block]').evaluate(e=>{const c=e.shadowRoot.querySelector('canvas');return c?JSON.stringify({rect:c.getBoundingClientRect(),display:getComputedStyle(c).display,visibility:getComputedStyle(c).visibility,opacity:getComputedStyle(c).opacity,host:e.getBoundingClientRect()}):'no canvas';}));
+await iframe.screenshot({path:`../outputs/content-qa/diagnose-${id}.png`});}
+await browser.close();
