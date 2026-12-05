@@ -1,0 +1,11 @@
+{
+  "package": "font-awesome",
+  "version": "4.7.0",
+  "sourceUrl": "https://registry.npmjs.org/font-awesome/-/font-awesome-4.7.0.tgz",
+  "fontLicense": "SIL OFL 1.1",
+  "codeLicense": "MIT",
+  "licenseUrl": "https://fontawesome.com/v4/license/",
+  "reviewedAt": "2026-11-10",
+  "usedIn": "GrapesJS editor only; replaces its existing external CDN dependency. Not used in storefront themes.",
+  "modified": false
+}

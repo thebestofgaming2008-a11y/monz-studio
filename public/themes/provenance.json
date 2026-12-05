@@ -1,0 +1,183 @@
+{
+  "assets": [
+    {
+      "path": "/themes/atelier-0.svg",
+      "type": "image/svg+xml",
+      "origin": "Original Monz SVG composition created in this implementation",
+      "sourceUrl": null,
+      "licenseName": "Original project artwork; no third-party material",
+      "licenseUrl": null,
+      "licenseVersion": null,
+      "attribution": "Monz",
+      "reviewedAt": "2026-11-10",
+      "usedIn": [
+        "atelier"
+      ]
+    },
+    {
+      "path": "/themes/atelier-1.svg",
+      "type": "image/svg+xml",
+      "origin": "Original Monz SVG composition created in this implementation",
+      "sourceUrl": null,
+      "licenseName": "Original project artwork; no third-party material",
+      "licenseUrl": null,
+      "licenseVersion": null,
+      "attribution": "Monz",
+      "reviewedAt": "2026-11-10",
+      "usedIn": [
+        "atelier"
+      ]
+    },
+    {
+      "path": "/themes/atelier-2.svg",
+      "type": "image/svg+xml",
+      "origin": "Original Monz SVG composition created in this implementation",
+      "sourceUrl": null,
+      "licenseName": "Original project artwork; no third-party material",
+      "licenseUrl": null,
+      "licenseVersion": null,
+      "attribution": "Monz",
+      "reviewedAt": "2026-11-10",
+      "usedIn": [
+        "atelier"
+      ]
+    },
+    {
+      "path": "/themes/field-supply-0.svg",
+      "type": "image/svg+xml",
+      "origin": "Original Monz SVG composition created in this implementation",
+      "sourceUrl": null,
+      "licenseName": "Original project artwork; no third-party material",
+      "licenseUrl": null,
+      "licenseVersion": null,
+      "attribution": "Monz",
+      "reviewedAt": "2026-11-10",
+      "usedIn": [
+        "field-supply"
+      ]
+    },
+    {
+      "path": "/themes/field-supply-1.svg",
+      "type": "image/svg+xml",
+      "origin": "Original Monz SVG composition created in this implementation",
+      "sourceUrl": null,
+      "licenseName": "Original project artwork; no third-party material",
+      "licenseUrl": null,
+      "licenseVersion": null,
+      "attribution": "Monz",
+      "reviewedAt": "2026-11-10",
+      "usedIn": [
+        "field-supply"
+      ]
+    },
+    {
+      "path": "/themes/field-supply-2.svg",
+      "type": "image/svg+xml",
+      "origin": "Original Monz SVG composition created in this implementation",
+      "sourceUrl": null,
+      "licenseName": "Original project artwork; no third-party material",
+      "licenseUrl": null,
+      "licenseVersion": null,
+      "attribution": "Monz",
+      "reviewedAt": "2026-11-10",
+      "usedIn": [
+        "field-supply"
+      ]
+    },
+    {
+      "path": "/themes/good-goods-0.svg",
+      "type": "image/svg+xml",
+      "origin": "Original Monz SVG composition created in this implementation",
+      "sourceUrl": null,
+      "licenseName": "Original project artwork; no third-party material",
+      "licenseUrl": null,
+      "licenseVersion": null,
+      "attribution": "Monz",
+      "reviewedAt": "2026-11-10",
+      "usedIn": [
+        "good-goods"
+      ]
+    },
+    {
+      "path": "/themes/good-goods-1.svg",
+      "type": "image/svg+xml",
+      "origin": "Original Monz SVG composition created in this implementation",
+      "sourceUrl": null,
+      "licenseName": "Original project artwork; no third-party material",
+      "licenseUrl": null,
+      "licenseVersion": null,
+      "attribution": "Monz",
+      "reviewedAt": "2026-11-10",
+      "usedIn": [
+        "good-goods"
+      ]
+    },
+    {
+      "path": "/themes/good-goods-2.svg",
+      "type": "image/svg+xml",
+      "origin": "Original Monz SVG composition created in this implementation",
+      "sourceUrl": null,
+      "licenseName": "Original project artwork; no third-party material",
+      "licenseUrl": null,
+      "licenseVersion": null,
+      "attribution": "Monz",
+      "reviewedAt": "2026-11-10",
+      "usedIn": [
+        "good-goods"
+      ]
+    },
+    {
+      "path": "/themes/sunday-market-0.svg",
+      "type": "image/svg+xml",
+      "origin": "Original Monz SVG composition created in this implementation",
+      "sourceUrl": null,
+      "licenseName": "Original project artwork; no third-party material",
+      "licenseUrl": null,
+      "licenseVersion": null,
+      "attribution": "Monz",
+      "reviewedAt": "2026-11-10",
+      "usedIn": [
+        "sunday-market"
+      ]
+    },
+    {
+      "path": "/themes/sunday-market-1.svg",
+      "type": "image/svg+xml",
+      "origin": "Original Monz SVG composition created in this implementation",
+      "sourceUrl": null,
+      "licenseName": "Original project artwork; no third-party material",
+      "licenseUrl": null,
+      "licenseVersion": null,
+      "attribution": "Monz",
+      "reviewedAt": "2026-11-10",
+      "usedIn": [
+        "sunday-market"
+      ]
+    },
+    {
+      "path": "/themes/sunday-market-2.svg",
+      "type": "image/svg+xml",
+      "origin": "Original Monz SVG composition created in this implementation",
+      "sourceUrl": null,
+      "licenseName": "Original project artwork; no third-party material",
+      "licenseUrl": null,
+      "licenseVersion": null,
+      "attribution": "Monz",
+      "reviewedAt": "2026-11-10",
+      "usedIn": [
+        "sunday-market"
+      ]
+    }
+  ],
+  "fonts": {
+    "families": [
+      "Arial",
+      "Georgia",
+      "Verdana",
+      "Trebuchet MS",
+      "Courier New"
+    ],
+    "source": "System font stacks only. No font binaries redistributed or remotely requested."
+  },
+  "thirdPartyAssets": []
+}

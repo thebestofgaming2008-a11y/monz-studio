@@ -1,0 +1,253 @@
+.modal:has(.theme-library) {
+  width: 1500px;
+  padding: 24px;
+}
+.theme-library {
+  min-width: 0;
+}
+.theme-lead {
+  font-size: 20px;
+  max-width: 700px;
+}
+.theme-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  margin: 28px 0;
+}
+.theme-tile {
+  border: 1px solid #e4e7ef;
+  border-radius: 14px;
+  overflow: hidden;
+}
+.theme-cover {
+  border: 0;
+  border-radius: 0;
+  width: 100%;
+  height: 320px;
+  padding: 28px;
+  display: block;
+  text-align: left;
+}
+.cover-brand {
+  display: block;
+  font-size: 17px;
+  font-weight: bold;
+  margin-bottom: 24px;
+}
+.cover-composition {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  align-items: center;
+  font-size: clamp(20px, 2.5vw, 38px);
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+}
+.cover-composition img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+.cover-composition small {
+  display: block;
+  font:
+    11px/1.5 Arial,
+    sans-serif;
+  letter-spacing: 0;
+  margin-top: 20px;
+}
+.cover-atelier img {
+  border-radius: 50% 50% 0 0;
+}
+.cover-good-goods .cover-composition {
+  grid-template-columns: 1.3fr 1fr;
+  font-weight: 700;
+}
+.cover-good-goods img {
+  border-radius: 50%;
+  height: 200px;
+}
+.cover-field-supply .cover-composition {
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.cover-field-supply img {
+  height: 170px;
+}
+.cover-sunday-market img {
+  border-radius: 50% 50% 20px 20px;
+  transform: rotate(3deg);
+}
+.theme-tile-info {
+  padding: 24px;
+}
+.theme-tile-info > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+}
+.theme-tile-info h3 {
+  margin: 0;
+}
+.theme-tile-info small {
+  font-size: 11px;
+  color: #536049;
+}
+.theme-tile-info p {
+  font-size: 14px;
+  margin: 12px 0;
+}
+.theme-controls {
+  display: flex;
+  align-items: end;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.theme-controls label {
+  margin: 0;
+  font-size: 12px;
+  display: grid;
+  gap: 5px;
+}
+.theme-controls select {
+  min-width: 110px;
+}
+.theme-preview-viewport {
+  background: #e8eaf0;
+  border-radius: 8px;
+  overflow: auto;
+  padding: 16px;
+  max-height: 70vh;
+}
+.theme-preview-viewport iframe {
+  height: 720px;
+  border: 0;
+  display: block;
+  margin: auto;
+  background: white;
+}
+.theme-confirm {
+  padding: 24px;
+  background: #edf2ff;
+  border-radius: 10px;
+  margin: 16px 0;
+}
+.theme-source {
+  padding: 16px 0;
+}
+.theme-source summary {
+  cursor: pointer;
+}
+.theme-settings {
+  padding: 16px;
+}
+.theme-settings label {
+  font-size: 12px;
+}
+.theme-settings h3 {
+  margin: 20px 0 12px;
+}
+.theme-settings input[type="color"] {
+  height: 38px;
+  width: 100%;
+  padding: 3px;
+}
+.theme-token-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.theme-color-control {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+.theme-color-control input[type="color"] {
+  width: 30px;
+  flex-shrink: 0;
+}
+.theme-color-control input:not([type="color"]) {
+  width: 100%;
+  min-width: 0;
+  padding: 8px 4px;
+  font-size: 11px;
+}
+.theme-section-row {
+  border-bottom: 1px solid #e4e7ef;
+  padding: 12px 0;
+}
+.theme-section-row > div {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.theme-section-row button {
+  font-size: 12px;
+  padding: 6px;
+  min-height: 32px;
+}
+.theme-section-row strong {
+  font-size: 12px;
+  display: block;
+  margin-bottom: 8px;
+}
+.theme-warning {
+  font-size: 12px;
+  color: #873813;
+  padding: 12px;
+  background: #fff4df;
+  border-radius: 8px;
+}
+.theme-settings textarea {
+  min-height: 70px;
+}
+.theme-panel-tabs {
+  display: flex;
+  gap: 6px;
+  padding-bottom: 16px;
+}
+.theme-panel-tabs button {
+  font-size: 12px;
+}
+.theme-settings .theme-edit-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+@media (max-width: 760px) {
+  .overlay:has(.theme-library) {
+    padding: 8px;
+  }
+  .theme-preview-viewport {
+    padding: 8px;
+  }
+  .theme-grid {
+    grid-template-columns: 1fr;
+  }
+  .theme-cover {
+    height: 280px;
+    padding: 20px;
+  }
+  .cover-composition {
+    font-size: 28px;
+  }
+  .cover-composition img {
+    height: 190px;
+  }
+  .theme-controls {
+    align-items: stretch;
+  }
+  .theme-controls label {
+    flex: 1;
+  }
+  .modal:has(.theme-library) {
+    padding: 12px;
+  }
+  .theme-tile-info > div {
+    flex-wrap: wrap;
+  }
+}
