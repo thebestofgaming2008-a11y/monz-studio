@@ -26,7 +26,7 @@ export function SitePreview({
   previewScope?: string;
 }) {
   const [id, setId] = useState(initialId),
-    [width, setWidth] = useState(1024);
+    [width, setWidth] = useState(0);
   const frame = useRef<HTMLIFrameElement>(null);
   const cleanup = useRef<() => void>(() => {});
   const sessions = useRef(new Map<string, PreviewSession>());
@@ -58,6 +58,7 @@ export function SitePreview({
               value={width}
               onChange={(e) => setWidth(Number(e.target.value))}
             >
+              <option value={0}>Fit window</option>
               {[1440, 1024, 768, 390, 320].map((w) => (
                 <option key={w}>{w}</option>
               ))}
@@ -68,7 +69,7 @@ export function SitePreview({
           <iframe
             ref={frame}
             title="Website page preview"
-            style={{ width, maxWidth: "none" }}
+            style={{ width: width || "100%", maxWidth: width ? "none" : "100%" }}
             sandbox="allow-same-origin allow-scripts allow-forms allow-popups"
             srcDoc={documentHtml(
               page,

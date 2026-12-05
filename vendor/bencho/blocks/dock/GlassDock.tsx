@@ -31,14 +31,26 @@ export function GlassDock({
   lift = 8,
   /* the name that appears over whatever is under the cursor */
   labels = true,
+  items = DOCK,
+  value,
+  onValueChange,
+  persistentLabels = false,
+  navigationLabel = "Dock",
 }: {
   magnify?: number;
   spread?: number;
   lift?: number;
   labels?: boolean;
+  items?: Item[];
+  value?: string;
+  onValueChange?: (key: string) => void;
+  persistentLabels?: boolean;
+  navigationLabel?: string;
 }) {
   const [hover, setHover] = useState<number | null>(null);
-  const [active, setActive] = useState(DOCK[0].key);
+  const [internalActive, setInternalActive] = useState(items[0].key);
+  const active = value ?? internalActive;
+  const setActive = (key:string) => {setInternalActive(key);onValueChange?.(key);};
 
   /* ── THE BAR READS THE POINTER, THE ITEMS DO NOT ─────────
      Each item used to carry its own onMouseEnter, which fails
@@ -96,7 +108,7 @@ export function GlassDock({
   return (
     <nav
       className="gdock"
-      aria-label="Dock"
+      aria-label={navigationLabel}
       ref={bar}
       /* ── CAPTURE PHASE, and no pointer capture ───────────
          Two different things with confusingly similar names.
@@ -142,9 +154,7 @@ export function GlassDock({
           const i = at(e.clientX);
           if (i !== null) {
             chose.current = true;
-            if (DOCK[i].key !== active) {
-              setActive(DOCK[i].key);
-            }
+            setActive(items[i].key);
           }
         }
         down.current = false;
@@ -153,7 +163,7 @@ export function GlassDock({
       onPointerCancelCapture={() => { down.current = false; to(null); }}
       onPointerLeave={() => { if (!down.current) to(null); }}
     >
-      {DOCK.map(({ key, label, Icon }, i) => {
+      {items.map(({ key, label, Icon }, i) => {
         const d = hover === null ? 99 : Math.abs(i - hover);
         /* A raised cosine over the reach, rather than the three
            hand-picked steps this used to carry. Those could not
@@ -195,10 +205,11 @@ export function GlassDock({
               <Icon size={20} strokeWidth={2} />
             </span>
             <span className="gdock-dot" data-on={active === key} />
+            {persistentLabels && <span className="gdock-caption">{label}</span>}
           </button>
         );
       })}
-      {labels && <DockTip bar={bar} at={hover} />}
+      {labels && <DockTip bar={bar} at={hover} items={items} />}
     </nav>
   );
 }
@@ -211,7 +222,7 @@ export function GlassDock({
    last word while it fades, so leaving the dock does not empty it
    mid-fade. Its place is read off the item it sits over, centre to
    centre, since a magnified dock does not lay out evenly. */
-function DockTip({ bar, at }: { bar: React.RefObject<HTMLElement | null>; at: number | null }) {
+function DockTip({ bar, at, items }: { bar: React.RefObject<HTMLElement | null>; at: number | null; items: Item[] }) {
   const [last, setLast] = useState(0);
   const [place, setPlace] = useState<{ x: number; w: number } | null>(null);
   const word = useRef<HTMLSpanElement>(null);
@@ -243,7 +254,7 @@ function DockTip({ bar, at }: { bar: React.RefObject<HTMLElement | null>; at: nu
       data-ready={ready || undefined}
       style={place ? { width: place.w, transform: `translateX(${place.x}px)` } : undefined}
     >
-      <span ref={word}>{DOCK[last].label}</span>
+      <span ref={word}>{items[last]?.label}</span>
     </span>
   );
 }

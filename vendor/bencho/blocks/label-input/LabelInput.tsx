@@ -37,19 +37,29 @@ export function LabelInput({
      keyboard down. Off by default — a real field wants its
      keyboard — and the bench turns it on for its feed */
   showcase = false,
+  value: controlledValue,
+  onValueChange,
+  label: customLabel,
+  inputType,
 }: {
   field?: string;
   corner?: number;
   showcase?: boolean;
+  value?: string;
+  onValueChange?: (value:string)=>void;
+  label?: string;
+  inputType?: "text" | "search" | "email";
 } = {}) {
   const r = clamp(corner, 0, H / 2);
   const secret = field === "Password";
-  const label = secret ? "Password" : "Email";
+  const label = customLabel ?? (secret ? "Password" : "Email");
   const id = `lbi-${useId().replace(/:/g, "")}`;
 
   const [focus, setFocus] = useState(false);
   const [quiet] = useState(() => showcase && typeof window !== "undefined" && window.matchMedia("(pointer: coarse)").matches);
-  const [value, setValue] = useState("");
+  const [internalValue, setInternalValue] = useState("");
+  const value = controlledValue ?? internalValue;
+  const setValue=(next:string)=>{setInternalValue(next);onValueChange?.(next);};
   const [show, setShow] = useState(false);
   const [flip, setFlip] = useState(0);
   const input = useRef<HTMLInputElement | null>(null);
@@ -64,7 +74,7 @@ export function LabelInput({
   /* a different kind of field starts empty — an email left in
      a password box would be shown in the clear */
   useEffect(() => {
-    setValue("");
+    setInternalValue("");
     setShow(false);
   }, [field]);
 
@@ -133,7 +143,7 @@ export function LabelInput({
              rather than by the type — named so Safari takes it for
              a search, and marked off for the managers that read
              their own attribute. A real use keeps the real types. */
-          type={showcase ? "text" : secret && !show ? "password" : secret ? "text" : "email"}
+          type={inputType ?? (showcase ? "text" : secret && !show ? "password" : secret ? "text" : "email")}
           name={showcase ? "search-preview" : undefined}
           data-1p-ignore={showcase || undefined}
           data-lpignore={showcase ? "true" : undefined}

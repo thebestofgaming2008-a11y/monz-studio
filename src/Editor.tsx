@@ -53,6 +53,8 @@ import { PageComposer } from "./PageComposer";
 import { SectionOutline } from "./SectionOutline";
 import { ContentLibrary, BlockSettings, registerContentBlocks } from "./contentBlocks";
 import "./contentEditor.css";
+import { BuilderDock } from './BuilderControls';
+import './builderWorkspace.css';
 import { publicationIssues } from "./publication";
 import { InspectorFields } from "./InspectorFields";
 
@@ -818,7 +820,7 @@ function EditorLoaded({
             );
           })}
         </div>
-        <div className="toolbar-end">
+        <details className="builder-more"><summary>More <ChevronRight size={14}/></summary><div className="toolbar-end">
           {site.projectType!=='content'&&<button title="Browse themes" onClick={() => setDialog("themes")}>
             <Palette size={15} /> Themes
           </button>}
@@ -839,21 +841,12 @@ function EditorLoaded({
           <button onClick={() => setDialog("import")}>
             <Upload size={15} /> Import
           </button>
-        </div>
+        </div></details>
       </div>
-      <nav className="mobile-editor-nav">
-        {["Insert", "Canvas", "Properties"].map((p) => (
-          <button
-            key={p}
-            className={mobilePanel === p ? "selected" : ""}
-            onClick={() => setMobilePanel(p)}
-          >
-            {p}
-          </button>
-        ))}
-      </nav>
+      <BuilderDock value={mobilePanel==='Insert'?left:mobilePanel} onChange={target=>{if(target==='Canvas'||target==='Properties')setMobilePanel(target);else{setLeft(target);setMobilePanel('Insert');}}}/>
       <div className="editor-workspace" data-mobile={mobilePanel}>
         <aside className="editor-left">
+          <div className="workspace-panel-heading"><strong>{left==='Insert'?'Block library':left==='Layers'?'Page outline':left==='Themes'?'Appearance':left}</strong><button aria-label="Close panel" onClick={()=>setMobilePanel('Canvas')}><X size={18}/></button></div>
           <div className="editor-nav">
             {["Pages", "Layers", "Insert", "Themes", "Assets", "History"].map(
               (t) => (
@@ -904,6 +897,7 @@ function EditorLoaded({
                 onInserted={() => {
                   setLeft("Layers");
                   setRight("Content");
+                  setMobilePanel("Canvas");
                 }}
               />
               <details>
@@ -1176,12 +1170,14 @@ function EditorLoaded({
         </aside>
         <main className="canvas-region">
           <div className="canvas-label">
-            {device} <span>·</span> {pages.find((p) => p.id === pageId)?.name}
-            <span>·</span>Double-click text to edit
+            <span>{pages.find((p) => p.id === pageId)?.name} <span> / </span> {device}</span>
+            <button onClick={()=>{setLeft('Insert');setMobilePanel('Insert');}}><Plus size={15}/> Add block</button>
+            {selected && <button onClick={()=>setMobilePanel('Properties')}><Settings2 size={15}/> Edit {selectedName}</button>}
           </div>
           <div ref={host} className="grapes-host" />
         </main>
         <aside className="editor-right">
+          <div className="workspace-panel-heading"><strong>Element settings</strong><button aria-label="Close settings" onClick={()=>setMobilePanel('Canvas')}><X size={18}/></button></div>
           <div className="selection-heading">
             <span>SELECTED ELEMENT</span>
             <strong>{selectedName}</strong>
@@ -1622,3 +1618,4 @@ function EditorLoaded({
     </div>
   );
 }
+

@@ -18,3 +18,9 @@ for(const folder of (await readdir('vendor/bencho/blocks',{withFileTypes:true}))
  await writeFile(path,text);
 }
 console.log('Replaced excluded photo paths with four original local SVG studies.');
+// Reapply controlled editor bindings after importing the pinned upstream source.
+const dockSource=await readFile('vendor/bencho/blocks/dock/GlassDock.tsx','utf8');
+if(!dockSource.includes('navigationLabel')){
+ const {execFileSync}=await import('node:child_process');
+ execFileSync('git',['apply','--ignore-whitespace','scripts/bencho-editor-controls.patch']);
+}

@@ -16,6 +16,7 @@ import type { Editor, Component } from "grapesjs";
 import inventory from "../vendor/bencho/inventory.json";
 import tokens from "../vendor/bencho/tokens.css?raw";
 import { Modal } from "./ui";
+import {BuilderSearch} from './BuilderControls';
 
 const modules = import.meta.glob("../vendor/bencho/blocks/*/*.tsx");
 const styles = import.meta.glob("../vendor/bencho/blocks/*/*.css", {
@@ -518,14 +519,8 @@ export function ContentLibrary({
     );
   return (
     <div className="content-library">
-      <h3>Content library</h3>
-      <p>Small details. Better pages.</p>
-      <input
-        aria-label="Find a block"
-        placeholder="Find a block…"
-        value={query}
-        onChange={(e) => setQuery(e.target.value)}
-      />
+      <div className="library-heading"><span>BUILD SOMETHING GOOD</span><h3>Add to your page</h3><p>Browse, try it out, make it yours.</p></div>
+      <BuilderSearch value={query} onChange={setQuery}/>
       <select
         aria-label="Block category"
         value={category}
