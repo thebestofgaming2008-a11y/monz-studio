@@ -520,7 +520,7 @@ export function ContentLibrary({
     );
   return (
     <div className="content-library">
-      <div className="library-heading"><span>CONTENT LIBRARY</span><h3>Make it yours.</h3><p>Try a component. Tune the details. Add it to your page.</p></div>
+      <div className="library-heading"><h3>Blocks</h3></div>
       <BuilderSearch value={query} onChange={setQuery}/>
       <select
         aria-label="Block category"
@@ -538,7 +538,7 @@ export function ContentLibrary({
           <option key={x}>{x}</option>
         ))}
       </select>
-      <p>{entries.length} blocks · Select one to try it</p>
+      <p>{entries.length} blocks</p>
       <div className="catalog-list">
         {entries.map((b) => (
           <article key={b.id}>
@@ -567,7 +567,7 @@ export function ContentLibrary({
             {capabilityNotes[selected]&&<p className="muted">{capabilityNotes[selected]}</p>}
             <div className="component-playground"><LiveBlock key={selected} id={selected} settings={JSON.stringify(previewProps)} /></div>
             <div className="preview-settings">
-              <h3>Make it fit</h3>
+              <h3>Settings</h3>
               {blockFields(selected).map(f=><label key={f.name}>{f.label}{f.options.length ? <select value={scalar(previewProps[f.name]??f.defaultValue)} onChange={e=>setPreviewProps(p=>({...p,[f.name]:e.target.value}))}>{f.options.map(x=><option key={x}>{x}</option>)}</select> : typeof f.defaultValue==='boolean' ? <BuilderToggle label={f.label} checked={Boolean(previewProps[f.name]??f.defaultValue)} onChange={v=>setPreviewProps(p=>({...p,[f.name]:v}))}/> : <input type={f.numeric?'number':'text'} min={f.min} max={f.max} value={scalar(previewProps[f.name]??f.defaultValue)} onChange={e=>setPreviewProps(p=>({...p,[f.name]:f.numeric?Math.min(f.max??Infinity,Math.max(f.min??-Infinity,Number(e.target.value))):e.target.value}))}/>}</label>)}
             </div>
             <p className="muted">

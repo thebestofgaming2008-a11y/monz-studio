@@ -53,7 +53,7 @@ import { PageComposer } from "./PageComposer";
 import { SectionOutline } from "./SectionOutline";
 import { ContentLibrary, BlockSettings, registerContentBlocks } from "./contentBlocks";
 import "./contentEditor.css";
-import { BuilderDock } from './BuilderControls';
+
 import './builderWorkspace.css';
 import { publicationIssues } from "./publication";
 import { InspectorFields } from "./InspectorFields";
@@ -843,10 +843,9 @@ function EditorLoaded({
           </button>
         </div></details>
       </div>
-      <BuilderDock value={mobilePanel==='Insert'?left:mobilePanel} onChange={target=>{if(target==='Canvas'||target==='Properties')setMobilePanel(target);else{setLeft(target);setMobilePanel('Insert');}}}/>
+      <nav className="mobile-editor-nav" aria-label="Editor panels">{['Insert','Canvas','Properties'].map(p=><button key={p} className={mobilePanel===p?'selected':''} aria-pressed={mobilePanel===p} onClick={()=>setMobilePanel(p)}>{p==='Insert'?'Pages & blocks':p}</button>)}</nav>
       <div className="editor-workspace" data-mobile={mobilePanel} data-panel={left}>
         <aside className="editor-left">
-          <div className="workspace-panel-heading"><strong>{left==='Insert'?'Block library':left==='Layers'?'Page outline':left==='Themes'?'Appearance':left}</strong><button aria-label="Close panel" onClick={()=>setMobilePanel('Canvas')}><X size={18}/></button></div>
           <div className="editor-nav">
             {["Pages", "Layers", "Insert", "Themes", "Assets", "History"].map(
               (t) => (
@@ -1177,7 +1176,6 @@ function EditorLoaded({
           <div ref={host} className="grapes-host" />
         </main>
         <aside className="editor-right">
-          <div className="workspace-panel-heading"><strong>Element settings</strong><button aria-label="Close settings" onClick={()=>setMobilePanel('Canvas')}><X size={18}/></button></div>
           <div className="selection-heading">
             <span>SELECTED ELEMENT</span>
             <strong>{selectedName}</strong>

@@ -1,4 +1,4 @@
-import {WorkspaceDock,BuilderSearch} from './BuilderControls';
+import {BuilderSearch} from './BuilderControls';
 import { Modal, Empty } from "./ui";
 import { errorText, field } from "./utils";
 import { lazy, Suspense, useState, useRef, useEffect, type FormEvent } from "react";
@@ -191,7 +191,7 @@ function Workspace() {
           <span>M</span> Monz Studio
         </a>
         <p className="eyebrow">WORKSPACE</p>
-        <WorkspaceDock value={tab} onChange={value=>{setTab(value);setFilter('');setError('');}}/>
+        <nav aria-label="Workspace navigation">{tabs.map(t=><button key={t.id} className={tab===t.id?'active':''} onClick={()=>{setTab(t.id);setFilter('');setError('');}}><t.icon size={18}/>{t.label}</button>)}</nav>
         <div className="sidebar-bottom">
           <div className="environment">
             <i /> Development

@@ -6,7 +6,7 @@ import "./index.css";
 import "./workspaceRefresh.css";
 import App from "./App.tsx";
 
-document.documentElement.dataset.theme = "light";
+document.documentElement.dataset.theme = 'dark';
 
 const convex = new ConvexReactClient(import.meta.env.VITE_CONVEX_URL as string);
 
