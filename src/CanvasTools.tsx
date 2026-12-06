@@ -1,0 +1,316 @@
+import { useEffect, useState } from "react";
+import type { Editor } from "grapesjs";
+import { Grid2X2, Hand, MousePointer2, Scan, Minus, Plus } from "lucide-react";
+import "./designCanvas.css";
+const formats = [
+  { id: "Desktop", label: "Desktop", width: 1200, x: 0 },
+  { id: "Tablet", label: "Tablet", width: 820, x: 1280 },
+  { id: "Mobile", label: "Phone", width: 390, x: 2180 },
+];
+export function CanvasTools({
+  editor,
+  onDevice,
+}: {
+  editor: Editor | null;
+  onDevice: (id: string) => void;
+}) {
+  const fitAll = () => {
+    if (!editor || editor.Canvas.getElement().clientWidth === 0) return;
+    const canvas = editor.Canvas;
+    canvas.fitViewport({
+      gap: 32,
+      ignoreHeight: true,
+      zoom: Math.min(
+        100,
+        ((canvas.getElement().clientWidth - 64) / 2570) * 100,
+      ),
+    });
+    requestAnimationFrame(() => {
+      const first = canvas.getElement().querySelector(".gjs-frame-wrapper");
+      if (!first) return;
+      const r = first.getBoundingClientRect(),
+        area = canvas.getElement().getBoundingClientRect(),
+        c = canvas.getCoords();
+      canvas.setCoords(
+        c.x + area.left + 32 - r.left,
+        c.y + area.top + 48 - r.top,
+      );
+    });
+  };
+  const [zoom, setZoom] = useState(100),
+    [grid, setGrid] = useState(false),
+    [pan, setPan] = useState(false),
+    [active, setActive] = useState("Desktop");
+  const [measure, setMeasure] = useState("");
+  useEffect(() => {
+    if (!editor) return;
+    const canvas = editor.Canvas;
+    let disposed = false;
+    let scheduled = 0;
+    const build = () => {
+      const main = editor.Pages.getSelected()?.getMainFrame();
+      if (!main) return;
+      editor.UndoManager.skip(() => {
+        main.set(
+          { width: 1200, height: 900, x: 0, y: 48 },
+          { noUndo: true, noCount: true },
+        );
+
+        for (const format of formats.slice(1))
+          if (
+            !canvas.getFrames().find((f) => f.get("monzFormat") === format.id)
+          )
+            canvas.addFrame(
+              {
+                refFrame: main,
+                monzFormat: format.id,
+                skipFromStorage: true,
+                width: format.width,
+                height: 900,
+                x: format.x,
+                y: 48,
+              },
+              { noUndo: true, noCount: true },
+            );
+      });
+      scheduled = requestAnimationFrame(() => {
+        if (!disposed)
+          canvas.fitViewport({
+            gap: 32,
+            ignoreHeight: true,
+            zoom: Math.min(
+              100,
+              ((canvas.getElement().clientWidth - 64) / 2570) * 100,
+            ),
+          });
+        requestAnimationFrame(() => {
+          const first = canvas.getElement().querySelector(".gjs-frame-wrapper");
+          if (!first) return;
+          const r = first.getBoundingClientRect(),
+            area = canvas.getElement().getBoundingClientRect(),
+            c = canvas.getCoords();
+          canvas.setCoords(
+            c.x + area.left + 32 - r.left,
+            c.y + area.top + 48 - r.top,
+          );
+          if (
+            window.matchMedia("(max-width:600px)").matches &&
+            canvas.getElement().clientWidth > 0
+          ) {
+            const phone = canvas.getFrames()[2];
+            if (phone) {
+              editor.getModel().setCurrentFrame(phone.view);
+              editor.setDevice("Mobile");
+              canvas.fitViewport({
+                frame: phone,
+                gap: 16,
+                ignoreHeight: true,
+                zoom: (z) => Math.min(z, 100),
+              });
+              setActive("Mobile");
+              onDevice("Mobile");
+            }
+          }
+        });
+      });
+    };
+    const updateZoom = () => {
+      setZoom(Math.round(canvas.getZoom()));
+      canvas
+        .getElement()
+        .style.setProperty("--canvas-scale", String(canvas.getZoom() / 100));
+    };
+    const decorate = () => {
+      for (const [i, frame] of canvas.getFrames().entries()) {
+        const el = canvas
+          .getElement()
+          .querySelectorAll<HTMLIFrameElement>("iframe.gjs-frame")[i];
+        if (!el) continue;
+        el.title = `${formats[i]?.label || "Page"} design frame`;
+        const parent = el.closest<HTMLElement>(".gjs-frame-wrapper");
+        if (parent) {
+          parent.dataset.formatLabel = `${formats[i]?.label || "Page"} · ${formats[i]?.width || frame.width}`;
+          parent.classList.add("design-frame");
+        }
+        const doc = el.contentDocument;
+        if (!doc || doc.getElementById("monz-design-guides")) continue;
+        const style = doc.createElement("style");
+        style.id = "monz-design-guides";
+        style.textContent =
+          'html[data-design-grid="true"]::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:2147483640;background-image:linear-gradient(to right,#3aa9ff18 1px,transparent 1px),linear-gradient(to bottom,#3aa9ff18 1px,transparent 1px);background-size:8px 8px}';
+        doc.head.append(style);
+        doc.addEventListener("pointerdown", () => {
+          const format = formats[i];
+          if (!format) return;
+          editor.getModel().setCurrentFrame(frame.view);
+          editor.setDevice(format.id);
+          setActive(format.id);
+          onDevice(format.id);
+        });
+      }
+    };
+    let observed:HTMLElement|undefined;
+    const dimensions=new ResizeObserver(()=>measured());
+    const measured = () => {
+      const selected = editor.getSelected();
+      const el = selected?.getEl();
+      if(observed!==el){dimensions.disconnect();observed=el;if(el)dimensions.observe(el);}
+      if (!el) {
+        setMeasure("");
+        return;
+      }
+      const r = el.getBoundingClientRect();
+      const css = el.ownerDocument.defaultView?.getComputedStyle(el);
+      setMeasure(
+        `${Math.round(r.width)} × ${Math.round(r.height)} · padding ${css?.padding || "0px"}`,
+      );
+    };
+    const observer = new MutationObserver(decorate);
+    observer.observe(canvas.getElement(), { childList: true, subtree: true });
+    build();
+    decorate();
+    editor.on("page:select", build);
+    editor.on("canvas:frame:load:body", decorate);
+    editor.on("canvas:zoom", updateZoom);
+    editor.on(
+      "component:selected component:update component:deselected",
+      measured,
+    );
+    return () => {
+      observer.disconnect();
+      dimensions.disconnect();
+      disposed = true;
+      cancelAnimationFrame(scheduled);
+      editor.off("page:select", build);
+      editor.off("canvas:frame:load:body", decorate);
+      editor.off("canvas:zoom", updateZoom);
+      editor.off(
+        "component:selected component:update component:deselected",
+        measured,
+      );
+    };
+  }, [editor, onDevice]);
+  useEffect(() => {
+    if (!editor) return;
+    const resize = new ResizeObserver(() => {
+      if (editor.Canvas.getElement().clientWidth > 0) editor.Canvas.refresh();
+    });
+    resize.observe(editor.Canvas.getElement());
+    return () => resize.disconnect();
+  }, [editor]);
+  useEffect(() => {
+    if (!editor) return;
+    const apply = () =>
+      editor.Canvas.getFrames().forEach((f) => {
+        const html = f.view?.el.contentDocument?.documentElement;
+        if (html) html.dataset.designGrid = String(grid);
+      });
+    apply();
+    editor.on("canvas:frame:load:body", apply);
+    return () => {
+      editor.off("canvas:frame:load:body", apply);
+    };
+  }, [editor, grid]);
+  useEffect(() => {
+    if (!editor) return;
+    const el = editor.Canvas.getElement();
+    el.classList.toggle("canvas-pan-mode", pan);
+    if (!pan) return;
+    let start: { x: number; y: number; cx: number; cy: number } | null = null;
+    const down = (e: PointerEvent) => {
+      const c = editor.Canvas.getCoords();
+      start = { x: e.clientX, y: e.clientY, cx: c.x, cy: c.y };
+      el.setPointerCapture(e.pointerId);
+    };
+    const move = (e: PointerEvent) => {
+      if (start)
+        editor.Canvas.setCoords(
+          start.cx + e.clientX - start.x,
+          start.cy + e.clientY - start.y,
+        );
+    };
+    const up = () => {
+      start = null;
+    };
+    el.addEventListener("pointerdown", down);
+    el.addEventListener("pointermove", move);
+    el.addEventListener("pointerup", up);
+    return () => {
+      el.classList.remove("canvas-pan-mode");
+      el.removeEventListener("pointerdown", down);
+      el.removeEventListener("pointermove", move);
+      el.removeEventListener("pointerup", up);
+    };
+  }, [editor, pan]);
+  const focus = (id: string) => {
+    if (!editor) return;
+    const i = formats.findIndex((f) => f.id === id);
+    const frame = editor.Canvas.getFrames()[i];
+    if (!frame) return;
+    editor.getModel().setCurrentFrame(frame.view);
+    editor.setDevice(id);
+    editor.Canvas.fitViewport({
+      frame,
+      gap: 32,
+      ignoreHeight: true,
+      zoom: (z) => Math.min(z, 100),
+    });
+    setActive(id);
+    onDevice(id);
+  };
+  return (
+    <div className="design-canvas-tools">
+      <div className="frame-switch" aria-label="Responsive frames">
+        {formats.map((f) => (
+          <button
+            key={f.id}
+            aria-pressed={active === f.id}
+            onClick={() => focus(f.id)}
+          >
+            {f.label}
+            <span>{f.width}</span>
+          </button>
+        ))}
+      </div>
+      <div className="canvas-view-tools">
+        <button
+          title={pan ? "Select elements" : "Pan canvas"}
+          aria-label={pan ? "Select elements" : "Pan canvas"}
+          aria-pressed={pan}
+          onClick={() => setPan(!pan)}
+        >
+          {pan ? <Hand size={14} /> : <MousePointer2 size={14} />}
+        </button>
+        <button
+          aria-label="Spacing grid"
+          aria-pressed={grid}
+          title="8 px spacing grid"
+          onClick={() => setGrid(!grid)}
+        >
+          <Grid2X2 size={14} />
+        </button>
+        <button
+          aria-label="Zoom out"
+          onClick={() => editor?.Canvas.setZoom(Math.max(10, zoom - 10))}
+        >
+          <Minus size={14} />
+        </button>
+        <output aria-label="Canvas zoom">{zoom}%</output>
+        <button
+          aria-label="Zoom in"
+          onClick={() => editor?.Canvas.setZoom(Math.min(150, zoom + 10))}
+        >
+          <Plus size={14} />
+        </button>
+        <button
+          aria-label="Fit all frames"
+          title="Fit all frames"
+          onClick={fitAll}
+        >
+          <Scan size={14} />
+        </button>
+      </div>
+      {measure && <span className="canvas-measure">{measure}</span>}
+    </div>
+  );
+}

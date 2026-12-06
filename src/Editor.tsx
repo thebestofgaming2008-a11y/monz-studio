@@ -9,9 +9,6 @@ import {
   ArrowLeft,
   Undo2,
   Redo2,
-  Monitor,
-  Tablet,
-  Smartphone,
   Eye,
   Upload,
   Download,
@@ -50,6 +47,7 @@ import {
 import { SitePreview } from "./SitePreview";
 import { deduplicateStyles } from "./themeModel";
 import { PageComposer } from "./PageComposer";
+import { CanvasTools } from "./CanvasTools";
 import { SectionOutline } from "./SectionOutline";
 import { ContentLibrary, BlockSettings, registerContentBlocks } from "./contentBlocks";
 import "./contentEditor.css";
@@ -434,7 +432,7 @@ function EditorLoaded({
       },
       deviceManager: {
         devices: [
-          { id: "Desktop", name: "Desktop", width: "" },
+          { id: "Desktop", name: "Desktop", width: "1200px" },
           { id: "Tablet", name: "Tablet", width: "820px", widthMedia: "991px" },
           { id: "Mobile", name: "Mobile", width: "390px", widthMedia: "767px" },
         ],
@@ -477,7 +475,7 @@ function EditorLoaded({
       setSelected(c);
       tick((t) => t + 1);
     });
-    ed.on("component:deselected", () => setSelected(null));
+    ed.on("component:deselected", () => setSelected(ed.getSelected() || null));
     ed.on("component:update", () => tick((t) => t + 1));
     ed.on("page", refreshPages);
     ed.on("update", () => {
@@ -798,29 +796,7 @@ function EditorLoaded({
             </option>
           ))}
         </select>
-        <div className="device-switch">
-          {[
-            ["Desktop", Monitor],
-            ["Tablet", Tablet],
-            ["Mobile", Smartphone],
-          ].map(([name, Icon]) => {
-            const I = Icon as typeof Monitor;
-            return (
-              <button
-                key={String(name)}
-                className={device === name ? "selected" : ""}
-                title={String(name)}
-                onClick={() => {
-                  setDevice(String(name));
-                  edRef.current?.setDevice(String(name));
-                }}
-              >
-                <I size={16} />
-              </button>
-            );
-          })}
-        </div>
-        <details className="builder-more"><summary>More <ChevronRight size={14}/></summary><div className="toolbar-end">
+        <details className="builder-more"><summary>More <ChevronRight size={14}/></summary><div className="toolbar-end"><button onClick={()=>{setLeft("Themes");setMobilePanel("Insert");}}><Palette size={15}/> Appearance</button><button onClick={()=>{setLeft("History");setMobilePanel("Insert");}}><History size={15}/> Version history</button>
           {site.projectType!=='content'&&<button title="Browse themes" onClick={() => setDialog("themes")}>
             <Palette size={15} /> Themes
           </button>}
@@ -847,7 +823,7 @@ function EditorLoaded({
       <div className="editor-workspace" data-mobile={mobilePanel} data-panel={left}>
         <aside className="editor-left">
           <div className="editor-nav">
-            {["Pages", "Layers", "Insert", "Themes", "Assets", "History"].map(
+            {["Pages", "Layers", "Insert", "Assets"].map(
               (t) => (
                 <button
                   className={left === t ? "selected" : ""}
@@ -872,7 +848,7 @@ function EditorLoaded({
                     {t === "Insert"
                       ? "Add"
                       : t === "Layers"
-                        ? "Outline"
+                        ? "Layers"
                         : t === "Themes"
                           ? "Theme"
                           : t}
@@ -919,10 +895,7 @@ function EditorLoaded({
             </div>
             <div hidden={left !== "Layers"}>
               <SectionOutline editor={themeEditor} />
-              <details>
-                <summary>Advanced element tree</summary>
-                <div id="monz-layers" />
-              </details>
+              <div id="monz-layers" hidden />
             </div>
             {left === "Pages" && (
               <>
@@ -1173,7 +1146,7 @@ function EditorLoaded({
             <button onClick={()=>{setLeft('Insert');setMobilePanel('Insert');}}><Plus size={15}/> Add block</button>
             {selected && <button onClick={()=>setMobilePanel('Properties')}><Settings2 size={15}/> Edit {selectedName}</button>}
           </div>
-          <div ref={host} className="grapes-host" />
+          <CanvasTools editor={themeEditor} onDevice={setDevice}/><div ref={host} className="grapes-host" />
         </main>
         <aside className="editor-right">
           <div className="selection-heading">
@@ -1616,3 +1589,4 @@ function EditorLoaded({
     </div>
   );
 }
+

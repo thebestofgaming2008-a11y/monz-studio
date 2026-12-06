@@ -1,0 +1,197 @@
+.design-canvas-tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 6px 0;
+  flex-shrink: 0;
+  min-height: 38px;
+}
+.frame-switch,
+.canvas-view-tools {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.canvas-view-tools {
+  margin-left: auto;
+}
+.design-canvas-tools button {
+  border: 0;
+  background: transparent;
+  padding: 6px;
+  font-size: 10px;
+  min-height: 28px;
+  gap: 6px;
+}
+.design-canvas-tools button[aria-pressed="true"] {
+  background: var(--surface-3);
+  color: var(--pick);
+}
+.frame-switch span {
+  color: var(--ink-4);
+  font-size: 9px;
+}
+.canvas-view-tools output {
+  min-width: 34px;
+  text-align: center;
+  font-size: 10px;
+  color: var(--ink-2);
+}
+.canvas-measure {
+  font-size: 10px;
+  color: var(--ink-3);
+  width: 100%;
+  padding: 0 6px;
+}
+.editor-app .grapes-host {
+  position: relative;
+}
+.editor-app .gjs-cv-canvas {
+  background: var(--board);
+  background-image: radial-gradient(#ffffff16 0.75px, transparent 0.75px);
+  background-size: 16px 16px;
+}
+.design-frame::before {
+  content: attr(data-format-label);
+  position: absolute;
+  top: -32px;
+  left: 0;
+  color: #b4b4b4;
+  font:
+    14px Arial,
+    sans-serif;
+  pointer-events: none;
+}
+.design-frame {
+  box-shadow: 0 0 0 1px #ffffff18;
+}
+.canvas-pan-mode iframe {
+  pointer-events: none;
+}
+.canvas-pan-mode {
+  cursor: grab !important;
+  touch-action: none;
+}
+.canvas-pan-mode:active {
+  cursor: grabbing !important;
+}
+.layers-panel {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.layers-heading {
+  padding: 14px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.layers-heading h3 {
+  margin: 0;
+  font-size: 12px;
+}
+.layers-heading span {
+  font-size: 10px;
+  color: var(--ink-3);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.layers-panel > [role="tree"] {
+  overflow: auto;
+  flex: 1;
+  padding: 0 4px;
+}
+.layer-row {
+  display: flex;
+  align-items: center;
+  min-height: 30px;
+  border-radius: 4px;
+  padding-right: 4px;
+}
+.layer-row:hover {
+  background: var(--surface-2);
+}
+.editor-app .layer-row.selected {
+  background: #3aa9ff20;
+  color: var(--ink);
+}
+.layer-row button {
+  border: 0;
+  background: transparent;
+  border-radius: 3px;
+  padding: 4px;
+  min-height: 28px;
+}
+.layer-chevron {
+  width: 20px;
+  flex-shrink: 0;
+}
+.layer-select {
+  flex: 1;
+  min-width: 0;
+  justify-content: flex-start !important;
+  gap: 6px;
+  font-size: 11px !important;
+  text-align: left;
+}
+.layer-select span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+}
+.layer-select svg {
+  flex-shrink: 0;
+  color: var(--ink-3);
+}
+.layer-tools {
+  display: flex;
+  gap: 3px;
+  padding: 8px;
+  border-top: 1px solid var(--pane-edge);
+}
+.layer-tools button {
+  flex: 1;
+  padding: 6px;
+  min-height: 30px;
+  border: 0;
+}
+@media (max-width: 600px) {
+  .frame-switch span {
+    display: none;
+  }
+  .design-canvas-tools button {
+    min-height: 36px;
+  }
+  .design-canvas-tools {
+    gap: 2px;
+  }
+  .canvas-view-tools {
+    margin-left: 0;
+  }
+  .layer-row,
+  .layer-row button,
+  .layer-tools button {
+    min-height: 44px;
+  }
+}
+.design-frame::before {
+  font-size: calc(11px / var(--canvas-scale, 1));
+  top: calc(-26px / var(--canvas-scale, 1));
+  line-height: 1.4;
+}
+.layer-row[data-drop="before"] {
+  box-shadow: 0 -2px 0 var(--pick);
+}
+.layer-row[data-drop="after"] {
+  box-shadow: 0 2px 0 var(--pick);
+}
+.editor-app .gjs-placeholder {
+  border-color: var(--pick) !important;
+}
+.editor-app .gjs-placeholder-int {
+  background-color: var(--pick) !important;
+}

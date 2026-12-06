@@ -11,3 +11,5 @@ const client={watchQuery(q){return {onUpdate:()=>()=>{},localQueryResult:()=>get
 createRoot(document.getElementById('root')).render(<ConvexProvider client={client}><Editor id={site._id} onBack={()=>{}}/></ConvexProvider>);
 
 
+import grapesjs from 'grapesjs';
+Object.defineProperty(window,'qaEditor',{get:()=>grapesjs.editors[grapesjs.editors.length-1]});

@@ -45,6 +45,7 @@ export function InspectorFields({
     <label>
       {label}
       <select
+        aria-label={label}
         value={cssValue(style[property], "")}
         onChange={(e) => setStyle(property, e.target.value)}
       >
@@ -127,7 +128,7 @@ export function InspectorFields({
         )}
         <p className="panel-hint">
           Global hiding takes precedence over device settings. Hidden content
-          stays editable in the outline.
+          stays editable in Layers.
         </p>
       </div>
     );
@@ -162,14 +163,15 @@ export function InspectorFields({
         </label>
       ) : (
         <p className="panel-hint">
-          Select a text element in the outline, or double-click text on the
-          canvas for rich-text editing.
+          Select a text element in Layers, or double-click text on the canvas
+          for rich-text editing.
         </p>
       )}
       {/^(h[1-6]|p)$/.test(tag) && (
         <label>
-          Text role
+          Text role{" "}
           <select
+            aria-label="Text role"
             value={tag}
             onChange={(e) => {
               selected.set("tagName", e.target.value);
