@@ -844,7 +844,7 @@ function EditorLoaded({
         </div></details>
       </div>
       <BuilderDock value={mobilePanel==='Insert'?left:mobilePanel} onChange={target=>{if(target==='Canvas'||target==='Properties')setMobilePanel(target);else{setLeft(target);setMobilePanel('Insert');}}}/>
-      <div className="editor-workspace" data-mobile={mobilePanel}>
+      <div className="editor-workspace" data-mobile={mobilePanel} data-panel={left}>
         <aside className="editor-left">
           <div className="workspace-panel-heading"><strong>{left==='Insert'?'Block library':left==='Layers'?'Page outline':left==='Themes'?'Appearance':left}</strong><button aria-label="Close panel" onClick={()=>setMobilePanel('Canvas')}><X size={18}/></button></div>
           <div className="editor-nav">
@@ -1618,4 +1618,3 @@ function EditorLoaded({
     </div>
   );
 }
-

@@ -30,8 +30,8 @@ const H = 360;
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
 /* two photographs of one scene, the same size and framing: the
    x-ray is the before, the colour the after */
-const BEFORE = "/content-fixtures/study-0.svg";
-const AFTER = "/content-fixtures/study-1.svg";
+const BEFORE = "/content-fixtures/landscape-0.jpg";
+const AFTER = "/content-fixtures/landscape-1.jpg";
 
 export function Compare({
   /* show the Before and After tags */

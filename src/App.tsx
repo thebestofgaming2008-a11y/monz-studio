@@ -1,3 +1,4 @@
+import {WorkspaceDock,BuilderSearch} from './BuilderControls';
 import { Modal, Empty } from "./ui";
 import { errorText, field } from "./utils";
 import { lazy, Suspense, useState, useRef, useEffect, type FormEvent } from "react";
@@ -11,7 +12,6 @@ import {
   Plus,
   ArrowUpRight,
   LogOut,
-  Search,
   Pencil,
   Trash2,
   Check,
@@ -191,22 +191,7 @@ function Workspace() {
           <span>M</span> Monz Studio
         </a>
         <p className="eyebrow">WORKSPACE</p>
-        <nav>
-          {tabs.map((t) => (
-            <button
-              className={tab === t.id ? "active" : ""}
-              onClick={() => {
-                setTab(t.id);
-                setFilter("");
-                setError("");
-              }}
-              key={t.id}
-            >
-              <t.icon size={18} />
-              {t.label}
-            </button>
-          ))}
-        </nav>
+        <WorkspaceDock value={tab} onChange={value=>{setTab(value);setFilter('');setError('');}}/>
         <div className="sidebar-bottom">
           <div className="environment">
             <i /> Development
@@ -344,15 +329,7 @@ function Workspace() {
         ) : (
           <section className="panel">
             <div className="table-toolbar">
-              <div className="search">
-                <Search size={17} />
-                <input
-                  placeholder={`Search ${tab}…`}
-                  aria-label={`Search ${tab}`}
-                  value={filter}
-                  onChange={(e) => setFilter(e.target.value)}
-                />
-              </div>
+              <BuilderSearch label={`Search ${tab}`} value={filter} onChange={setFilter}/>
               <span>
                 {tab === "websites" ? allSites.length : records.length} {tab}
               </span>

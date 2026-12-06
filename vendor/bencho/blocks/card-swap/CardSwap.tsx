@@ -27,11 +27,11 @@ const STEP_Z = 70;
 
 type Card = { id: string; title: string; src: string };
 const CARDS: Card[] = [
-  { id: "mount", title: "Mountain", src: "/content-fixtures/study-0.svg" },
-  { id: "bloom", title: "Bloom", src: "/content-fixtures/study-1.svg" },
+  { id: "mount", title: "Forest lake", src: "/content-fixtures/landscape-0.jpg" },
+  { id: "bloom", title: "Winter", src: "/content-fixtures/landscape-1.jpg" },
   /* the Desktop "mountain", shared with the scratch card */
-  { id: "peak", title: "Peak", src: "/content-fixtures/study-2.svg" },
-  { id: "wings", title: "Wings", src: "/content-fixtures/study-3.svg" },
+  { id: "peak", title: "Alpine peaks", src: "/content-fixtures/landscape-2.jpg" },
+  { id: "wings", title: "Valley", src: "/content-fixtures/landscape-3.jpg" },
 ];
 
 const slot = (k: number) =>

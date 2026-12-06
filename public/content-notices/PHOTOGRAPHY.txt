@@ -1,0 +1,15 @@
+# Stock photographs
+
+landscape-0.jpg: Luca Bravo, https://unsplash.com/photos/body-of-water-surrounded-by-pine-trees-during-daytime-ESkw2ayO2As
+License: https://unsplash.com/license
+
+landscape-1.jpg: Jeremy Bishop, https://unsplash.com/photos/lake-in-middle-of-forest-with-pine-trees-8JQzyO0zAk4
+License: https://unsplash.com/license
+
+landscape-2.jpg: Christopher Politano, https://unsplash.com/photos/lake-and-pine-forest-mountain-landscape-fguTSQeKvDE
+License: https://unsplash.com/license
+
+landscape-3.jpg: Dilon Roberts, https://unsplash.com/photos/lake-with-pine-forest-and-mountains-YpmYfmp5sUc
+License: https://unsplash.com/license
+
+Used in functional component examples and exported sites, not offered as standalone stock downloads.

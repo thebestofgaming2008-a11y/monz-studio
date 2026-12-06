@@ -16,7 +16,7 @@ import type { Editor, Component } from "grapesjs";
 import inventory from "../vendor/bencho/inventory.json";
 import tokens from "../vendor/bencho/tokens.css?raw";
 import { Modal } from "./ui";
-import {BuilderSearch} from './BuilderControls';
+import {BuilderSearch,BuilderToggle} from './BuilderControls';
 
 const modules = import.meta.glob("../vendor/bencho/blocks/*/*.tsx");
 const styles = import.meta.glob("../vendor/bencho/blocks/*/*.css", {
@@ -150,11 +150,12 @@ export async function mountContentBlock(
   };
   mounted.set(host, () => dispose());
   const shadow = host.shadowRoot || host.attachShadow({ mode: "open" });
+  if (!host.hasAttribute('data-theme')) host.setAttribute('data-theme','light');
   shadow.replaceChildren();
   const style = host.ownerDocument.createElement("style");
   style.textContent =
     tokens.replace(/:root/g, ":host") +
-    "\n:host{display:block;color:#17181a;font-family:Arial,sans-serif}*{box-sizing:border-box} .content-stage{min-height:96px;display:grid;place-items:center;overflow:hidden;padding:24px} @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}\n" +
+    "\n:host{display:block;color:var(--ink);font-family:var(--font-ui)}*{box-sizing:border-box} .content-stage{min-height:96px;min-width:0;width:100%;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;overflow:hidden;padding:24px} @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}\n" +
     (
       await Promise.all(
         entry.styles.map((name) =>
@@ -308,13 +309,13 @@ export function registerContentBlocks(editor: Editor) {
     },
   });
 }
-function LiveBlock({ id }: { id: string }) {
+function LiveBlock({ id, settings = "{}" }: { id: string; settings?: string }) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const node = ref.current!;
-    void mountContentBlock(node, id);
+    void mountContentBlock(node, id, JSON.parse(settings));
     return () => mounted.get(node)?.();
-  }, [id]);
+  }, [id, settings]);
   return <div ref={ref} />;
 }
 function BlockThumbnail({ id }: { id: string }) {
@@ -329,7 +330,7 @@ function BlockThumbnail({ id }: { id: string }) {
     return () => observer.disconnect();
   }, []);
   return (
-    <div ref={ref} className="block-thumbnail" inert>
+    <div ref={ref} className="block-thumbnail">
       {visible && <LiveBlock id={id} />}
     </div>
   );
@@ -400,10 +401,9 @@ export function BlockSettings({ selected }: { selected: Component | null }) {
               ))}
             </select>
           ) : typeof f.defaultValue === "boolean" ? (
-            <input
-              type="checkbox"
+            <BuilderToggle label={f.label}
               checked={Boolean(values[f.name] ?? f.defaultValue)}
-              onChange={(e) => update(f.name, e.target.checked)}
+              onChange={(checked) => update(f.name, checked)}
             />
           ) : (
             <input
@@ -490,6 +490,7 @@ export function ContentLibrary({
   const [query, setQuery] = useState(""),
     [category, setCategory] = useState("All"),
     [selected, setSelected] = useState<string | null>(null);
+  const [previewProps,setPreviewProps] = useState<Record<string,unknown>>({});
   const order = [
     "Media",
     "Forms & Controls",
@@ -519,7 +520,7 @@ export function ContentLibrary({
     );
   return (
     <div className="content-library">
-      <div className="library-heading"><span>BUILD SOMETHING GOOD</span><h3>Add to your page</h3><p>Browse, try it out, make it yours.</p></div>
+      <div className="library-heading"><span>CONTENT LIBRARY</span><h3>Make it yours.</h3><p>Try a component. Tune the details. Add it to your page.</p></div>
       <BuilderSearch value={query} onChange={setQuery}/>
       <select
         aria-label="Block category"
@@ -543,7 +544,7 @@ export function ContentLibrary({
           <article key={b.id}>
             <BlockThumbnail id={b.id} />
             <button
-              onClick={() => setSelected(b.id)}
+              onClick={() => {setSelected(b.id);setPreviewProps({});}}
               aria-label={`Preview ${b.name}`}
             >
               <strong>{b.name}</strong>
@@ -564,7 +565,11 @@ export function ContentLibrary({
           <div className="block-detail">
             <p>{contentBlocks.find((b) => b.id === selected)!.description}</p>
             {capabilityNotes[selected]&&<p className="muted">{capabilityNotes[selected]}</p>}
-            <LiveBlock key={selected} id={selected} />
+            <div className="component-playground"><LiveBlock key={selected} id={selected} settings={JSON.stringify(previewProps)} /></div>
+            <div className="preview-settings">
+              <h3>Make it fit</h3>
+              {blockFields(selected).map(f=><label key={f.name}>{f.label}{f.options.length ? <select value={scalar(previewProps[f.name]??f.defaultValue)} onChange={e=>setPreviewProps(p=>({...p,[f.name]:e.target.value}))}>{f.options.map(x=><option key={x}>{x}</option>)}</select> : typeof f.defaultValue==='boolean' ? <BuilderToggle label={f.label} checked={Boolean(previewProps[f.name]??f.defaultValue)} onChange={v=>setPreviewProps(p=>({...p,[f.name]:v}))}/> : <input type={f.numeric?'number':'text'} min={f.min} max={f.max} value={scalar(previewProps[f.name]??f.defaultValue)} onChange={e=>setPreviewProps(p=>({...p,[f.name]:f.numeric?Math.min(f.max??Infinity,Math.max(f.min??-Infinity,Number(e.target.value))):e.target.value}))}/>}</label>)}
+            </div>
             <p className="muted">
               Try the controls above. Insert this utility on your page, then
               adjust it in Content settings.
@@ -587,6 +592,7 @@ export function ContentLibrary({
                       "data-content-block": selected,
                       "data-block-version": "1",
                       "data-block-instance": crypto.randomUUID(),
+                      "data-block-props": JSON.stringify(previewProps),
                     },
                     components: [],
                   },

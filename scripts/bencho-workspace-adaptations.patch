@@ -1,0 +1,225 @@
+diff --git a/vendor/bencho/blocks/aspect/Aspect.tsx b/vendor/bencho/blocks/aspect/Aspect.tsx
+index 1b6a571..a8c33b1 100644
+--- a/vendor/bencho/blocks/aspect/Aspect.tsx
++++ b/vendor/bencho/blocks/aspect/Aspect.tsx
+@@ -29,7 +29,7 @@ const rate = (speed: number) => 1.6 - (speed / 100) * 1.2;
+ 
+ /* A drawn placeholder: Bencho's photographs are licensed to
+    the site and do not travel. Point this at your own. */
+-const SHEEP: string = "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20600%20800%22%20width%3D%22600%22%20height%3D%22800%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%0A%3Cdefs%3E%3ClinearGradient%20id%3D%22s%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22rgb%28227%2C227%2C229%29%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22rgb%28177%2C177%2C179%29%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%3Crect%20width%3D%22600%22%20height%3D%22800%22%20fill%3D%22url%28%23s%29%22%2F%3E%0A%3Ccircle%20cx%3D%22342%22%20cy%3D%22257%22%20r%3D%2254%22%20fill%3D%22rgb%28246%2C246%2C248%29%22%2F%3E%0A%3Cpath%20d%3D%22M0%2C800%20L0%2C453.0%20L75%2C429.8%20L150%2C424.8%20L225%2C440.5%20L300%2C468.7%20L375%2C494.4%20L450%2C504.0%20L525%2C492.4%20L600%2C465.7%20L600%2C800%20Z%22%20fill%3D%22rgb%28161%2C161%2C163%29%22%2F%3E%0A%3Cpath%20d%3D%22M0%2C800%20L0%2C579.7%20L75%2C606.0%20L150%2C599.4%20L225%2C567.0%20L300%2C544.5%20L375%2C556.6%20L450%2C590.0%20L525%2C608.0%20L600%2C590.9%20L600%2C800%20Z%22%20fill%3D%22rgb%28112%2C112%2C114%29%22%2F%3E%0A%3Cpath%20d%3D%22M0%2C800%20L0%2C665.3%20L75%2C681.9%20L150%2C703.8%20L225%2C711.8%20L300%2C698.8%20L375%2C676.3%20L450%2C664.1%20L525%2C672.9%20L600%2C695.0%20L600%2C800%20Z%22%20fill%3D%22rgb%2893%2C93%2C95%29%22%2F%3E%0A%3C%2Fsvg%3E";
++const SHEEP: string = "/content-fixtures/landscape-0.jpg";
+ 
+ /* ══ Aspect ═══════════════════════════════════════════════
+    A picture and three shapes to put it in.
+diff --git a/vendor/bencho/blocks/card-swap/CardSwap.tsx b/vendor/bencho/blocks/card-swap/CardSwap.tsx
+index dce3b18..fa344c8 100644
+--- a/vendor/bencho/blocks/card-swap/CardSwap.tsx
++++ b/vendor/bencho/blocks/card-swap/CardSwap.tsx
+@@ -27,11 +27,11 @@ const STEP_Z = 70;
+ 
+ type Card = { id: string; title: string; src: string };
+ const CARDS: Card[] = [
+-  { id: "mount", title: "Mountain", src: "/content-fixtures/study-0.svg" },
+-  { id: "bloom", title: "Bloom", src: "/content-fixtures/study-1.svg" },
++  { id: "mount", title: "Forest lake", src: "/content-fixtures/landscape-0.jpg" },
++  { id: "bloom", title: "Winter", src: "/content-fixtures/landscape-1.jpg" },
+   /* the Desktop "mountain", shared with the scratch card */
+-  { id: "peak", title: "Peak", src: "/content-fixtures/study-2.svg" },
+-  { id: "wings", title: "Wings", src: "/content-fixtures/study-3.svg" },
++  { id: "peak", title: "Alpine peaks", src: "/content-fixtures/landscape-2.jpg" },
++  { id: "wings", title: "Valley", src: "/content-fixtures/landscape-3.jpg" },
+ ];
+ 
+ const slot = (k: number) =>
+diff --git a/vendor/bencho/blocks/carousel/Carousel.tsx b/vendor/bencho/blocks/carousel/Carousel.tsx
+index 4ac8a7e..37b17f6 100644
+--- a/vendor/bencho/blocks/carousel/Carousel.tsx
++++ b/vendor/bencho/blocks/carousel/Carousel.tsx
+@@ -152,11 +152,11 @@ const rate = (speed: number) => 1.6 - (speed / 100) * 1.2;
+ /* A drawn placeholder: Bencho's photographs are licensed to
+    the site and do not travel. Point this at your own. */
+ const SHOTS: { name: string; src: string }[] = [
+-  { name: "bird", src: "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20800%201200%22%20width%3D%22800%22%20height%3D%221200%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%0A%3Cdefs%3E%3ClinearGradient%20id%3D%22s%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22rgb%28228%2C228%2C230%29%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22rgb%28193%2C193%2C195%29%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%3Crect%20width%3D%22800%22%20height%3D%221200%22%20fill%3D%22url%28%23s%29%22%2F%3E%0A%3Ccircle%20cx%3D%22243%22%20cy%3D%22309%22%20r%3D%2272%22%20fill%3D%22rgb%28246%2C246%2C248%29%22%2F%3E%0A%3Cpath%20d%3D%22M0%2C1200%20L0%2C678.1%20L100%2C638.9%20L200%2C715.1%20L300%2C752.7%20L400%2C675.8%20L500%2C639.7%20L600%2C717.4%20L700%2C751.8%20L800%2C673.4%20L800%2C1200%20Z%22%20fill%3D%22rgb%28161%2C161%2C163%29%22%2F%3E%0A%3Cpath%20d%3D%22M0%2C1200%20L0%2C848.5%20L100%2C816.2%20L200%2C856.9%20L300%2C908.4%20L400%2C892.1%20L500%2C832.8%20L600%2C821.2%20L700%2C874.9%20L800%2C912.0%20L800%2C1200%20Z%22%20fill%3D%22rgb%28124%2C124%2C126%29%22%2F%3E%0A%3Cpath%20d%3D%22M0%2C1200%20L0%2C1049.7%20L100%2C1068.0%20L200%2C1050.9%20L300%2C1015.2%20L400%2C996.0%20L500%2C1012.3%20L600%2C1048.0%20L700%2C1067.9%20L800%2C1052.5%20L800%2C1200%20Z%22%20fill%3D%22rgb%2880%2C80%2C82%29%22%2F%3E%0A%3C%2Fsvg%3E" },
+-  { name: "cow", src: "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20800%201200%22%20width%3D%22800%22%20height%3D%221200%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%0A%3Cdefs%3E%3ClinearGradient%20id%3D%22s%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22rgb%28237%2C237%2C239%29%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22rgb%28196%2C196%2C198%29%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%3Crect%20width%3D%22800%22%20height%3D%221200%22%20fill%3D%22url%28%23s%29%22%2F%3E%0A%3Ccircle%20cx%3D%22338%22%20cy%3D%22400%22%20r%3D%2272%22%20fill%3D%22rgb%28246%2C246%2C248%29%22%2F%3E%0A%3Cpath%20d%3D%22M0%2C1200%20L0%2C636.0%20L100%2C678.1%20L200%2C745.7%20L300%2C742.5%20L400%2C673.1%20L500%2C636.3%20L600%2C684.6%20L700%2C749.1%20L800%2C738.0%20L800%2C1200%20Z%22%20fill%3D%22rgb%28166%2C166%2C168%29%22%2F%3E%0A%3Cpath%20d%3D%22M0%2C1200%20L0%2C908.0%20L100%2C863.4%20L200%2C819.5%20L300%2C830.1%20L400%2C882.2%20L500%2C912.0%20L600%2C883.0%20L700%2C830.8%20L800%2C819.2%20L800%2C1200%20Z%22%20fill%3D%22rgb%28119%2C119%2C121%29%22%2F%3E%0A%3Cpath%20d%3D%22M0%2C1200%20L0%2C998.3%20L100%2C1000.7%20L200%2C1025.8%20L300%2C1055.3%20L400%2C1068.0%20L500%2C1054.7%20L600%2C1025.1%20L700%2C1000.4%20L800%2C998.5%20L800%2C1200%20Z%22%20fill%3D%22rgb%2891%2C91%2C93%29%22%2F%3E%0A%3C%2Fsvg%3E" },
+-  { name: "house", src: "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20800%201200%22%20width%3D%22800%22%20height%3D%221200%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%0A%3Cdefs%3E%3ClinearGradient%20id%3D%22s%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22rgb%28223%2C223%2C225%29%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22rgb%28193%2C193%2C195%29%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%3Crect%20width%3D%22800%22%20height%3D%221200%22%20fill%3D%22url%28%23s%29%22%2F%3E%0A%3Ccircle%20cx%3D%22452%22%20cy%3D%22314%22%20r%3D%2272%22%20fill%3D%22rgb%28246%2C246%2C248%29%22%2F%3E%0A%3Cpath%20d%3D%22M0%2C1200%20L0%2C753.4%20L100%2C725.1%20L200%2C650.7%20L300%2C648.1%20L400%2C721.3%20L500%2C754.5%20L600%2C695.0%20L700%2C637.1%20L800%2C672.5%20L800%2C1200%20Z%22%20fill%3D%22rgb%28154%2C154%2C156%29%22%2F%3E%0A%3Cpath%20d%3D%22M0%2C1200%20L0%2C881.3%20L100%2C828.0%20L200%2C821.7%20L300%2C870.6%20L400%2C910.9%20L500%2C889.9%20L600%2C835.1%20L700%2C818.0%20L800%2C861.0%20L800%2C1200%20Z%22%20fill%3D%22rgb%28121%2C121%2C123%29%22%2F%3E%0A%3Cpath%20d%3D%22M0%2C1200%20L0%2C997.4%20L100%2C1007.9%20L200%2C1045.4%20L300%2C1067.9%20L400%2C1050.3%20L500%2C1012.2%20L600%2C996.3%20L700%2C1020.3%20L800%2C1057.4%20L800%2C1200%20Z%22%20fill%3D%22rgb%2891%2C91%2C93%29%22%2F%3E%0A%3C%2Fsvg%3E" },
+-  { name: "man", src: "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20800%201200%22%20width%3D%22800%22%20height%3D%221200%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%0A%3Cdefs%3E%3ClinearGradient%20id%3D%22s%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22rgb%28223%2C223%2C225%29%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22rgb%28181%2C181%2C183%29%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%3Crect%20width%3D%22800%22%20height%3D%221200%22%20fill%3D%22url%28%23s%29%22%2F%3E%0A%3Ccircle%20cx%3D%22219%22%20cy%3D%22318%22%20r%3D%2272%22%20fill%3D%22rgb%28246%2C246%2C248%29%22%2F%3E%0A%3Cpath%20d%3D%22M0%2C1200%20L0%2C734.1%20L100%2C664.9%20L200%2C637.3%20L300%2C688.3%20L400%2C749.6%20L500%2C739.2%20L600%2C671.1%20L700%2C636.2%20L800%2C681.4%20L800%2C1200%20Z%22%20fill%3D%22rgb%28158%2C158%2C160%29%22%2F%3E%0A%3Cpath%20d%3D%22M0%2C1200%20L0%2C861.3%20L100%2C816.1%20L200%2C856.9%20L300%2C910.5%20L400%2C880.7%20L500%2C821.0%20L600%2C838.4%20L700%2C901.7%20L800%2C897.4%20L800%2C1200%20Z%22%20fill%3D%22rgb%28123%2C123%2C125%29%22%2F%3E%0A%3Cpath%20d%3D%22M0%2C1200%20L0%2C1065.8%20L100%2C1064.9%20L200%2C1045.3%20L300%2C1018.2%20L400%2C998.9%20L500%2C998.4%20L600%2C1016.9%20L700%2C1044.0%20L800%2C1064.3%20L800%2C1200%20Z%22%20fill%3D%22rgb%2882%2C82%2C84%29%22%2F%3E%0A%3C%2Fsvg%3E" },
+-  { name: "queue", src: "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20800%201200%22%20width%3D%22800%22%20height%3D%221200%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%0A%3Cdefs%3E%3ClinearGradient%20id%3D%22s%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22rgb%28223%2C223%2C225%29%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22rgb%28174%2C174%2C176%29%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%3Crect%20width%3D%22800%22%20height%3D%221200%22%20fill%3D%22url%28%23s%29%22%2F%3E%0A%3Ccircle%20cx%3D%22301%22%20cy%3D%22405%22%20r%3D%2272%22%20fill%3D%22rgb%28246%2C246%2C248%29%22%2F%3E%0A%3Cpath%20d%3D%22M0%2C1200%20L0%2C735.3%20L100%2C651.0%20L200%2C655.9%20L300%2C740.3%20L400%2C736.9%20L500%2C652.5%20L600%2C654.3%20L700%2C738.8%20L800%2C738.5%20L800%2C1200%20Z%22%20fill%3D%22rgb%28158%2C158%2C160%29%22%2F%3E%0A%3Cpath%20d%3D%22M0%2C1200%20L0%2C903.3%20L100%2C846.3%20L200%2C816.5%20L300%2C859.7%20L400%2C909.5%20L500%2C889.4%20L600%2C830.3%20L700%2C823.0%20L800%2C878.7%20L800%2C1200%20Z%22%20fill%3D%22rgb%28119%2C119%2C121%29%22%2F%3E%0A%3Cpath%20d%3D%22M0%2C1200%20L0%2C1062.6%20L100%2C1037.2%20L200%2C1008.1%20L300%2C996.0%20L400%2C1009.5%20L500%2C1038.9%20L600%2C1063.5%20L700%2C1065.7%20L800%2C1043.9%20L800%2C1200%20Z%22%20fill%3D%22rgb%2884%2C84%2C86%29%22%2F%3E%0A%3C%2Fsvg%3E" },
++  { name: "bird", src: "/content-fixtures/landscape-0.jpg" },
++  { name: "cow", src: "/content-fixtures/landscape-1.jpg" },
++  { name: "house", src: "/content-fixtures/landscape-2.jpg" },
++  { name: "man", src: "/content-fixtures/landscape-3.jpg" },
++  { name: "queue", src: "/content-fixtures/landscape-0.jpg" },
+ ];
+ 
+ /* ══ Carousel ═════════════════════════════════════════════
+diff --git a/vendor/bencho/blocks/generate/Generate.tsx b/vendor/bencho/blocks/generate/Generate.tsx
+index d603a62..e14770f 100644
+--- a/vendor/bencho/blocks/generate/Generate.tsx
++++ b/vendor/bencho/blocks/generate/Generate.tsx
+@@ -35,7 +35,7 @@ const stillness = () =>
+ 
+ /* A drawn placeholder: Bencho's photographs are licensed to
+    the site and do not travel. Point this at your own. */
+-const FLOWER: string = "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20800%20800%22%20width%3D%22800%22%20height%3D%22800%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%0A%3Cdefs%3E%3ClinearGradient%20id%3D%22s%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22rgb%28239%2C239%2C241%29%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22rgb%28176%2C176%2C178%29%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%3Crect%20width%3D%22800%22%20height%3D%22800%22%20fill%3D%22url%28%23s%29%22%2F%3E%0A%3Ccircle%20cx%3D%22210%22%20cy%3D%22177%22%20r%3D%2272%22%20fill%3D%22rgb%28246%2C246%2C248%29%22%2F%3E%0A%3Cpath%20d%3D%22M0%2C800%20L0%2C488.1%20L100%2C432.9%20L200%2C437.7%20L300%2C493.2%20L400%2C492.3%20L500%2C436.8%20L600%2C433.7%20L700%2C489.1%20L800%2C496.0%20L800%2C800%20Z%22%20fill%3D%22rgb%28158%2C158%2C160%29%22%2F%3E%0A%3Cpath%20d%3D%22M0%2C800%20L0%2C585.5%20L100%2C550.7%20L200%2C548.8%20L300%2C582.2%20L400%2C607.6%20L500%2C592.0%20L600%2C555.6%20L700%2C545.7%20L800%2C575.1%20L800%2C800%20Z%22%20fill%3D%22rgb%28121%2C121%2C123%29%22%2F%3E%0A%3Cpath%20d%3D%22M0%2C800%20L0%2C680.5%20L100%2C710.5%20L200%2C697.2%20L300%2C666.2%20L400%2C677.0%20L500%2C708.9%20L600%2C700.6%20L700%2C668.1%20L800%2C673.8%20L800%2C800%20Z%22%20fill%3D%22rgb%2896%2C96%2C98%29%22%2F%3E%0A%3C%2Fsvg%3E";
++const FLOWER: string = "/content-fixtures/landscape-0.jpg";
+ 
+ /* ══ Generate ═════════════════════════════════════════════
+    A picture that is made in front of you, slowly. Press
+diff --git a/vendor/bencho/blocks/glass-bubble/LiquidGlass.tsx b/vendor/bencho/blocks/glass-bubble/LiquidGlass.tsx
+index e196e15..b579255 100644
+--- a/vendor/bencho/blocks/glass-bubble/LiquidGlass.tsx
++++ b/vendor/bencho/blocks/glass-bubble/LiquidGlass.tsx
+@@ -35,7 +35,7 @@ const stillness = () =>
+ 
+ /* A drawn placeholder: Bencho's photographs are licensed to
+    the site and do not travel. Point this at your own. */
+-const COW: string = "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20800%20800%22%20width%3D%22800%22%20height%3D%22800%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%0A%3Cdefs%3E%3ClinearGradient%20id%3D%22s%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22rgb%28236%2C236%2C238%29%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22rgb%28178%2C178%2C180%29%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%3Crect%20width%3D%22800%22%20height%3D%22800%22%20fill%3D%22url%28%23s%29%22%2F%3E%0A%3Ccircle%20cx%3D%22268%22%20cy%3D%22216%22%20r%3D%2272%22%20fill%3D%22rgb%28246%2C246%2C248%29%22%2F%3E%0A%3Cpath%20d%3D%22M0%2C800%20L0%2C503.7%20L100%2C461.7%20L200%2C424.0%20L300%2C461.1%20L400%2C503.6%20L500%2C472.1%20L600%2C425.4%20L700%2C450.8%20L800%2C500.8%20L800%2C800%20Z%22%20fill%3D%22rgb%28156%2C156%2C158%29%22%2F%3E%0A%3Cpath%20d%3D%22M0%2C800%20L0%2C606.1%20L100%2C599.8%20L200%2C568.5%20L300%2C545.1%20L400%2C554.1%20L500%2C586.1%20L600%2C607.5%20L700%2C595.8%20L800%2C563.4%20L800%2C800%20Z%22%20fill%3D%22rgb%28116%2C116%2C118%29%22%2F%3E%0A%3Cpath%20d%3D%22M0%2C800%20L0%2C694.1%20L100%2C711.8%20L200%2C688.4%20L300%2C664.3%20L400%2C681.2%20L500%2C709.9%20L600%2C700.7%20L700%2C669.6%20L800%2C670.3%20L800%2C800%20Z%22%20fill%3D%22rgb%2879%2C79%2C81%29%22%2F%3E%0A%3C%2Fsvg%3E";
++const COW: string = "/content-fixtures/landscape-0.jpg";
+ 
+ /* ══ Glass bubble, liquid ═════════════════════════════════
+    A ball of glass you drag over a photograph. It bends what is
+diff --git a/vendor/bencho/blocks/huddle/Huddle.tsx b/vendor/bencho/blocks/huddle/Huddle.tsx
+index a811c7a..456e302 100644
+--- a/vendor/bencho/blocks/huddle/Huddle.tsx
++++ b/vendor/bencho/blocks/huddle/Huddle.tsx
+@@ -49,8 +49,8 @@ function hsl(h: number, s: number, l: number): string {
+    same files public/crowd serves there); you join as a peach orb
+    (2026-11-21) */
+ const ROOM = [
+-  { name: "Ines", face: "/content-fixtures/study-2.svg" },
+-  { name: "Tom", face: "/content-fixtures/study-3.svg" },
++  { name: "Ines", face: "/content-fixtures/landscape-2.jpg" },
++  { name: "Tom", face: "/content-fixtures/landscape-3.jpg" },
+ ];
+ const YOU = { name: "You", face: "" };
+ const ME = ROOM.length;   // your index in the row once you are in
+diff --git a/vendor/bencho/blocks/image-accordion/Accordion.tsx b/vendor/bencho/blocks/image-accordion/Accordion.tsx
+index 3c0e166..d124e07 100644
+--- a/vendor/bencho/blocks/image-accordion/Accordion.tsx
++++ b/vendor/bencho/blocks/image-accordion/Accordion.tsx
+@@ -125,11 +125,11 @@ const stillness = () =>
+ /* A drawn placeholder: Bencho's photographs are licensed to
+    the site and do not travel. Point this at your own. */
+ const SHOTS: { name: string; src: string }[] = [
+-  { name: "bird", src: "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20800%201200%22%20width%3D%22800%22%20height%3D%221200%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%0A%3Cdefs%3E%3ClinearGradient%20id%3D%22s%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22rgb%28228%2C228%2C230%29%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22rgb%28193%2C193%2C195%29%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%3Crect%20width%3D%22800%22%20height%3D%221200%22%20fill%3D%22url%28%23s%29%22%2F%3E%0A%3Ccircle%20cx%3D%22243%22%20cy%3D%22309%22%20r%3D%2272%22%20fill%3D%22rgb%28246%2C246%2C248%29%22%2F%3E%0A%3Cpath%20d%3D%22M0%2C1200%20L0%2C678.1%20L100%2C638.9%20L200%2C715.1%20L300%2C752.7%20L400%2C675.8%20L500%2C639.7%20L600%2C717.4%20L700%2C751.8%20L800%2C673.4%20L800%2C1200%20Z%22%20fill%3D%22rgb%28161%2C161%2C163%29%22%2F%3E%0A%3Cpath%20d%3D%22M0%2C1200%20L0%2C848.5%20L100%2C816.2%20L200%2C856.9%20L300%2C908.4%20L400%2C892.1%20L500%2C832.8%20L600%2C821.2%20L700%2C874.9%20L800%2C912.0%20L800%2C1200%20Z%22%20fill%3D%22rgb%28124%2C124%2C126%29%22%2F%3E%0A%3Cpath%20d%3D%22M0%2C1200%20L0%2C1049.7%20L100%2C1068.0%20L200%2C1050.9%20L300%2C1015.2%20L400%2C996.0%20L500%2C1012.3%20L600%2C1048.0%20L700%2C1067.9%20L800%2C1052.5%20L800%2C1200%20Z%22%20fill%3D%22rgb%2880%2C80%2C82%29%22%2F%3E%0A%3C%2Fsvg%3E" },
+-  { name: "cow", src: "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20800%201200%22%20width%3D%22800%22%20height%3D%221200%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%0A%3Cdefs%3E%3ClinearGradient%20id%3D%22s%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22rgb%28237%2C237%2C239%29%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22rgb%28196%2C196%2C198%29%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%3Crect%20width%3D%22800%22%20height%3D%221200%22%20fill%3D%22url%28%23s%29%22%2F%3E%0A%3Ccircle%20cx%3D%22338%22%20cy%3D%22400%22%20r%3D%2272%22%20fill%3D%22rgb%28246%2C246%2C248%29%22%2F%3E%0A%3Cpath%20d%3D%22M0%2C1200%20L0%2C636.0%20L100%2C678.1%20L200%2C745.7%20L300%2C742.5%20L400%2C673.1%20L500%2C636.3%20L600%2C684.6%20L700%2C749.1%20L800%2C738.0%20L800%2C1200%20Z%22%20fill%3D%22rgb%28166%2C166%2C168%29%22%2F%3E%0A%3Cpath%20d%3D%22M0%2C1200%20L0%2C908.0%20L100%2C863.4%20L200%2C819.5%20L300%2C830.1%20L400%2C882.2%20L500%2C912.0%20L600%2C883.0%20L700%2C830.8%20L800%2C819.2%20L800%2C1200%20Z%22%20fill%3D%22rgb%28119%2C119%2C121%29%22%2F%3E%0A%3Cpath%20d%3D%22M0%2C1200%20L0%2C998.3%20L100%2C1000.7%20L200%2C1025.8%20L300%2C1055.3%20L400%2C1068.0%20L500%2C1054.7%20L600%2C1025.1%20L700%2C1000.4%20L800%2C998.5%20L800%2C1200%20Z%22%20fill%3D%22rgb%2891%2C91%2C93%29%22%2F%3E%0A%3C%2Fsvg%3E" },
+-  { name: "house", src: "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20800%201200%22%20width%3D%22800%22%20height%3D%221200%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%0A%3Cdefs%3E%3ClinearGradient%20id%3D%22s%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22rgb%28223%2C223%2C225%29%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22rgb%28193%2C193%2C195%29%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%3Crect%20width%3D%22800%22%20height%3D%221200%22%20fill%3D%22url%28%23s%29%22%2F%3E%0A%3Ccircle%20cx%3D%22452%22%20cy%3D%22314%22%20r%3D%2272%22%20fill%3D%22rgb%28246%2C246%2C248%29%22%2F%3E%0A%3Cpath%20d%3D%22M0%2C1200%20L0%2C753.4%20L100%2C725.1%20L200%2C650.7%20L300%2C648.1%20L400%2C721.3%20L500%2C754.5%20L600%2C695.0%20L700%2C637.1%20L800%2C672.5%20L800%2C1200%20Z%22%20fill%3D%22rgb%28154%2C154%2C156%29%22%2F%3E%0A%3Cpath%20d%3D%22M0%2C1200%20L0%2C881.3%20L100%2C828.0%20L200%2C821.7%20L300%2C870.6%20L400%2C910.9%20L500%2C889.9%20L600%2C835.1%20L700%2C818.0%20L800%2C861.0%20L800%2C1200%20Z%22%20fill%3D%22rgb%28121%2C121%2C123%29%22%2F%3E%0A%3Cpath%20d%3D%22M0%2C1200%20L0%2C997.4%20L100%2C1007.9%20L200%2C1045.4%20L300%2C1067.9%20L400%2C1050.3%20L500%2C1012.2%20L600%2C996.3%20L700%2C1020.3%20L800%2C1057.4%20L800%2C1200%20Z%22%20fill%3D%22rgb%2891%2C91%2C93%29%22%2F%3E%0A%3C%2Fsvg%3E" },
+-  { name: "man", src: "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20800%201200%22%20width%3D%22800%22%20height%3D%221200%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%0A%3Cdefs%3E%3ClinearGradient%20id%3D%22s%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22rgb%28223%2C223%2C225%29%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22rgb%28181%2C181%2C183%29%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%3Crect%20width%3D%22800%22%20height%3D%221200%22%20fill%3D%22url%28%23s%29%22%2F%3E%0A%3Ccircle%20cx%3D%22219%22%20cy%3D%22318%22%20r%3D%2272%22%20fill%3D%22rgb%28246%2C246%2C248%29%22%2F%3E%0A%3Cpath%20d%3D%22M0%2C1200%20L0%2C734.1%20L100%2C664.9%20L200%2C637.3%20L300%2C688.3%20L400%2C749.6%20L500%2C739.2%20L600%2C671.1%20L700%2C636.2%20L800%2C681.4%20L800%2C1200%20Z%22%20fill%3D%22rgb%28158%2C158%2C160%29%22%2F%3E%0A%3Cpath%20d%3D%22M0%2C1200%20L0%2C861.3%20L100%2C816.1%20L200%2C856.9%20L300%2C910.5%20L400%2C880.7%20L500%2C821.0%20L600%2C838.4%20L700%2C901.7%20L800%2C897.4%20L800%2C1200%20Z%22%20fill%3D%22rgb%28123%2C123%2C125%29%22%2F%3E%0A%3Cpath%20d%3D%22M0%2C1200%20L0%2C1065.8%20L100%2C1064.9%20L200%2C1045.3%20L300%2C1018.2%20L400%2C998.9%20L500%2C998.4%20L600%2C1016.9%20L700%2C1044.0%20L800%2C1064.3%20L800%2C1200%20Z%22%20fill%3D%22rgb%2882%2C82%2C84%29%22%2F%3E%0A%3C%2Fsvg%3E" },
+-  { name: "queue", src: "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20800%201200%22%20width%3D%22800%22%20height%3D%221200%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%0A%3Cdefs%3E%3ClinearGradient%20id%3D%22s%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22rgb%28223%2C223%2C225%29%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22rgb%28174%2C174%2C176%29%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%3Crect%20width%3D%22800%22%20height%3D%221200%22%20fill%3D%22url%28%23s%29%22%2F%3E%0A%3Ccircle%20cx%3D%22301%22%20cy%3D%22405%22%20r%3D%2272%22%20fill%3D%22rgb%28246%2C246%2C248%29%22%2F%3E%0A%3Cpath%20d%3D%22M0%2C1200%20L0%2C735.3%20L100%2C651.0%20L200%2C655.9%20L300%2C740.3%20L400%2C736.9%20L500%2C652.5%20L600%2C654.3%20L700%2C738.8%20L800%2C738.5%20L800%2C1200%20Z%22%20fill%3D%22rgb%28158%2C158%2C160%29%22%2F%3E%0A%3Cpath%20d%3D%22M0%2C1200%20L0%2C903.3%20L100%2C846.3%20L200%2C816.5%20L300%2C859.7%20L400%2C909.5%20L500%2C889.4%20L600%2C830.3%20L700%2C823.0%20L800%2C878.7%20L800%2C1200%20Z%22%20fill%3D%22rgb%28119%2C119%2C121%29%22%2F%3E%0A%3Cpath%20d%3D%22M0%2C1200%20L0%2C1062.6%20L100%2C1037.2%20L200%2C1008.1%20L300%2C996.0%20L400%2C1009.5%20L500%2C1038.9%20L600%2C1063.5%20L700%2C1065.7%20L800%2C1043.9%20L800%2C1200%20Z%22%20fill%3D%22rgb%2884%2C84%2C86%29%22%2F%3E%0A%3C%2Fsvg%3E" },
++  { name: "bird", src: "/content-fixtures/landscape-0.jpg" },
++  { name: "cow", src: "/content-fixtures/landscape-1.jpg" },
++  { name: "house", src: "/content-fixtures/landscape-2.jpg" },
++  { name: "man", src: "/content-fixtures/landscape-3.jpg" },
++  { name: "queue", src: "/content-fixtures/landscape-0.jpg" },
+ ];
+ 
+ /* ══ Image accordion ═══════════════════════════════════════
+diff --git a/vendor/bencho/blocks/image-compare/Compare.tsx b/vendor/bencho/blocks/image-compare/Compare.tsx
+index ae2e943..7dab734 100644
+--- a/vendor/bencho/blocks/image-compare/Compare.tsx
++++ b/vendor/bencho/blocks/image-compare/Compare.tsx
+@@ -30,8 +30,8 @@ const H = 360;
+ const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
+ /* two photographs of one scene, the same size and framing: the
+    x-ray is the before, the colour the after */
+-const BEFORE = "/content-fixtures/study-0.svg";
+-const AFTER = "/content-fixtures/study-1.svg";
++const BEFORE = "/content-fixtures/landscape-0.jpg";
++const AFTER = "/content-fixtures/landscape-1.jpg";
+ 
+ export function Compare({
+   /* show the Before and After tags */
+diff --git a/vendor/bencho/blocks/label-input/LabelInput.tsx b/vendor/bencho/blocks/label-input/LabelInput.tsx
+index 308c1da..c54e93c 100644
+--- a/vendor/bencho/blocks/label-input/LabelInput.tsx
++++ b/vendor/bencho/blocks/label-input/LabelInput.tsx
+@@ -21,7 +21,6 @@ import { Eye, EyeOff } from "lucide-react";
+ 
+ const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
+ 
+-const W = 280;
+ const H = 52;
+ /* the lifted label's size, against its resting one */
+ const S = 0.78;
+@@ -41,6 +40,7 @@ export function LabelInput({
+   onValueChange,
+   label: customLabel,
+   inputType,
++  width = 280,
+ }: {
+   field?: string;
+   corner?: number;
+@@ -49,7 +49,9 @@ export function LabelInput({
+   onValueChange?: (value:string)=>void;
+   label?: string;
+   inputType?: "text" | "search" | "email";
++  width?: number;
+ } = {}) {
++  const W = Math.max(160,width);
+   const r = clamp(corner, 0, H / 2);
+   const secret = field === "Password";
+   const label = customLabel ?? (secret ? "Password" : "Email");
+diff --git a/vendor/bencho/blocks/liq-toggle/Toggle.tsx b/vendor/bencho/blocks/liq-toggle/Toggle.tsx
+index b6dfa1d..d2bdc53 100644
+--- a/vendor/bencho/blocks/liq-toggle/Toggle.tsx
++++ b/vendor/bencho/blocks/liq-toggle/Toggle.tsx
+@@ -79,11 +79,23 @@ export function Toggle({
+   stretch = 36,
+   /* how fast it crosses, 0..100 */
+   speed = 50,
++  checked,
++  onCheckedChange,
++  label = "Liquid toggle",
+ }: {
+   stretch?: number;
+   speed?: number;
++  checked?: boolean;
++  onCheckedChange?: (checked: boolean) => void;
++  label?: string;
+ } = {}) {
+-  const [on, setOn] = useState(false);
++  const [internalOn, setInternalOn] = useState(false);
++  const on = checked ?? internalOn;
++  const setOn = (next: boolean | ((value: boolean) => boolean)) => {
++    const value = typeof next === 'function' ? next(on) : next;
++    setInternalOn(value);
++    onCheckedChange?.(value);
++  };
+   /* held, so the settling spring knows to keep out of the way
+      while a finger owns the thumb */
+   const [held, setHeld] = useState(false);
+@@ -318,7 +330,7 @@ export function Toggle({
+         data-on={on}
+         role="switch"
+         aria-checked={on}
+-        aria-label="Liquid toggle"
++        aria-label={label}
+         onPointerDown={down}
+         onPointerMove={move}
+         onPointerUp={up}
+diff --git a/vendor/bencho/blocks/sound/Sound.tsx b/vendor/bencho/blocks/sound/Sound.tsx
+index fb3cec8..6e9c635 100644
+--- a/vendor/bencho/blocks/sound/Sound.tsx
++++ b/vendor/bencho/blocks/sound/Sound.tsx
+@@ -63,7 +63,7 @@ const stillness = () =>
+ 
+ /* the player's own sleeve: the mountain the code reveal uses, not
+    the shared COVER the island, pop-out and scratch card draw */
+-const COVER = "/content-fixtures/study-0.svg";
++const COVER = "/content-fixtures/landscape-0.jpg";
+ 
+ /* ══ Sound ════════════════════════════════════════════════
+    A now-playing pill that opens into a player.
+diff --git a/vendor/bencho/blocks/tilt/Tilt.tsx b/vendor/bencho/blocks/tilt/Tilt.tsx
+index cd2e0cc..8152587 100644
+--- a/vendor/bencho/blocks/tilt/Tilt.tsx
++++ b/vendor/bencho/blocks/tilt/Tilt.tsx
+@@ -124,7 +124,7 @@ const stillness = () =>
+ 
+ /* A drawn placeholder: Bencho's photographs are licensed to
+    the site and do not travel. Point this at your own. */
+-const BUTTERFLY: string = "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20520%20640%22%20width%3D%22520%22%20height%3D%22640%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%0A%3Cdefs%3E%3ClinearGradient%20id%3D%22s%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22rgb%28231%2C231%2C233%29%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22rgb%28185%2C185%2C187%29%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%3Crect%20width%3D%22520%22%20height%3D%22640%22%20fill%3D%22url%28%23s%29%22%2F%3E%0A%3Ccircle%20cx%3D%22192%22%20cy%3D%22146%22%20r%3D%2247%22%20fill%3D%22rgb%28246%2C246%2C248%29%22%2F%3E%0A%3Cpath%20d%3D%22M0%2C640%20L0%2C390.5%20L65%2C402.2%20L130%2C375.9%20L195%2C343.8%20L260%2C345.3%20L325%2C378.5%20L390%2C402.8%20L455%2C388.3%20L520%2C352.9%20L520%2C640%20Z%22%20fill%3D%22rgb%28152%2C152%2C154%29%22%2F%3E%0A%3Cpath%20d%3D%22M0%2C640%20L0%2C461.1%20L65%2C440.4%20L130%2C436.3%20L195%2C452.2%20L260%2C475.1%20L325%2C486.4%20L390%2C476.8%20L455%2C454.2%20L520%2C437.0%20L520%2C640%20Z%22%20fill%3D%22rgb%28122%2C122%2C124%29%22%2F%3E%0A%3Cpath%20d%3D%22M0%2C640%20L0%2C532.5%20L65%2C539.0%20L130%2C562.1%20L195%2C568.2%20L260%2C548.3%20L325%2C531.5%20L390%2C542.2%20L455%2C564.9%20L520%2C566.5%20L520%2C640%20Z%22%20fill%3D%22rgb%2891%2C91%2C93%29%22%2F%3E%0A%3C%2Fsvg%3E";
++const BUTTERFLY: string = "/content-fixtures/landscape-0.jpg";
+ 
+ /* ══ Tilt ═════════════════════════════════════════════════
+    A picture card that gives under the pointer.

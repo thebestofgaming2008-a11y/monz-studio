@@ -29,7 +29,7 @@
   align-items: center;
   gap: 5px;
   font-size: 10px;
-  color: #8b94ab;
+  color: #6f6e68;
 }
 .editor-title span svg {
   color: #42af8b;
@@ -50,8 +50,8 @@
   gap: 16px;
   height: 49px;
   padding: 8px 20px;
-  background: #fafbfe;
-  border-block: 1px solid #edf0f6;
+  background: #f7f7f6;
+  border-block: 1px solid #f1f1f0;
   flex: none;
 }
 .editor-toolbar select {
@@ -71,11 +71,11 @@
   background: none;
   border: none;
   padding: 6px 10px;
-  color: #8c96b0;
+  color: #6f6e68;
 }
 .device-switch button.selected {
-  background: #e9eeff;
-  color: #4263ff;
+  background: #ecebe7;
+  color: #2231dd;
 }
 .toolbar-end {
   display: flex;
@@ -87,7 +87,7 @@
   padding: 5px 8px;
   background: none;
   border: 0;
-  color: #7c88a5;
+  color: #5c5b56;
 }
 .editor-workspace {
   display: grid;
@@ -98,12 +98,12 @@
 .editor-left {
   display: flex;
   min-height: 0;
-  border-right: 1px solid #e9edf5;
+  border-right: 1px solid #ecebe7;
 }
 .editor-nav {
   width: 57px;
   flex: none;
-  background: #fafbfe;
+  background: #f7f7f6;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -116,11 +116,11 @@
   padding: 9px 2px;
   border: none;
   background: none;
-  color: #8e98b1;
+  color: #6f6e68;
 }
 .editor-nav button.selected {
-  color: #4263ff;
-  background: #eef2ff;
+  color: #2231dd;
+  background: #ecebe7;
 }
 .left-content {
   flex: 1;
@@ -156,7 +156,7 @@
   display: flex;
   flex-direction: column;
   min-width: 0;
-  background: #edf0f6;
+  background: #f1f1f0;
   padding: 0 14px 14px;
 }
 .canvas-label {
@@ -167,15 +167,15 @@
   gap: 8px;
   flex: none;
   font-size: 9px;
-  color: #9aa4b9;
+  color: #6f6e68;
 }
 .grapes-host {
   flex: 1;
   min-height: 0;
-  box-shadow: 0 4px 12px #202b5008;
+  box-shadow: 0 4px 12px #17181a08;
 }
 .editor-right {
-  border-left: 1px solid #e9edf5;
+  border-left: 1px solid #ecebe7;
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -188,7 +188,7 @@
 }
 .selection-heading > span {
   font-size: 8px;
-  color: #a0a8bc;
+  color: #6f6e68;
   letter-spacing: 1px;
 }
 .selection-heading strong {
@@ -208,8 +208,8 @@
   padding: 7px;
 }
 .inspector-tabs button.selected {
-  background: #edf1ff;
-  color: #4263ff;
+  background: #ecebe7;
+  color: #2231dd;
 }
 .inspector-content {
   overflow: auto;
@@ -224,7 +224,7 @@
 .custom-properties label {
   font-size: 10px;
   font-weight: 500;
-  color: #7884a1;
+  color: #5c5b56;
 }
 .custom-properties input,
 .custom-properties select {
@@ -238,7 +238,7 @@
   padding: 16px;
   font-size: 11px;
   line-height: 1.7;
-  color: #929bb2;
+  color: #6f6e68;
 }
 .custom-properties .panel-hint {
   padding: 0;
@@ -251,7 +251,7 @@
   padding: 2px;
 }
 .page-item.selected {
-  background: #edf1ff;
+  background: #ecebe7;
 }
 .page-item button {
   background: none;
@@ -344,15 +344,15 @@
   background: #fff;
 }
 .gjs-two-color {
-  color: #64718e;
+  color: #5c5b56;
 }
 .gjs-three-bg {
-  background: #4263ff;
+  background: #2231dd;
   color: white;
 }
 .gjs-four-color,
 .gjs-four-color-h:hover {
-  color: #4263ff;
+  color: #2231dd;
 }
 .gjs-editor {
   font-family: Inter, Arial, sans-serif;
@@ -362,7 +362,7 @@
   top: 0;
   width: 100%;
   height: 100%;
-  background: #edf0f6;
+  background: #f1f1f0;
 }
 .gjs-blocks-c {
   padding: 5px 9px;
@@ -375,17 +375,17 @@
   min-height: 78px;
   padding: 12px 5px;
   margin: 0;
-  border: 1px solid #e7ebf4;
+  border: 1px solid #ecebe7;
   box-shadow: none;
   border-radius: 8px;
   font-size: 9px;
-  color: #8390ac;
+  color: #6f6e68;
   background: #fff;
 }
 .gjs-block:hover {
   border-color: #879dff;
-  background: #f8f9ff;
-  box-shadow: 0 2px 8px #4263ff0c;
+  background: #f7f7f6;
+  box-shadow: 0 2px 8px #2231dd0c;
 }
 .gjs-block svg {
   max-height: 25px;
@@ -395,11 +395,11 @@
   margin-top: 5px;
 }
 .gjs-block-category .gjs-title {
-  background: #fafbfe;
+  background: #f7f7f6;
   border: 0;
   padding: 11px 13px;
   font-size: 10px;
-  color: #64718d;
+  color: #5c5b56;
   font-weight: 500;
 }
 .gjs-block-category {
@@ -407,7 +407,7 @@
   margin-bottom: 10px;
 }
 .gjs-sm-sector-title {
-  background: #fafbfe;
+  background: #f7f7f6;
   border: 0;
   font-size: 10px;
   letter-spacing: 0;
@@ -458,8 +458,8 @@
   background: #fff;
 }
 .gjs-clm-tag {
-  background: #edf1ff;
-  color: #4263ff;
+  background: #ecebe7;
+  color: #2231dd;
   border-radius: 4px;
   box-shadow: none;
 }
@@ -479,8 +479,8 @@
   padding: 10px 0;
 }
 .gjs-layer.gjs-selected .gjs-layer-title {
-  background: #edf1ff;
-  color: #4263ff;
+  background: #ecebe7;
+  color: #2231dd;
 }
 .gjs-trt-traits {
   padding: 0;
@@ -495,10 +495,10 @@
 .gjs-mdl-dialog {
   background: white;
   border-radius: 12px;
-  color: #202b50;
+  color: #17181a;
 }
 .gjs-mdl-header {
-  border-bottom: 1px solid #edf0f6;
+  border-bottom: 1px solid #f1f1f0;
 }
 .gjs-mdl-content {
   padding: 20px;
@@ -508,26 +508,26 @@
 }
 .gjs-am-assets-cont {
   width: 100%;
-  background: #f6f7fb;
+  background: #ffffff;
 }
 .gjs-rte-toolbar {
   background: #fff;
   border: 1px solid #e5e8f0;
-  color: #202b50;
+  color: #17181a;
   border-radius: 6px;
-  box-shadow: 0 3px 12px #202b5020;
+  box-shadow: 0 3px 12px #17181a20;
 }
 .gjs-rte-actionbar {
-  color: #202b50;
+  color: #17181a;
 }
 .gjs-rte-action {
   border-right-color: #e5e8f0;
 }
 .gjs-toolbar {
-  background: #4263ff;
+  background: #2231dd;
 }
 .gjs-badge {
-  background: #4263ff;
+  background: #2231dd;
   font-size: 10px;
 }
 .gjs-color-warn {
@@ -633,7 +633,7 @@
     flex: none;
     gap: 8px;
     padding: 8px;
-    background: #fafbfe;
+    background: #f7f7f6;
   }
   .mobile-editor-nav button {
     flex: 1;
@@ -642,7 +642,7 @@
     background: transparent;
   }
   .mobile-editor-nav .selected {
-    color: #4263ff;
+    color: #2231dd;
     background: #eaf0ff;
   }
   .editor-workspace {
@@ -720,7 +720,7 @@
   background: #f5f7fb;
 }
 .outline-item.selected {
-  box-shadow: inset 0 0 0 2px #4263ff;
+  box-shadow: inset 0 0 0 2px #2231dd;
 }
 .outline-name {
   width: 100%;
@@ -776,7 +776,7 @@
   flex: 1;
 }
 .catalog-mode .selected {
-  background: #e9eeff;
+  background: #ecebe7;
   color: #253eaa;
 }
 .catalog-field {
@@ -802,7 +802,7 @@
   gap: 8px;
   text-align: left;
   padding: 16px;
-  background: #f6f7fb;
+  background: #ffffff;
 }
 .catalog-list button span {
   line-height: 1.5;

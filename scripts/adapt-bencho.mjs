@@ -24,3 +24,8 @@ if(!dockSource.includes('navigationLabel')){
  const {execFileSync}=await import('node:child_process');
  execFileSync('git',['apply','--ignore-whitespace','scripts/bencho-editor-controls.patch']);
 }
+// Preserve workspace controls, stock fixture substitutions and responsive input geometry.
+if(!(await readFile('vendor/bencho/blocks/label-input/LabelInput.tsx','utf8')).includes('width = 280')){
+ const {execFileSync}=await import('node:child_process');
+ execFileSync('git',['apply','--ignore-whitespace','scripts/bencho-workspace-adaptations.patch']);
+}

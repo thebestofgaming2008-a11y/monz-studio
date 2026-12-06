@@ -21,7 +21,6 @@ import { Eye, EyeOff } from "lucide-react";
 
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
 
-const W = 280;
 const H = 52;
 /* the lifted label's size, against its resting one */
 const S = 0.78;
@@ -41,6 +40,7 @@ export function LabelInput({
   onValueChange,
   label: customLabel,
   inputType,
+  width = 280,
 }: {
   field?: string;
   corner?: number;
@@ -49,7 +49,9 @@ export function LabelInput({
   onValueChange?: (value:string)=>void;
   label?: string;
   inputType?: "text" | "search" | "email";
+  width?: number;
 } = {}) {
+  const W = Math.max(160,width);
   const r = clamp(corner, 0, H / 2);
   const secret = field === "Password";
   const label = customLabel ?? (secret ? "Password" : "Email");

@@ -29,7 +29,7 @@ const rate = (speed: number) => 1.6 - (speed / 100) * 1.2;
 
 /* A drawn placeholder: Bencho's photographs are licensed to
    the site and do not travel. Point this at your own. */
-const SHEEP: string = "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20600%20800%22%20width%3D%22600%22%20height%3D%22800%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%0A%3Cdefs%3E%3ClinearGradient%20id%3D%22s%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22rgb%28227%2C227%2C229%29%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22rgb%28177%2C177%2C179%29%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%3Crect%20width%3D%22600%22%20height%3D%22800%22%20fill%3D%22url%28%23s%29%22%2F%3E%0A%3Ccircle%20cx%3D%22342%22%20cy%3D%22257%22%20r%3D%2254%22%20fill%3D%22rgb%28246%2C246%2C248%29%22%2F%3E%0A%3Cpath%20d%3D%22M0%2C800%20L0%2C453.0%20L75%2C429.8%20L150%2C424.8%20L225%2C440.5%20L300%2C468.7%20L375%2C494.4%20L450%2C504.0%20L525%2C492.4%20L600%2C465.7%20L600%2C800%20Z%22%20fill%3D%22rgb%28161%2C161%2C163%29%22%2F%3E%0A%3Cpath%20d%3D%22M0%2C800%20L0%2C579.7%20L75%2C606.0%20L150%2C599.4%20L225%2C567.0%20L300%2C544.5%20L375%2C556.6%20L450%2C590.0%20L525%2C608.0%20L600%2C590.9%20L600%2C800%20Z%22%20fill%3D%22rgb%28112%2C112%2C114%29%22%2F%3E%0A%3Cpath%20d%3D%22M0%2C800%20L0%2C665.3%20L75%2C681.9%20L150%2C703.8%20L225%2C711.8%20L300%2C698.8%20L375%2C676.3%20L450%2C664.1%20L525%2C672.9%20L600%2C695.0%20L600%2C800%20Z%22%20fill%3D%22rgb%2893%2C93%2C95%29%22%2F%3E%0A%3C%2Fsvg%3E";
+const SHEEP: string = "/content-fixtures/landscape-0.jpg";
 
 /* ══ Aspect ═══════════════════════════════════════════════
    A picture and three shapes to put it in.

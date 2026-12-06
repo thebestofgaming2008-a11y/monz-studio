@@ -1,0 +1,86 @@
+[
+  {
+    "file": "landscape-0.jpg",
+    "id": "ESkw2ayO2As",
+    "creator": "Luca Bravo",
+    "source": "https://unsplash.com/photos/body-of-water-surrounded-by-pine-trees-during-daytime-ESkw2ayO2As",
+    "license": "Unsplash License",
+    "licenseURL": "https://unsplash.com/license",
+    "checked": "2026-12-05",
+    "attribution": "Optional; credited in bundled notices",
+    "permissions": {
+      "builder": "allowed",
+      "reusablePreset": "allowed",
+      "preview": "allowed",
+      "commercialClientSite": "allowed",
+      "siteExport": "allowed"
+    },
+    "basis": "License explicitly allows download, copy, modify, distribute and commercial use. Included as part of functional site components, not sold as standalone photos or a competing stock library.",
+    "restrictions": "No sale without significant modification; no competing image service. Do not imply endorsement.",
+    "modification": "JPEG resized to1200px wide, quality85. Component may crop to its viewport.",
+    "visualReview": "Landscape; no visible people. Inspected full downloaded image."
+  },
+  {
+    "file": "landscape-1.jpg",
+    "id": "8JQzyO0zAk4",
+    "creator": "Jeremy Bishop",
+    "source": "https://unsplash.com/photos/lake-in-middle-of-forest-with-pine-trees-8JQzyO0zAk4",
+    "license": "Unsplash License",
+    "licenseURL": "https://unsplash.com/license",
+    "checked": "2026-12-05",
+    "attribution": "Optional; credited in bundled notices",
+    "permissions": {
+      "builder": "allowed",
+      "reusablePreset": "allowed",
+      "preview": "allowed",
+      "commercialClientSite": "allowed",
+      "siteExport": "allowed"
+    },
+    "basis": "License explicitly allows download, copy, modify, distribute and commercial use. Included as part of functional site components, not sold as standalone photos or a competing stock library.",
+    "restrictions": "No sale without significant modification; no competing image service. Do not imply endorsement.",
+    "modification": "JPEG resized to1200px wide, quality85. Component may crop to its viewport.",
+    "visualReview": "Landscape; no visible people. Inspected full downloaded image."
+  },
+  {
+    "file": "landscape-2.jpg",
+    "id": "fguTSQeKvDE",
+    "creator": "Christopher Politano",
+    "source": "https://unsplash.com/photos/lake-and-pine-forest-mountain-landscape-fguTSQeKvDE",
+    "license": "Unsplash License",
+    "licenseURL": "https://unsplash.com/license",
+    "checked": "2026-12-05",
+    "attribution": "Optional; credited in bundled notices",
+    "permissions": {
+      "builder": "allowed",
+      "reusablePreset": "allowed",
+      "preview": "allowed",
+      "commercialClientSite": "allowed",
+      "siteExport": "allowed"
+    },
+    "basis": "License explicitly allows download, copy, modify, distribute and commercial use. Included as part of functional site components, not sold as standalone photos or a competing stock library.",
+    "restrictions": "No sale without significant modification; no competing image service. Do not imply endorsement.",
+    "modification": "JPEG resized to1200px wide, quality85. Component may crop to its viewport.",
+    "visualReview": "Landscape; no visible people. Inspected full downloaded image."
+  },
+  {
+    "file": "landscape-3.jpg",
+    "id": "YpmYfmp5sUc",
+    "creator": "Dilon Roberts",
+    "source": "https://unsplash.com/photos/lake-with-pine-forest-and-mountains-YpmYfmp5sUc",
+    "license": "Unsplash License",
+    "licenseURL": "https://unsplash.com/license",
+    "checked": "2026-12-05",
+    "attribution": "Optional; credited in bundled notices",
+    "permissions": {
+      "builder": "allowed",
+      "reusablePreset": "allowed",
+      "preview": "allowed",
+      "commercialClientSite": "allowed",
+      "siteExport": "allowed"
+    },
+    "basis": "License explicitly allows download, copy, modify, distribute and commercial use. Included as part of functional site components, not sold as standalone photos or a competing stock library.",
+    "restrictions": "No sale without significant modification; no competing image service. Do not imply endorsement.",
+    "modification": "JPEG resized to1200px wide, quality85. Component may crop to its viewport.",
+    "visualReview": "Landscape; no visible people. Inspected full downloaded image."
+  }
+]

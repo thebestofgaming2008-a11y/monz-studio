@@ -79,11 +79,23 @@ export function Toggle({
   stretch = 36,
   /* how fast it crosses, 0..100 */
   speed = 50,
+  checked,
+  onCheckedChange,
+  label = "Liquid toggle",
 }: {
   stretch?: number;
   speed?: number;
+  checked?: boolean;
+  onCheckedChange?: (checked: boolean) => void;
+  label?: string;
 } = {}) {
-  const [on, setOn] = useState(false);
+  const [internalOn, setInternalOn] = useState(false);
+  const on = checked ?? internalOn;
+  const setOn = (next: boolean | ((value: boolean) => boolean)) => {
+    const value = typeof next === 'function' ? next(on) : next;
+    setInternalOn(value);
+    onCheckedChange?.(value);
+  };
   /* held, so the settling spring knows to keep out of the way
      while a finger owns the thumb */
   const [held, setHeld] = useState(false);
@@ -318,7 +330,7 @@ export function Toggle({
         data-on={on}
         role="switch"
         aria-checked={on}
-        aria-label="Liquid toggle"
+        aria-label={label}
         onPointerDown={down}
         onPointerMove={move}
         onPointerUp={up}
