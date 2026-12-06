@@ -1,0 +1,53 @@
+/* Editor-only adaptation of Bencho's pane, dock and quiet motion treatment. */
+.canvas-pan-shield{display:none;position:absolute;inset:0;z-index:100;cursor:grab;touch-action:none}
+.canvas-pan-mode .canvas-pan-shield,.canvas-dragging .canvas-pan-shield{display:block}
+.canvas-dragging .canvas-pan-shield{cursor:grabbing}
+.canvas-pan-mode,.canvas-dragging{user-select:none!important}
+.canvas-dragging iframe{pointer-events:none}
+.editor-panel-dock{padding:8px;flex-shrink:0}
+.editor-panel-dock .gdock{width:100%;display:flex;justify-content:space-around;gap:4px;padding:4px;background:#202020;border-radius:12px;--ink:#e7e7e7}
+.editor-app .editor-panel-dock .gdock-item{flex:1;width:auto;height:44px;min-height:44px;border:0;background:none;color:var(--ink);border-radius:8px;font-size:11px}
+.editor-panel-dock .gdock-item[data-active=true]{background:#ffffff08}
+.editor-app .editor-left,.editor-app .editor-right{background:#151515}
+.editor-app .layers-panel{height:auto;min-height:100%;padding:0 8px 8px;gap:12px}
+.editor-app .frame-layers{border:0;padding:0}
+.editor-app .frame-layers>summary{list-style:none;padding:10px 8px;display:flex;align-items:center;gap:8px;font-size:11px;font-weight:500;color:#999}
+.editor-app .frame-layers>summary::-webkit-details-marker{display:none}
+.frame-layers>summary::before{content:'›';font-size:16px;transition:transform 180ms ease}
+.frame-layers[open]>summary::before{transform:rotate(90deg)}
+.frame-layers[open]>[role=tree]{animation:panel-reveal 160ms ease-out}
+.editor-app .layer-row{margin:2px 0;min-height:34px;border-radius:8px;transition:background 160ms ease,color 160ms ease}
+.editor-app .layer-row.selected{background:#ffffff0d;box-shadow:none;color:#fff}
+.editor-app .layer-row:hover{background:#ffffff08}
+.editor-app .layer-select{gap:8px;font-size:12px!important;font-weight:400}
+.editor-app .layer-chevron svg{transition:transform 180ms ease}
+.editor-app .add-page-section,.editor-app .add-inline-element{margin:6px 0 0 24px;padding:6px 8px;color:#a6a6a6!important;font-size:11px!important;min-height:32px;border-radius:8px;transition:background 160ms ease,color 160ms ease}
+.editor-app .add-page-section:hover,.editor-app .add-inline-element:hover{background:#ffffff08!important;color:#fff!important}
+.editor-app .layer-tools{position:sticky;bottom:8px;margin-top:auto;padding:4px;background:#242424e8;backdrop-filter:blur(12px);border-radius:12px}
+.editor-app .panel-title{padding:12px 16px;gap:12px}
+.editor-app .panel-title h3{font-size:12px;font-weight:500;margin:0}
+.editor-app .page-item{margin:3px 8px;padding:2px 4px;border:0;border-radius:8px;min-height:36px;transition:background 160ms ease}
+.editor-app .page-item>button{font-size:12px;min-height:32px;gap:8px;background:transparent;border:0}
+.editor-app .page-item.selected{background:#ffffff0d}
+.editor-app .selection-heading{height:40px;min-height:40px;padding:8px 16px;border:0}
+.editor-app .selection-heading strong{font-size:12px;font-weight:500}
+.editor-app .inspector-idle{padding:40px 20px;color:#888}
+.editor-app .inspector-idle svg{margin-bottom:12px}
+.editor-app .inspector-idle p{margin:0;font-size:12px}
+.editor-app .inspector-scope{padding:8px 16px;color:#999;font-size:11px}
+.editor-app .property-section{border:0;padding-bottom:8px}
+.editor-app .property-section>summary{padding:10px 16px;color:#bbb;font-weight:500}
+.editor-app .gjs-sm-sector-title{border:0;font-weight:500;padding:12px 16px}
+.editor-app .custom-properties{gap:12px;padding:12px 16px}
+.editor-app .custom-properties label{font-size:11px;color:#aaa}
+.editor-app .custom-properties input,.editor-app .custom-properties select,.editor-app .custom-properties textarea{border:1px solid transparent;background:#222;border-radius:8px;transition:border-color 160ms ease,background 160ms ease}
+.editor-app .custom-properties input:hover,.editor-app .custom-properties select:hover{background:#292929}
+.editor-app .asset-list{padding:8px 12px;gap:8px}
+.editor-app .asset-list button{border:0;border-radius:10px;background:#202020;overflow:hidden}
+@keyframes panel-reveal{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:1000px){.editor-app .layer-row,.editor-app .layer-select,.editor-app .add-page-section,.editor-app .add-inline-element,.editor-app .page-item>button{min-height:44px}.editor-app .editor-panel-dock .gdock-item{min-height:48px}}
+@media(prefers-reduced-motion:reduce){.editor-app *{scroll-behavior:auto!important;animation-duration:0s!important;transition-duration:0s!important}}
+
+.editor-app .editor-panel-dock .gdock-item{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;height:48px;padding:4px}
+.editor-panel-dock .gdock-caption{position:static;transform:none;font-size:10px;line-height:12px;opacity:1;color:inherit}
+.editor-panel-dock .gdock-dot{display:none}

@@ -1,0 +1,22 @@
+import {chromium} from 'playwright-core';
+import assert from 'node:assert/strict';
+import {mkdir} from 'node:fs/promises';
+const out='output/playwright/canvas-refinement';await mkdir(out,{recursive:true});
+const b=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true});
+const p=await b.newPage({viewport:{width:1440,height:950}});const errors=[];p.on('pageerror',e=>errors.push(String(e)));
+await p.goto('http://127.0.0.1:4173/scripts/builder-workspace-qa.html');await p.waitForTimeout(1000);
+const state=()=>p.evaluate(()=>({html:window.qaEditor.getHtml({component:window.qaEditor.Pages.getSelected().getMainComponent()}),css:window.qaEditor.getCss(),selected:window.qaEditor.getSelected()?.getId(),coords:window.qaEditor.Canvas.getCoords()}));
+await p.getByRole('button',{name:'Expand Section',exact:true}).click();await p.screenshot({path:out+'/editor-desktop.png'});
+let before=await state();
+await p.getByRole('button',{name:'Pan canvas',exact:true}).click();
+let r=await p.locator('iframe[title="Desktop design frame"]').boundingBox();
+await p.mouse.move(r.x+150,r.y+100);await p.mouse.down();await p.mouse.move(r.x+260,r.y+180,{steps:20});await p.mouse.up();
+let after=await state();assert.equal(after.html,before.html);assert.equal(after.css,before.css);assert.equal(after.selected,before.selected);assert(Math.abs(after.coords.x-before.coords.x-110)<3);assert(Math.abs(after.coords.y-before.coords.y-80)<3);
+await p.getByRole('button',{name:'Select elements',exact:true}).click();
+before=await state();r=await p.locator('iframe[title="Desktop design frame"]').boundingBox();await p.mouse.move(r.x+150,r.y+100);await p.mouse.down({button:'middle'});await p.mouse.move(r.x+220,r.y+140,{steps:15});await p.mouse.up({button:'middle'});after=await state();assert.equal(after.html,before.html);assert.equal(after.css,before.css);assert.equal(after.selected,before.selected);assert(Math.abs(after.coords.x-before.coords.x-70)<3);
+await p.keyboard.down('Space');before=await state();await p.mouse.down();await p.mouse.move(r.x+250,r.y+160,{steps:10});await p.mouse.up();await p.keyboard.up('Space');after=await state();assert.equal(after.html,before.html);
+const z=await p.evaluate(()=>window.qaEditor.Canvas.getZoom());await p.keyboard.down('Control');await p.mouse.wheel(0,-120);await p.keyboard.up('Control');await p.waitForTimeout(700);const z2=await p.evaluate(()=>window.qaEditor.Canvas.getZoom());assert(z2/z>1&&z2/z<1.21);
+await p.getByRole('button',{name:'Preview Desktop',exact:true}).click();await p.getByRole('dialog',{name:'Website preview'}).waitFor();await p.waitForTimeout(200);const box=await p.locator('iframe[title="Website page preview"]').boundingBox();assert.equal(await p.locator('#root').getAttribute('inert'),'');assert.equal(box.x,0);assert.equal(box.y,0);assert.equal(box.width,1440);assert.equal(box.height,950);
+await p.screenshot({path:out+'/preview-desktop.png'});await p.getByRole('button',{name:'Hide preview controls'}).click();assert.equal(await p.getByRole('button',{name:'Return to editor'}).count(),0);await p.getByRole('button',{name:'Show preview controls'}).click();await p.locator('.site-preview-tools').getByRole('button',{name:'Phone',exact:true}).click();await p.screenshot({path:out+'/preview-phone.png'});await p.getByRole('button',{name:'Return to editor'}).click();assert.deepEqual(errors,[]);await p.locator('.layer-select').first().click();await p.getByRole('button',{name:'Design',exact:true}).click();await p.waitForTimeout(200);await p.screenshot({path:out+'/inspector-selected.png'});
+for(const width of [768,390,320]){await p.setViewportSize({width,height:900});await p.waitForTimeout(300);await p.getByRole('button',{name:'Pages & blocks',exact:true}).click();await p.waitForTimeout(250);await p.screenshot({path:out+`/layers-${width}.png`});assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);await p.getByRole('button',{name:'Properties',exact:true}).click();await p.waitForTimeout(250);await p.screenshot({path:out+`/inspector-${width}.png`});}
+await b.close();console.log('PASS hand/middle/Space pans leave content, styles and selection unchanged; measured movement; bounded animated zoom; edge-to-edge preview; hide/show/device/return; responsive panels; no page errors');

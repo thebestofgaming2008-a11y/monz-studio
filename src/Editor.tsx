@@ -20,7 +20,6 @@ import {
   Globe2,
   Copy,
   Trash2,
-  Image,
   Layers3,
   Settings2,
   History,
@@ -54,6 +53,8 @@ import { BlockSettings, registerContentBlocks } from "./contentBlocks";
 import "./contentEditor.css";
 
 import './builderWorkspace.css';
+import './editorRefinement.css';
+import {EditorPanelNav} from './BuilderControls';
 import { publicationIssues } from "./publication";
 import { InspectorFields } from "./InspectorFields";
 
@@ -642,7 +643,7 @@ function EditorLoaded({
       setPublishing(false);
     }
   }
-  const selectedName = selected?.getName() || "No element selected";
+  const selectedName = selected?.getName() || "Page";
   void selectionTick;
   function setAttr(name: string, value: string) {
     selected?.addAttributes({ [name]: value });
@@ -822,41 +823,7 @@ function EditorLoaded({
       <nav className="mobile-editor-nav" aria-label="Editor panels">{['Insert','Canvas','Properties'].map(p=><button key={p} className={mobilePanel===p?'selected':''} aria-pressed={mobilePanel===p} onClick={()=>setMobilePanel(p)}>{p==='Insert'?'Pages & blocks':p}</button>)}</nav>
       <div className="editor-workspace" data-mobile={mobilePanel} data-panel={left} data-selection={Boolean(selected)}>
         <aside className="editor-left">
-          <div className="editor-nav">
-            {["Pages", "Layers", "Assets"].map(
-              (t) => (
-                <button
-                  className={left === t ? "selected" : ""}
-                  key={t}
-                  onClick={() => setLeft(t)}
-                  title={t}
-                >
-                  {t === "Insert" ? (
-                    <Plus size={17} />
-                  ) : t === "Layers" ? (
-                    <Layers3 size={17} />
-                  ) : t === "Pages" ? (
-                    <File size={17} />
-                  ) : t === "Assets" ? (
-                    <Image size={17} />
-                  ) : t === "Themes" ? (
-                    <Palette size={17} />
-                  ) : (
-                    <History size={17} />
-                  )}
-                  <span>
-                    {t === "Insert"
-                      ? "Add"
-                      : t === "Layers"
-                        ? "Layers"
-                        : t === "Themes"
-                          ? "Theme"
-                          : t}
-                  </span>
-                </button>
-              ),
-            )}
-          </div>
+          <EditorPanelNav value={left} onChange={setLeft}/>
           <div className="left-content">
             {left === "Themes" && site.projectType==='content' && <div className="panel-title"><h3>Page appearance</h3><p>Select an element and use Style to change typography, spacing and surfaces. Content blocks keep their own styles separate from the editor.</p></div>}
             {left === "Themes" && site.projectType!=='content' && (
@@ -967,8 +934,7 @@ function EditorLoaded({
             {left === "Assets" && (
               <>
                 <div className="panel-title">
-                  <h3>Asset library</h3>
-                  <p>Your images and documents.</p>
+                  <h3>Assets</h3>
                   <label className="button upload-button">
                     <Upload size={15} />
                     Upload file
@@ -1019,8 +985,7 @@ function EditorLoaded({
                     ))
                   ) : (
                     <p className="panel-hint">
-                      Upload an image to start your asset library. Maximum file
-                      size: 10 MB.
+                      No assets yet. Upload up to 10 MB.
                     </p>
                   )}
                 </div>
@@ -1124,21 +1089,9 @@ function EditorLoaded({
           <div className="selection-heading">
             <strong>{selectedName}</strong>{selected&&<button className="icon" aria-label="Deselect element" title="Deselect element" onClick={()=>edRef.current?.selectRemove(selected)}><X size={14}/></button>}
           </div>
-          <div className="inspector-tabs">
-            {["Content", "Design", "Advanced"].map(
-              (t) => (
-                <button
-                  key={t}
-                  className={right === t ? "selected" : ""}
-                  onClick={() => setRight(t)}
-                >
-                  {t}
-                </button>
-              ),
-            )}
-          </div>
+          <EditorPanelNav value={right} onChange={setRight} inspector/>
           <div className="inspector-content">
-            {!selected && <div className="inspector-idle"><Layers3 size={24}/><h3>Select an element</h3><p>Choose a section on the left or click an element on the canvas.</p><span>Double-click text to edit</span></div>}
+            {!selected && <div className="inspector-idle"><Layers3 size={20}/><p>Select an element</p></div>}
             {right === "Content" && <BlockSettings selected={selected} />}
             {selected && right === "Content" && !selected.getAttributes()["data-content-block"] && (
               <InspectorFields
@@ -1148,7 +1101,7 @@ function EditorLoaded({
                 refresh={() => tick((t) => t + 1)}
               />
             )}
-            {right === "Design" && selected && <><div className="inspector-scope">{device === "Mobile" ? "Phone" : device}<span>Responsive settings</span></div><details className="property-section" open><summary>Layout</summary><InspectorFields editor={themeEditor} selected={selected} group="Layout" refresh={()=>tick(t=>t+1)}/></details><details className="property-section"><summary>Visibility</summary><InspectorFields editor={themeEditor} selected={selected} group="Visibility" refresh={()=>tick(t=>t+1)}/></details></>}
+            {right === "Design" && selected && <><div className="inspector-scope">{device === "Mobile" ? "Phone" : device}</div><details className="property-section" open><summary>Layout</summary><InspectorFields editor={themeEditor} selected={selected} group="Layout" refresh={()=>tick(t=>t+1)}/></details><details className="property-section"><summary>Visibility</summary><InspectorFields editor={themeEditor} selected={selected} group="Visibility" refresh={()=>tick(t=>t+1)}/></details></>}
             <div hidden={right !== "Design" || !selected}>
               <div id="monz-selectors" />
               <div id="monz-styles" />
