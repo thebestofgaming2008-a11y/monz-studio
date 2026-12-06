@@ -62,8 +62,7 @@ export function InspectorFields({
     return (
       <div className="custom-properties">
         <p className="panel-hint">
-          Changes apply to {device?.getName() || "Desktop"}. Smaller widths
-          inherit unless overridden.
+          Smaller widths inherit these settings.
         </p>
         {selectStyle("Arrangement", "display", [
           ["block", "Stack"],

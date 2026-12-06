@@ -11,10 +11,10 @@ await p.evaluate(()=>{const e=window.qaEditor;const h=e.getSelected();h.componen
 for(const title of ['Desktop','Tablet','Phone'])assert.equal(await p.frameLocator(`iframe[title="${title} design frame"]`).getByRole('heading').innerText(),'Shared across frames');
 await p.getByRole('button',{name:'Spacing grid',exact:true}).click();assert.equal(await phone.locator('html').getAttribute('data-design-grid'),'true');
 await phone.getByRole('heading').click();if(width<=1000)await p.getByRole('button',{name:'Properties',exact:true}).click();
-await p.getByRole('button',{name:'Layout',exact:true}).click();await p.screenshot({path:'../outputs/content-qa/debug-layout.png'});console.log(await p.locator('.selection-heading').innerText(),await p.evaluate(()=>window.qaEditor.getSelected()?.getName()));await p.getByLabel('Gap',{exact:true}).selectOption('16px');
+await p.getByRole('button',{name:'Design',exact:true}).click();await p.screenshot({path:'../outputs/content-qa/debug-layout.png'});console.log(await p.locator('.selection-heading').innerText(),await p.evaluate(()=>window.qaEditor.getSelected()?.getName()));await p.getByLabel('Gap',{exact:true}).selectOption('16px');
 assert.match(await p.evaluate(()=>window.qaEditor.getCss()),/max-width: 767px/);
 if(width<=1000)await p.getByRole('button',{name:'Pages & blocks',exact:true}).click();
-await p.locator('.editor-nav').getByRole('button',{name:'Layers',exact:true}).click();await p.getByRole('button',{name:/Expand Section/}).click();
+await p.locator('.editor-nav').getByRole('button',{name:'Sections',exact:true}).click();await p.getByRole('button',{name:/Expand Section/}).click();
 await p.screenshot({path:`../outputs/content-qa/frames-${width}-layers.png`});
 const before=await p.evaluate(()=>JSON.stringify(window.qaEditor.getProjectData()));
 const stored=JSON.parse(before);assert.equal(stored.pages[0].frames.length,1);assert(!before.includes('monzFormat'));assert(!before.includes('design-grid'));

@@ -14,7 +14,7 @@ export function CanvasTools({
   editor: Editor | null;
   onDevice: (id: string) => void;
 }) {
-  const fitTarget = useRef("all");
+  const fitTarget = useRef("Desktop");
   const fitAll = useCallback(() => {
     fitTarget.current = "all";
     if (!editor || editor.Canvas.getElement().clientWidth === 0) return;
@@ -42,6 +42,7 @@ export function CanvasTools({
   const [zoom, setZoom] = useState(100),
     [grid, setGrid] = useState(false),
     [pan, setPan] = useState(false),
+    [spacePan, setSpacePan] = useState(false),
     [active, setActive] = useState("Desktop");
   const [measure, setMeasure] = useState("");
   useEffect(() => {
@@ -95,6 +96,10 @@ export function CanvasTools({
             c.x + area.left + 32 - r.left,
             c.y + area.top + 48 - r.top,
           );
+          if (!window.matchMedia("(max-width:600px)").matches) {
+            fitTarget.current = "Desktop";
+            canvas.fitViewport({ frame: main, gap: 48, ignoreHeight: true, zoom: z => Math.min(z, 100) });
+          }
           if (
             window.matchMedia("(max-width:600px)").matches &&
             canvas.getElement().clientWidth > 0
@@ -237,9 +242,55 @@ export function CanvasTools({
   }, [editor, grid]);
   useEffect(() => {
     if (!editor) return;
+    const canvas = editor.Canvas;
+    const documents = new Set<Document>();
+    canvas.getElement().tabIndex = 0;
+    canvas.getElement().setAttribute("aria-label", "Design canvas. Hold Space to pan; Shift+1 fits all frames.");
+    const typing = (e: KeyboardEvent) => (e.target as HTMLElement)?.closest?.('input,textarea,select,button,summary,a,[contenteditable="true"]');
+    const down = (e: KeyboardEvent) => {
+      if (typing(e)) return;
+      if (e.code === "Space") { e.preventDefault(); setSpacePan(true); }
+      if (e.key === "Escape") setPan(false);
+      if (e.shiftKey && e.key === "1") { e.preventDefault(); fitAll(); }
+    };
+    const up = (e: KeyboardEvent) => { if (e.code === "Space") setSpacePan(false); };
+    const reset = () => setSpacePan(false);
+    const zoomWheel = (e: WheelEvent) => {
+      if (!e.ctrlKey && !e.metaKey) return;
+      e.preventDefault();
+      canvas.setZoom(Math.max(10, Math.min(200, canvas.getZoom() * Math.exp(-e.deltaY * .006))));
+    };
+    const bind = () => {
+      [document, ...canvas.getFrames().map(f=>f.view?.el.contentDocument)].forEach(doc=>{
+        if (!doc || documents.has(doc)) return;
+        documents.add(doc); doc.addEventListener("keydown", down); doc.addEventListener("keyup", up);
+        if (doc !== document) doc.addEventListener("wheel", zoomWheel, {passive:false});
+      });
+    };
+    const wheel = (e: WheelEvent) => {
+      e.preventDefault();
+      if (e.ctrlKey || e.metaKey) {
+        canvas.setZoom(Math.max(10, Math.min(200, canvas.getZoom() * Math.exp(-e.deltaY * .006))));
+      } else {
+        const c = canvas.getCoords();
+        canvas.setCoords(c.x - (e.shiftKey ? e.deltaY : e.deltaX), c.y - (e.shiftKey ? 0 : e.deltaY));
+      }
+    };
+    bind(); editor.on("canvas:frame:load:body", bind);
+    canvas.getElement().addEventListener("wheel", wheel, {passive:false});
+    window.addEventListener("blur", reset);
+    return () => {
+      documents.forEach(doc=>{doc.removeEventListener("keydown",down);doc.removeEventListener("keyup",up);doc.removeEventListener("wheel",zoomWheel);});
+      editor.off("canvas:frame:load:body",bind);
+      canvas.getElement().removeEventListener("wheel",wheel);
+      window.removeEventListener("blur",reset);
+    };
+  }, [editor, fitAll]);
+  useEffect(() => {
+    if (!editor) return;
     const el = editor.Canvas.getElement();
-    el.classList.toggle("canvas-pan-mode", pan);
-    if (!pan) return;
+    el.classList.toggle("canvas-pan-mode", pan || spacePan);
+    if (!pan && !spacePan) return;
     let start: { x: number; y: number; cx: number; cy: number } | null = null;
     const down = (e: PointerEvent) => {
       const c = editor.Canvas.getCoords();
@@ -259,13 +310,15 @@ export function CanvasTools({
     el.addEventListener("pointerdown", down);
     el.addEventListener("pointermove", move);
     el.addEventListener("pointerup", up);
+    el.addEventListener("pointercancel", up);
     return () => {
       el.classList.remove("canvas-pan-mode");
       el.removeEventListener("pointerdown", down);
       el.removeEventListener("pointermove", move);
       el.removeEventListener("pointerup", up);
+      el.removeEventListener("pointercancel", up);
     };
-  }, [editor, pan]);
+  }, [editor, pan, spacePan]);
   const focus = (id: string) => {
     fitTarget.current = id;
     if (!editor) return;
@@ -299,7 +352,7 @@ export function CanvasTools({
       </div>
       <div className="canvas-view-tools">
         <button
-          title={pan ? "Select elements" : "Pan canvas"}
+          title={pan ? "Select elements" : "Pan canvas · hold Space"}
           aria-label={pan ? "Select elements" : "Pan canvas"}
           aria-pressed={pan}
           onClick={() => setPan(!pan)}

@@ -50,7 +50,7 @@
 .editor-app .editor-actions{width:auto;margin-left:auto;gap:4px}.editor-app .editor-actions button{height:32px;min-height:32px;padding:6px 9px;border-color:transparent}.editor-actions .icon{background:transparent}
 .editor-app .builder-more{margin-left:0;flex-shrink:0}.editor-app .builder-more summary{height:32px;width:32px;justify-content:center;padding:6px;border-radius:6px}.builder-more summary:hover,.builder-more[open] summary{background:var(--surface-3)}.builder-more summary::-webkit-details-marker{display:none}
 .editor-app .builder-more .toolbar-end{top:38px;right:0;width:200px;z-index:100}.editor-app .builder-more .toolbar-end button{font-size:12px;min-height:36px;border:0;background:transparent;padding:8px}.editor-app .builder-more .toolbar-end button:hover{background:var(--surface-3)}.editor-app .builder-more .compact-menu-history{display:none}
-.editor-app .editor-workspace{grid-template-columns:240px minmax(100px,1fr) 260px}.editor-app .editor-workspace[data-selection=false]{grid-template-columns:240px minmax(100px,1fr) 0}.editor-workspace[data-selection=false]>.editor-right{visibility:hidden;overflow:hidden}
+.editor-app .editor-workspace{grid-template-columns:264px minmax(100px,1fr) 288px}
 .editor-app .editor-left{flex-direction:column}.editor-app .editor-left .editor-nav{flex-direction:row;width:100%;padding:6px;gap:2px;border-right:0;border-bottom:1px solid var(--pane-edge)}.editor-app .editor-nav button{flex:1;min-width:0;min-height:36px;padding:5px 3px;flex-direction:row;gap:5px;font-size:10px}.editor-nav button svg{width:13px;height:13px}.editor-app .left-content{width:100%}
 .editor-app .selection-heading{flex-direction:row;align-items:center;justify-content:space-between;padding:10px 12px;min-height:48px}.selection-heading strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.selection-heading button{border:0;background:transparent;min-height:28px;flex-shrink:0}
 .editor-app .canvas-region{padding:0 12px 12px}.design-canvas-tools{min-height:40px;padding:4px 0}.canvas-measure{display:none}.design-canvas-tools .frame-switch span{display:none}
@@ -61,3 +61,57 @@
 @media(max-width:600px){.canvas-view-tools select{width:58px;min-height:32px;padding:3px}}
 .design-canvas-tools:has(button[aria-label="Spacing grid"][aria-pressed="true"]) .canvas-measure{display:block}
 .mobile-editor-nav button{padding:4px 6px}
+
+/* Stable workspace: structure / canvas / properties. Never changes width on selection. */
+.editor-app .editor-header{height:56px;min-height:56px;padding:8px 12px}
+.editor-app .editor-left,.editor-app .editor-right{background:#141414}
+.editor-app .editor-nav{background:#141414}
+.editor-app .editor-left .editor-nav{padding:8px;gap:4px}
+.editor-app .editor-nav button{flex-direction:column;gap:4px;min-height:44px;font-size:10px}
+.editor-app .editor-nav button svg{width:15px;height:15px}
+.editor-app .canvas-region{padding:0;position:relative}
+.editor-app .design-canvas-tools{height:40px;min-height:40px;padding:4px 12px;border-bottom:1px solid var(--pane-edge);background:#181818;flex-wrap:nowrap}
+.editor-app .gjs-cv-canvas{background-image:none;background-color:#202020}
+.editor-app .frame-switch button{min-height:28px;padding:4px 8px}
+.editor-app .selection-heading{height:53px;padding:12px 16px;border-bottom:1px solid var(--pane-edge)}
+.editor-app .inspector-tabs{padding:8px 12px;gap:4px;flex-wrap:nowrap;border-bottom:1px solid var(--pane-edge)}
+.editor-app .inspector-tabs button{flex:1;min-height:30px;font-size:11px}
+.inspector-idle{padding:48px 24px;text-align:center;color:var(--ink-3)}
+.inspector-idle svg{margin:0 auto 16px;opacity:.6}
+.inspector-idle h3{font-size:13px;font-weight:500;color:var(--ink);margin:0 0 8px}
+.inspector-idle p{font-size:12px;line-height:1.6;margin:0 0 24px}
+.inspector-idle span{font-size:10px;color:var(--ink-4)}
+.inspector-scope{display:flex;justify-content:space-between;font-size:11px;padding:12px 16px;color:var(--ink)}
+.inspector-scope span{font-size:10px;color:var(--ink-3)}
+.property-section{border-bottom:1px solid var(--pane-edge)}
+.property-section>summary{padding:12px 16px;font-size:11px;font-weight:600;cursor:pointer}
+.property-section .custom-properties{padding:4px 16px 16px;gap:12px}
+.property-section .custom-properties>label{display:grid;grid-template-columns:88px minmax(0,1fr);align-items:center;font-size:11px;gap:8px}
+.property-section .custom-properties input,.property-section .custom-properties select{min-width:0;width:100%;height:30px;min-height:30px;font-size:11px;padding:4px 8px;background:#202020;border:1px solid transparent}
+.property-section .custom-properties .panel-hint{font-size:10px;line-height:1.5;margin:0 0 8px}
+.editor-app #monz-selectors{display:none}
+.editor-app .gjs-sm-sector-title{background:transparent;padding:14px 16px;font-size:11px;border-bottom:1px solid var(--pane-edge)}
+.editor-app .gjs-sm-sector{border:none}
+.editor-app .layers-heading{padding:16px 12px 12px}
+.section-group-label{padding:18px 12px 8px;color:var(--ink-3);font-size:10px;font-weight:600}
+.editor-app .layer-row{min-height:34px;margin:2px 4px;border-radius:6px}
+.editor-app .layer-select{font-size:12px!important;min-height:32px}
+.editor-app .layer-row.selected{background:#3aa9ff18;box-shadow:inset 2px 0 var(--pick)}
+.editor-app .add-page-section{margin:12px;justify-content:flex-start;background:transparent;border:0;color:var(--pick);font-size:11px;min-height:34px}
+.editor-app .layer-tools{margin:4px 8px;border-top:0;background:#202020;border-radius:6px}
+.editor-app .layer-tools button{background:transparent}
+.editor-app :is(button,input,select,summary):focus-visible{outline:2px solid var(--pick);outline-offset:2px}
+@media(max-width:1000px){
+ .editor-app .editor-nav button{flex-direction:row;font-size:12px}
+ .editor-app .inspector-tabs button{min-height:44px}
+ .property-section .custom-properties>label{grid-template-columns:110px minmax(0,1fr)}
+ .property-section .custom-properties input,.property-section .custom-properties select{height:44px;font-size:16px}
+ .editor-app .layer-row,.editor-app .layer-select,.editor-app .layer-chevron,.editor-app .add-page-section,.editor-app .layer-tools button{min-height:44px}
+}
+@media(max-width:600px){
+ .editor-app .editor-header{height:56px;min-height:56px;padding:4px 6px}
+ .editor-app .design-canvas-tools{height:44px;padding:4px;gap:0}
+ .editor-app .frame-switch button{padding:4px;font-size:10px;min-height:36px}
+ .editor-app .canvas-view-tools button{min-height:36px;padding:5px}
+ .editor-app .canvas-region{padding:0}
+}

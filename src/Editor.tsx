@@ -145,8 +145,8 @@ function configure(ed: GEditor) {
 const sectors = [
   {
     id: "Layout",
-    name: "Layout",
-    open: true,
+    name: "Advanced layout",
+    open: false,
     buildProps: [
       "display",
       "position",
@@ -309,13 +309,13 @@ function EditorLoaded({
   } | null>(null);
   const [status, setStatus] = useState("All changes saved"),
     [error, setError] = useState(""),
-    [left, setLeft] = useState("Pages"),
+    [left, setLeft] = useState("Layers"),
     [right, setRight] = useState("Content"),
     [selected, setSelected] = useState<Component | null>(null),
     [selectionTick, tick] = useState(0),
     [pages, setPages] = useState<{ id: string; name: string }[]>([]),
     [pageId, setPageId] = useState(""),
-    [, setDevice] = useState("Desktop"),
+    [device, setDevice] = useState("Desktop"),
     [preview, setPreview] = useState<ExportPage | null>(null),
     [dialog, setDialog] = useState(""),
     [search, setSearch] = useState(""),
@@ -844,7 +844,7 @@ function EditorLoaded({
                     {t === "Insert"
                       ? "Add"
                       : t === "Layers"
-                        ? "Layers"
+                        ? "Sections"
                         : t === "Themes"
                           ? "Theme"
                           : t}
@@ -890,7 +890,7 @@ function EditorLoaded({
               </details>
             </div>
             <div hidden={left !== "Layers"}>
-              <SectionOutline editor={themeEditor} />
+              <SectionOutline editor={themeEditor} onAdd={() => setLeft("Insert")} />
               <div id="monz-layers" hidden />
             </div>
             {left === "Pages" && (
@@ -1144,7 +1144,7 @@ function EditorLoaded({
             <strong>{selectedName}</strong>{selected&&<button className="icon" aria-label="Deselect element" title="Deselect element" onClick={()=>edRef.current?.selectRemove(selected)}><X size={14}/></button>}
           </div>
           <div className="inspector-tabs">
-            {["Content", "Layout", "Style", "Visibility", "Advanced"].map(
+            {["Content", "Design", "Advanced"].map(
               (t) => (
                 <button
                   key={t}
@@ -1157,8 +1157,9 @@ function EditorLoaded({
             )}
           </div>
           <div className="inspector-content">
+            {!selected && <div className="inspector-idle"><Layers3 size={24}/><h3>Select an element</h3><p>Choose a section on the left or click an element on the canvas.</p><span>Double-click text to edit</span></div>}
             {right === "Content" && <BlockSettings selected={selected} />}
-            {["Content", "Layout", "Visibility"].includes(right) && !(right === "Content" && selected?.getAttributes()["data-content-block"]) && (
+            {selected && right === "Content" && !selected.getAttributes()["data-content-block"] && (
               <InspectorFields
                 editor={themeEditor}
                 selected={selected}
@@ -1166,17 +1167,12 @@ function EditorLoaded({
                 refresh={() => tick((t) => t + 1)}
               />
             )}
-            {right === "Style" && !selected && (
-              <p className="panel-hint">
-                Select an element on the canvas or in Layers to edit its
-                appearance.
-              </p>
-            )}
-            <div hidden={right !== "Style" || !selected}>
+            {right === "Design" && selected && <><div className="inspector-scope">{device === "Mobile" ? "Phone" : device}<span>Responsive settings</span></div><details className="property-section" open><summary>Layout</summary><InspectorFields editor={themeEditor} selected={selected} group="Layout" refresh={()=>tick(t=>t+1)}/></details><details className="property-section"><summary>Visibility</summary><InspectorFields editor={themeEditor} selected={selected} group="Visibility" refresh={()=>tick(t=>t+1)}/></details></>}
+            <div hidden={right !== "Design" || !selected}>
               <div id="monz-selectors" />
               <div id="monz-styles" />
             </div>
-            <div hidden={right !== "Advanced"}>
+            <div hidden={right !== "Advanced" || !selected}>
               <div id="monz-traits" />
               {selected ? (
                 <div className="custom-properties">

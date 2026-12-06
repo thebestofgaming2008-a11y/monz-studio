@@ -12,6 +12,7 @@ import {
   Square,
   Type,
   Image,
+  Plus,
 } from "lucide-react";
 import {
   contentSections,
@@ -19,7 +20,7 @@ import {
   moveSection,
   toggleSection,
 } from "./composerModel";
-export function SectionOutline({ editor }: { editor: Editor | null }) {
+export function SectionOutline({ editor, onAdd }: { editor: Editor | null; onAdd?: () => void }) {
   const [, refresh] = useState(0),
     [expanded, setExpanded] = useState<Set<string>>(new Set());
   useEffect(() => {
@@ -34,7 +35,6 @@ export function SectionOutline({ editor }: { editor: Editor | null }) {
   const selected = editor.getSelected();
   const select = (c: Component) => {
     editor.select(c);
-    editor.Canvas.scrollTo(c);
   };
   const row = (c: Component, depth = 0): React.ReactNode => {
     const children = c
@@ -154,14 +154,18 @@ export function SectionOutline({ editor }: { editor: Editor | null }) {
   return (
     <div className="layers-panel">
       <div className="layers-heading">
-        <h3>Layers</h3>
+        <h3>Page structure</h3>
         <span>{editor.Pages.getSelected()?.getName()}</span>
       </div>
       <div role="tree" aria-label="Page layers">
-        {contentSections(editor).map((c) => row(c))}
+        {contentSections(editor).map((c, i, sections) => {
+          const group = (node: Component) => /^(header|nav)$/.test(node.get("tagName") || "") ? "Header" : node.get("tagName") === "footer" ? "Footer" : "Page content";
+          return <div key={c.cid} role="none">{(i === 0 || group(c) !== group(sections[i-1])) && <div className="section-group-label" role="presentation">{group(c)}</div>}{row(c)}</div>;
+        })}
       </div>
+      {onAdd && <button className="add-page-section" onClick={()=>{editor.selectRemove(editor.getSelectedAll());onAdd();}}><Plus size={14}/>Add block at page end</button>}
       {!contentSections(editor).length && (
-        <p className="panel-hint">No layers yet. Add a block to start.</p>
+        <p className="panel-hint">Your page is empty. Add your first block.</p>
       )}
       {selected && (
         <div className="layer-tools" aria-label="Selected layer actions">
