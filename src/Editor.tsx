@@ -28,6 +28,7 @@ import {
   File,
   ChevronRight,
   Palette,
+  Ellipsis,
 } from "lucide-react";
 import JSZip from "jszip";
 import DOMPurify from "dompurify";
@@ -314,7 +315,7 @@ function EditorLoaded({
     [selectionTick, tick] = useState(0),
     [pages, setPages] = useState<{ id: string; name: string }[]>([]),
     [pageId, setPageId] = useState(""),
-    [device, setDevice] = useState("Desktop"),
+    [, setDevice] = useState("Desktop"),
     [preview, setPreview] = useState<ExportPage | null>(null),
     [dialog, setDialog] = useState(""),
     [search, setSearch] = useState(""),
@@ -725,6 +726,18 @@ function EditorLoaded({
             {status}
           </span>
         </div>
+        <div className="header-page">        <select
+          aria-label="Current page"
+          value={pageId}
+          onChange={(e) => edRef.current?.Pages.select(e.target.value)}
+        >
+          {pages.map((p) => (
+            <option key={p.id} value={p.id}>
+              {p.name}
+            </option>
+          ))}
+        </select>
+</div>
         <div className="editor-actions">
           <button
             className="icon"
@@ -741,10 +754,6 @@ function EditorLoaded({
             onClick={() => edRef.current?.UndoManager.redo()}
           >
             <Redo2 size={17} />
-          </button>
-          <button title="Site settings" onClick={() => setDialog("settings")}>
-            <Settings2 size={16} />
-            <span>Settings</span>
           </button>
           <button
             aria-label="Preview"
@@ -775,28 +784,7 @@ function EditorLoaded({
             <span>Publish</span>
           </button>
         </div>
-      </header>
-      {error && (
-        <div className="editor-error" role="alert">
-          {error}
-          <button onClick={() => setError("")} aria-label="Dismiss error">
-            <X size={14} />
-          </button>
-        </div>
-      )}
-      <div className="editor-toolbar">
-        <select
-          aria-label="Current page"
-          value={pageId}
-          onChange={(e) => edRef.current?.Pages.select(e.target.value)}
-        >
-          {pages.map((p) => (
-            <option key={p.id} value={p.id}>
-              {p.name}
-            </option>
-          ))}
-        </select>
-        <details className="builder-more"><summary>More <ChevronRight size={14}/></summary><div className="toolbar-end"><button onClick={()=>{setLeft("Themes");setMobilePanel("Insert");}}><Palette size={15}/> Appearance</button><button onClick={()=>{setLeft("History");setMobilePanel("Insert");}}><History size={15}/> Version history</button>
+        <details className="builder-more" onKeyDown={e=>{if(e.key==="Escape"){e.currentTarget.open=false;e.currentTarget.querySelector("summary")?.focus();}}} onClick={e=>{if((e.target as HTMLElement).closest("button"))e.currentTarget.open=false;}}><summary aria-label="Editor menu" title="Editor menu"><Ellipsis size={18}/></summary><div className="toolbar-end"><button onClick={()=>setDialog("settings")}><Settings2 size={15}/> Site settings</button><button className="compact-menu-history" disabled={!themeEditor?.UndoManager.hasUndo()} onClick={()=>edRef.current?.UndoManager.undo()}><Undo2 size={15}/> Undo</button><button className="compact-menu-history" disabled={!themeEditor?.UndoManager.hasRedo()} onClick={()=>edRef.current?.UndoManager.redo()}><Redo2 size={15}/> Redo</button><button onClick={()=>{setLeft("Themes");setMobilePanel("Insert");}}><Palette size={15}/> Appearance</button><button onClick={()=>{setLeft("History");setMobilePanel("Insert");}}><History size={15}/> Version history</button>
           {site.projectType!=='content'&&<button title="Browse themes" onClick={() => setDialog("themes")}>
             <Palette size={15} /> Themes
           </button>}
@@ -818,9 +806,17 @@ function EditorLoaded({
             <Upload size={15} /> Import
           </button>
         </div></details>
-      </div>
+      </header>
+      {error && (
+        <div className="editor-error" role="alert">
+          {error}
+          <button onClick={() => setError("")} aria-label="Dismiss error">
+            <X size={14} />
+          </button>
+        </div>
+      )}
       <nav className="mobile-editor-nav" aria-label="Editor panels">{['Insert','Canvas','Properties'].map(p=><button key={p} className={mobilePanel===p?'selected':''} aria-pressed={mobilePanel===p} onClick={()=>setMobilePanel(p)}>{p==='Insert'?'Pages & blocks':p}</button>)}</nav>
-      <div className="editor-workspace" data-mobile={mobilePanel} data-panel={left}>
+      <div className="editor-workspace" data-mobile={mobilePanel} data-panel={left} data-selection={Boolean(selected)}>
         <aside className="editor-left">
           <div className="editor-nav">
             {["Pages", "Layers", "Insert", "Assets"].map(
@@ -1141,17 +1137,11 @@ function EditorLoaded({
           </div>
         </aside>
         <main className="canvas-region">
-          <div className="canvas-label">
-            <span>{pages.find((p) => p.id === pageId)?.name} <span> / </span> {device}</span>
-            <button onClick={()=>{setLeft('Insert');setMobilePanel('Insert');}}><Plus size={15}/> Add block</button>
-            {selected && <button onClick={()=>setMobilePanel('Properties')}><Settings2 size={15}/> Edit {selectedName}</button>}
-          </div>
           <CanvasTools editor={themeEditor} onDevice={setDevice}/><div ref={host} className="grapes-host" />
         </main>
         <aside className="editor-right">
           <div className="selection-heading">
-            <span>SELECTED ELEMENT</span>
-            <strong>{selectedName}</strong>
+            <strong>{selectedName}</strong>{selected&&<button className="icon" aria-label="Deselect element" title="Deselect element" onClick={()=>edRef.current?.selectRemove(selected)}><X size={14}/></button>}
           </div>
           <div className="inspector-tabs">
             {["Content", "Layout", "Style", "Visibility", "Advanced"].map(
@@ -1589,4 +1579,5 @@ function EditorLoaded({
     </div>
   );
 }
+
 

@@ -1,6 +1,6 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef, useCallback } from "react";
 import type { Editor } from "grapesjs";
-import { Grid2X2, Hand, MousePointer2, Scan, Minus, Plus } from "lucide-react";
+import { Grid2X2, Hand, MousePointer2, Scan } from "lucide-react";
 import "./designCanvas.css";
 const formats = [
   { id: "Desktop", label: "Desktop", width: 1200, x: 0 },
@@ -14,7 +14,9 @@ export function CanvasTools({
   editor: Editor | null;
   onDevice: (id: string) => void;
 }) {
-  const fitAll = () => {
+  const fitTarget = useRef("all");
+  const fitAll = useCallback(() => {
+    fitTarget.current = "all";
     if (!editor || editor.Canvas.getElement().clientWidth === 0) return;
     const canvas = editor.Canvas;
     canvas.fitViewport({
@@ -36,7 +38,7 @@ export function CanvasTools({
         c.y + area.top + 48 - r.top,
       );
     });
-  };
+  }, [editor]);
   const [zoom, setZoom] = useState(100),
     [grid, setGrid] = useState(false),
     [pan, setPan] = useState(false),
@@ -101,6 +103,7 @@ export function CanvasTools({
             if (phone) {
               editor.getModel().setCurrentFrame(phone.view);
               editor.setDevice("Mobile");
+              fitTarget.current = "Mobile";
               canvas.fitViewport({
                 frame: phone,
                 gap: 16,
@@ -149,12 +152,16 @@ export function CanvasTools({
         });
       }
     };
-    let observed:HTMLElement|undefined;
-    const dimensions=new ResizeObserver(()=>measured());
+    let observed: HTMLElement | undefined;
+    const dimensions = new ResizeObserver(() => measured());
     const measured = () => {
       const selected = editor.getSelected();
       const el = selected?.getEl();
-      if(observed!==el){dimensions.disconnect();observed=el;if(el)dimensions.observe(el);}
+      if (observed !== el) {
+        dimensions.disconnect();
+        observed = el;
+        if (el) dimensions.observe(el);
+      }
       if (!el) {
         setMeasure("");
         return;
@@ -192,12 +199,29 @@ export function CanvasTools({
   }, [editor, onDevice]);
   useEffect(() => {
     if (!editor) return;
+    let previousWidth = editor.Canvas.getElement().clientWidth;
     const resize = new ResizeObserver(() => {
-      if (editor.Canvas.getElement().clientWidth > 0) editor.Canvas.refresh();
+      const width = editor.Canvas.getElement().clientWidth;
+      if (width > 0) {
+        editor.Canvas.refresh();
+        if (previousWidth > 0 && width !== previousWidth) {
+          const index = formats.findIndex((f) => f.id === fitTarget.current);
+          const frame = editor.Canvas.getFrames()[index];
+          if (frame)
+            editor.Canvas.fitViewport({
+              frame,
+              gap: 16,
+              ignoreHeight: true,
+              zoom: (z) => Math.min(z, 100),
+            });
+          else fitAll();
+        }
+        previousWidth = width;
+      }
     });
     resize.observe(editor.Canvas.getElement());
     return () => resize.disconnect();
-  }, [editor]);
+  }, [editor, fitAll]);
   useEffect(() => {
     if (!editor) return;
     const apply = () =>
@@ -243,6 +267,7 @@ export function CanvasTools({
     };
   }, [editor, pan]);
   const focus = (id: string) => {
+    fitTarget.current = id;
     if (!editor) return;
     const i = formats.findIndex((f) => f.id === id);
     const frame = editor.Canvas.getFrames()[i];
@@ -289,19 +314,19 @@ export function CanvasTools({
         >
           <Grid2X2 size={14} />
         </button>
-        <button
-          aria-label="Zoom out"
-          onClick={() => editor?.Canvas.setZoom(Math.max(10, zoom - 10))}
+        <select
+          aria-label="Canvas zoom"
+          value={zoom}
+          onChange={(e) => editor?.Canvas.setZoom(Number(e.target.value))}
         >
-          <Minus size={14} />
-        </button>
-        <output aria-label="Canvas zoom">{zoom}%</output>
-        <button
-          aria-label="Zoom in"
-          onClick={() => editor?.Canvas.setZoom(Math.min(150, zoom + 10))}
-        >
-          <Plus size={14} />
-        </button>
+          {Array.from(new Set([10, 25, 50, 75, 100, 150, zoom]))
+            .sort((a, b) => a - b)
+            .map((n) => (
+              <option key={n} value={n}>
+                {n}%
+              </option>
+            ))}
+        </select>
         <button
           aria-label="Fit all frames"
           title="Fit all frames"
