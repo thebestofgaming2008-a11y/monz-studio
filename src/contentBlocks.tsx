@@ -482,10 +482,12 @@ export function ContentLibrary({
   editor,
   onInserted,
   projectType = "content",
+  insertInto,
 }: {
   editor: Editor | null;
   onInserted: () => void;
   projectType?: ProjectType;
+  insertInto?: import('grapesjs').Component | null;
 }) {
   const [query, setQuery] = useState(""),
     [category, setCategory] = useState("All"),
@@ -580,8 +582,8 @@ export function ContentLibrary({
               onClick={() => {
                 if (!editor) return;
                 const current = editor.getSelected();
-                const parent = current?.parent() || editor.getWrapper();
-                const at = current
+                const parent = insertInto || (insertInto === null ? editor.Pages.getSelected()?.getMainComponent() : current?.parent() || editor.getWrapper());
+                const at = insertInto !== undefined ? undefined : current
                   ? parent?.components().indexOf(current)
                   : undefined;
                 const block = parent?.append(

@@ -115,3 +115,37 @@
  .editor-app .canvas-view-tools button{min-height:36px;padding:5px}
  .editor-app .canvas-region{padding:0}
 }
+/* Canvas studio: world-space frame controls and persistent guides. */
+.editor-app .editor-header{height:44px;min-height:44px;padding:4px 10px}
+.editor-app .editor-title span{font-size:9px}.editor-app .editor-title strong{font-size:11px}
+.editor-app .editor-header button{min-height:30px;height:30px}
+.editor-app .design-canvas-tools{height:32px;min-height:32px;padding:2px 24px}
+.design-frame::before{display:none}
+.canvas-frame-bar{position:absolute;top:calc(-30px / var(--canvas-scale,1));left:0;width:100%;height:calc(24px / var(--canvas-scale,1));font-size:calc(11px / var(--canvas-scale,1));display:flex;align-items:center;justify-content:space-between;color:#b4b4b4;cursor:default}
+.canvas-frame-bar button{height:100%;min-height:0!important;font-size:inherit!important;padding:0 calc(8px / var(--canvas-scale,1))!important;background:#303030;color:#fff;border:0;border-radius:4px;cursor:pointer}
+.canvas-guides{position:absolute;inset:0;pointer-events:none;z-index:8;overflow:hidden}
+.canvas-guide{position:absolute!important;border:0!important;padding:0!important;min-height:0!important;min-width:0!important;border-radius:0!important;background:transparent!important;pointer-events:auto}
+.canvas-guide-x{top:0;width:7px;height:100%;cursor:ew-resize;transform:translateX(-3px);border-left:1px solid #d464ff!important}
+.canvas-guide-y{left:0;height:7px;width:100%;cursor:ns-resize;transform:translateY(-3px);border-top:1px solid #d464ff!important}
+.canvas-ruler{position:absolute;z-index:9;background:#191919;color:#858585;font:9px var(--font-ui);overflow:hidden;touch-action:none}
+.canvas-ruler-top{left:18px;right:0;top:0;height:18px;cursor:ns-resize}
+.canvas-ruler-left{left:0;top:18px;bottom:0;width:18px;cursor:ew-resize}
+.canvas-ruler span{position:absolute;border-left:1px solid #444;padding-left:4px;pointer-events:none}
+.canvas-ruler-left span{writing-mode:vertical-rl;border-top:1px solid #444;border-left:0;padding-top:4px}
+.frame-layers{border-bottom:1px solid var(--pane-edge);padding:4px}
+.frame-layers>summary{padding:10px 8px;cursor:pointer;font-size:11px;font-weight:600}
+.frame-layers>summary span{font-weight:400;font-size:9px;color:var(--ink-4);float:right}
+.add-inline-element{margin:4px 8px 8px 32px;background:transparent!important;border:0!important;color:var(--pick)!important;font-size:10px!important;justify-content:flex-start!important}
+.insert-catalog{overflow:auto;min-height:0}.insert-catalog .catalog-list{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}.insert-primitives{display:flex;gap:8px;padding:16px;flex-wrap:wrap}.insert-primitives button{flex:1;min-width:100px;min-height:44px}
+.editor-live-preview{position:relative;padding-bottom:80px!important}
+.editor-live-preview .theme-controls{display:none}
+.preview-device-dock{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:110;display:flex;align-items:center;gap:12px;background:#1a1a1ae8;padding:8px 12px;border:1px solid #ffffff20;border-radius:18px;box-shadow:0 12px 40px #0005;color:#fff}
+.preview-device-dock>button{display:flex;gap:6px;align-items:center;background:transparent;border:0;color:#fff;font-size:12px;white-space:nowrap}
+.editor-app .overlay:has(.editor-live-preview) .modal{width:calc(100vw - 24px);max-width:none;height:calc(100dvh - 24px);max-height:none}
+.editor-live-preview .theme-preview-viewport{height:calc(100dvh - 110px);overflow:auto}
+@media(max-width:600px){.editor-app .editor-header{min-height:48px;height:48px}.editor-app .design-canvas-tools{min-height:40px;height:40px;padding:2px}.preview-device-dock{bottom:12px;padding:6px;gap:4px}.insert-catalog .catalog-list{grid-template-columns:1fr}.frame-layers summary,.add-inline-element{min-height:44px}}
+.page-actions{position:relative}.page-actions summary{list-style:none;padding:8px;cursor:pointer}.page-actions>div{position:absolute;right:0;top:30px;width:170px;padding:6px;z-index:20;background:#242424;border:1px solid #ffffff20;border-radius:8px}.editor-app .page-actions button{width:100%;display:flex;gap:8px;justify-content:flex-start;padding:8px;min-height:34px;background:transparent;border:0;font-size:11px}
+.position-fields{display:grid;grid-template-columns:1fr 1fr;gap:8px}.position-fields label{display:flex;align-items:center;gap:8px;font-size:10px;color:var(--ink-3)}.position-fields input{width:100%;min-width:0!important;height:30px;font-size:11px}
+.insert-modes{display:flex;gap:4px;padding:12px 16px}.insert-modes button{min-height:36px;border:0;background:transparent;font-size:12px}.insert-modes button[aria-pressed=true]{background:var(--surface-3)}.insert-catalog>.builder-search{padding:0 16px}.native-insert-grid{padding:16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.native-insert-grid>button{padding:0;overflow:hidden;display:flex;flex-direction:column;align-items:stretch;text-align:left;background:var(--surface-2);border:1px solid var(--pane-edge)}.native-insert-grid strong{padding:12px;font-size:12px}.native-insert-grid iframe{width:100%;height:160px;border:0;pointer-events:none;background:#fff}.element-insert-symbol{padding:24px;font-size:26px;color:var(--ink-3)}@media(max-width:600px){.native-insert-grid{grid-template-columns:1fr}.insert-modes{padding:8px}.insert-modes button{font-size:11px;min-height:44px}}
+.canvas-distance-guides{position:absolute;inset:0;pointer-events:none;z-index:10;overflow:hidden}.canvas-distance-guides>div{position:absolute;color:#ff6ba8;font:10px var(--font-ui)}.canvas-distance-x{height:1px;border-top:1px solid #ff6ba8}.canvas-distance-y{width:1px;border-left:1px solid #ff6ba8}.canvas-distance-guides span{position:absolute;padding:2px 4px;background:#272127;border-radius:3px;white-space:nowrap}.canvas-distance-x span{left:50%;top:-19px;transform:translateX(-50%)}.canvas-distance-y span{top:50%;right:5px;transform:translateY(-50%)}
+.editor-live-preview .theme-preview-viewport{display:block;position:relative;overflow:hidden;padding:0}.editor-live-preview .theme-preview-viewport iframe{display:block;flex:none;border:0}.section-miniature{display:block;position:relative;aspect-ratio:1.5;overflow:hidden;background:#fff}.section-miniature iframe{position:absolute;left:0;top:0;max-width:none!important}

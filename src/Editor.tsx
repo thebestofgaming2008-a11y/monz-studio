@@ -23,7 +23,6 @@ import {
   Image,
   Layers3,
   Settings2,
-  Search,
   History,
   File,
   ChevronRight,
@@ -48,9 +47,10 @@ import {
 import { SitePreview } from "./SitePreview";
 import { deduplicateStyles } from "./themeModel";
 import { PageComposer } from "./PageComposer";
+import { InsertDialog } from './InsertDialog';
 import { CanvasTools } from "./CanvasTools";
 import { SectionOutline } from "./SectionOutline";
-import { ContentLibrary, BlockSettings, registerContentBlocks } from "./contentBlocks";
+import { BlockSettings, registerContentBlocks } from "./contentBlocks";
 import "./contentEditor.css";
 
 import './builderWorkspace.css';
@@ -292,6 +292,8 @@ function EditorLoaded({
   const [exporting,setExporting]=useState(false);
   const [themeBusy, setThemeBusy] = useState(false);
   const [previewPages, setPreviewPages] = useState<ExportPage[]>([]);
+  const [previewDevice,setPreviewDevice] = useState("Desktop");
+  const [insertTarget,setInsertTarget] = useState<Component | null>(null);
   const [themeEditor, setThemeEditor] = useState<GEditor | null>(null);
   const host = useRef<HTMLDivElement>(null),
     edRef = useRef<GEditor | null>(null),
@@ -318,7 +320,7 @@ function EditorLoaded({
     [device, setDevice] = useState("Desktop"),
     [preview, setPreview] = useState<ExportPage | null>(null),
     [dialog, setDialog] = useState(""),
-    [search, setSearch] = useState(""),
+    [search] = useState(""),
     [publishing, setPublishing] = useState(false);
   const convex = useConvex(),
     save = useAction(api.workspace.saveSnapshot),
@@ -433,7 +435,7 @@ function EditorLoaded({
       },
       deviceManager: {
         devices: [
-          { id: "Desktop", name: "Desktop", width: "1200px" },
+          { id: "Desktop", name: "Desktop", width: "1200px", widthMedia: "" },
           { id: "Tablet", name: "Tablet", width: "820px", widthMedia: "991px" },
           { id: "Mobile", name: "Mobile", width: "390px", widthMedia: "767px" },
         ],
@@ -559,7 +561,9 @@ function EditorLoaded({
       });
       if (!r.ok) throw new Error("Upload failed.");
       const { storageId } = await r.json();
-      await addAsset({ storageId, name: file.name });
+      const assetId = await addAsset({ storageId, name: file.name });
+      const rows = await convex.query(api.workspace.assets);
+      return rows.find(a=>a.id===assetId)?.url || undefined;
     } catch (e) {
       setError(errorText(e));
     }
@@ -819,7 +823,7 @@ function EditorLoaded({
       <div className="editor-workspace" data-mobile={mobilePanel} data-panel={left} data-selection={Boolean(selected)}>
         <aside className="editor-left">
           <div className="editor-nav">
-            {["Pages", "Layers", "Insert", "Assets"].map(
+            {["Pages", "Layers", "Assets"].map(
               (t) => (
                 <button
                   className={left === t ? "selected" : ""}
@@ -844,7 +848,7 @@ function EditorLoaded({
                     {t === "Insert"
                       ? "Add"
                       : t === "Layers"
-                        ? "Sections"
+                        ? "Layers"
                         : t === "Themes"
                           ? "Theme"
                           : t}
@@ -861,36 +865,9 @@ function EditorLoaded({
                 openLibrary={() => setDialog("themes")}
               />
             )}
-            <div hidden={left !== "Insert"}>
-              <ContentLibrary
-                projectType={site.projectType ?? "store"}
-                editor={themeEditor}
-                onInserted={() => {
-                  setLeft("Layers");
-                  setRight("Content");
-                  setMobilePanel("Canvas");
-                }}
-              />
-              <details>
-                <summary>Advanced elements</summary>
-                <div className="panel-title">
-                  <h3>Add to your page</h3>
-                  <p>Click to add, or drag onto the canvas.</p>
-                </div>
-                <div className="search compact">
-                  <Search size={14} />
-                  <input
-                    aria-label="Search blocks"
-                    placeholder="Search blocks…"
-                    value={search}
-                    onChange={(e) => setSearch(e.target.value)}
-                  />
-                </div>
-                <div id="monz-blocks" />
-              </details>
-            </div>
+            <div hidden><div id="monz-blocks" /></div>
             <div hidden={left !== "Layers"}>
-              <SectionOutline editor={themeEditor} onAdd={() => setLeft("Insert")} />
+              <SectionOutline editor={themeEditor} onAdd={(target)=>{setInsertTarget(target||null);setDialog("insert");}} />
               <div id="monz-layers" hidden />
             </div>
             {left === "Pages" && (
@@ -913,6 +890,7 @@ function EditorLoaded({
                       <File size={15} />
                       {p.name}
                     </button>
+                    <details className="page-actions"><summary aria-label={`Actions for ${p.name}`}><Ellipsis size={14}/></summary><div>
                     <button
                       className="icon"
                       title="Set as homepage"
@@ -927,7 +905,7 @@ function EditorLoaded({
                         );
                       }}
                     >
-                      <Globe2 size={13} />
+                      <Globe2 size={13} /><span>Set as homepage</span>
                     </button>
                     <button
                       className="icon"
@@ -947,7 +925,7 @@ function EditorLoaded({
                         }
                       }}
                     >
-                      ✎
+                      Rename
                     </button>
                     <button
                       className="icon"
@@ -968,7 +946,7 @@ function EditorLoaded({
                         if (next) ed.Pages.select(next);
                       }}
                     >
-                      <Copy size={13} />
+                      <Copy size={13} /><span>Duplicate</span>
                     </button>
                     <button
                       className="icon"
@@ -979,8 +957,9 @@ function EditorLoaded({
                           edRef.current?.Pages.remove(p.id);
                       }}
                     >
-                      <Trash2 size={13} />
+                      <Trash2 size={13} /><span>Delete</span>
                     </button>
+                    </div></details>
                   </div>
                 ))}
               </>
@@ -1009,6 +988,8 @@ function EditorLoaded({
                       <button
                         key={a.id}
                         title={a.name}
+                        draggable={a.type.startsWith("image/")}
+                        onDragStart={e=>{if(a.url)e.dataTransfer.setData("application/monz-image",a.url);}}
                         onClick={() => {
                           if (!a.url) return;
                           const ed = edRef.current!;
@@ -1137,7 +1118,7 @@ function EditorLoaded({
           </div>
         </aside>
         <main className="canvas-region">
-          <CanvasTools editor={themeEditor} onDevice={setDevice}/><div ref={host} className="grapes-host" />
+          <CanvasTools editor={themeEditor} onDevice={setDevice} onUpload={upload} onError={setError} onPreview={d=>{setPreviewDevice(d);const ps=exportPages();setPreviewPages(ps);setPreview(ps.find(p=>p.id===pageId)||ps[0]);}}/><div ref={host} className="grapes-host" />
         </main>
         <aside className="editor-right">
           <div className="selection-heading">
@@ -1402,8 +1383,10 @@ function EditorLoaded({
           </div>
         </aside>
       </div>
+      {dialog === "insert" && themeEditor && <InsertDialog editor={themeEditor} target={insertTarget} projectType={site.projectType??'store'} onClose={()=>{setDialog("");setLeft("Layers");}}/>}
       {preview && (
         <SitePreview
+          initialDevice={previewDevice}
           pages={previewPages}
           initialId={preview.id}
           description={site.description}

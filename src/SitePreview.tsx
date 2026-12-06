@@ -9,6 +9,7 @@ import {
 } from "./storefront/commerce";
 import { mountPreviewCommerce } from "./storefront/previewRuntime";
 import { mountContentDocument } from "./contentBlocks";
+import {PreviewDock} from './BuilderControls';
 
 export function SitePreview({
   pages,
@@ -17,6 +18,7 @@ export function SitePreview({
   onClose,
   catalog,
   previewScope = "theme-library",
+  initialDevice = 'Desktop',
 }: {
   pages: ExportPage[];
   initialId: string;
@@ -24,17 +26,22 @@ export function SitePreview({
   onClose: () => void;
   catalog?: PreviewCatalog;
   previewScope?: string;
+  initialDevice?: string;
 }) {
   const [id, setId] = useState(initialId),
-    [width, setWidth] = useState(0);
+    [width, setWidth] = useState(initialDevice==='Mobile'?390:initialDevice==='Tablet'?820:1200);
   const frame = useRef<HTMLIFrameElement>(null);
+  const viewport = useRef<HTMLDivElement>(null);
+  const [available,setAvailable]=useState({width:0,height:600});
+  useEffect(()=>{const el=viewport.current;if(!el)return;const observer=new ResizeObserver(([entry])=>setAvailable({width:entry.contentRect.width,height:entry.contentRect.height}));observer.observe(el);return ()=>observer.disconnect();},[]);
+  const scale=available.width&&width?Math.min(1,available.width/width):1;
   const cleanup = useRef<() => void>(() => {});
   const sessions = useRef(new Map<string, PreviewSession>());
   useEffect(() => () => cleanup.current(), []);
   const page = pages.find((p) => p.id === id) || pages[0];
   return (
     <Modal title="Website preview" onClose={onClose}>
-      <div className="theme-library">
+      <div className="theme-library editor-live-preview">
         {catalog && (
           <p role="note">
             Interactive preview · fictional products and prices. Checkout is
@@ -65,11 +72,11 @@ export function SitePreview({
             </select>
           </label>
         </div>
-        <div className="theme-preview-viewport">
+        <div className="theme-preview-viewport" ref={viewport}>
           <iframe
             ref={frame}
             title="Website page preview"
-            style={{ width: width || "100%", maxWidth: width ? "none" : "100%" }}
+            style={{ width: width || "100%", maxWidth: "none", height:available.height/scale, transform:`scale(${scale})`, transformOrigin:'top left', marginLeft:Math.max(0,(available.width-width)/2) }}
             sandbox="allow-same-origin allow-scripts allow-forms allow-popups"
             srcDoc={documentHtml(
               page,
@@ -132,6 +139,7 @@ export function SitePreview({
             }}
           />
         </div>
+        <PreviewDock value={width<=390?'Mobile':width<=820?'Tablet':'Desktop'} onChange={d=>setWidth(d==='Mobile'?390:d==='Tablet'?820:1200)} onReturn={onClose}/>
       </div>
     </Modal>
   );

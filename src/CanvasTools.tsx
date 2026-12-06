@@ -1,7 +1,9 @@
 import { useEffect, useState, useRef, useCallback } from "react";
-import type { Editor } from "grapesjs";
+import type { Editor, Frame } from "grapesjs";
 import { Grid2X2, Hand, MousePointer2, Scan } from "lucide-react";
 import "./designCanvas.css";
+import { installCanvasStudio } from "./canvasStudio";
+function revealFrameHeader(editor: Editor, frame: Frame) { requestAnimationFrame(()=>{const box=frame.view?.el.parentElement?.getBoundingClientRect();const area=editor.Canvas.getElement().getBoundingClientRect();if(box&&box.top<area.top+64){const c=editor.Canvas.getCoords();editor.Canvas.setCoords(c.x,c.y+area.top+64-box.top);}});}
 const formats = [
   { id: "Desktop", label: "Desktop", width: 1200, x: 0 },
   { id: "Tablet", label: "Tablet", width: 820, x: 1280 },
@@ -10,10 +12,19 @@ const formats = [
 export function CanvasTools({
   editor,
   onDevice,
+  onPreview,
+  onUpload,
+  onError,
 }: {
   editor: Editor | null;
   onDevice: (id: string) => void;
+  onPreview?: (device: string) => void;
+  onUpload?: (file: File) => Promise<string | undefined>;
+  onError?: (message: string) => void;
 }) {
+  const callbacks = useRef({onPreview,onUpload,onError});
+  useEffect(()=>{callbacks.current={onPreview,onUpload,onError};});
+  useEffect(()=>{if(!editor)return;return installCanvasStudio(editor,d=>callbacks.current.onPreview?.(d),f=>callbacks.current.onUpload?.(f)??Promise.resolve(undefined),m=>callbacks.current.onError?.(m));},[editor]);
   const fitTarget = useRef("Desktop");
   const fitAll = useCallback(() => {
     fitTarget.current = "all";
@@ -35,7 +46,7 @@ export function CanvasTools({
         c = canvas.getCoords();
       canvas.setCoords(
         c.x + area.left + 32 - r.left,
-        c.y + area.top + 48 - r.top,
+        c.y + area.top + 72 - r.top,
       );
     });
   }, [editor]);
@@ -94,17 +105,18 @@ export function CanvasTools({
             c = canvas.getCoords();
           canvas.setCoords(
             c.x + area.left + 32 - r.left,
-            c.y + area.top + 48 - r.top,
+            c.y + area.top + 72 - r.top,
           );
           if (!window.matchMedia("(max-width:600px)").matches) {
             fitTarget.current = "Desktop";
             canvas.fitViewport({ frame: main, gap: 48, ignoreHeight: true, zoom: z => Math.min(z, 100) });
+            revealFrameHeader(editor,main);
           }
           if (
             window.matchMedia("(max-width:600px)").matches &&
             canvas.getElement().clientWidth > 0
           ) {
-            const phone = canvas.getFrames()[2];
+            const phone = canvas.getFrames().find(f=>f.get('monzFormat')==='Mobile');
             if (phone) {
               editor.getModel().setCurrentFrame(phone.view);
               editor.setDevice("Mobile");
@@ -115,6 +127,7 @@ export function CanvasTools({
                 ignoreHeight: true,
                 zoom: (z) => Math.min(z, 100),
               });
+              revealFrameHeader(editor,phone);
               setActive("Mobile");
               onDevice("Mobile");
             }
@@ -129,10 +142,10 @@ export function CanvasTools({
         .style.setProperty("--canvas-scale", String(canvas.getZoom() / 100));
     };
     const decorate = () => {
-      for (const [i, frame] of canvas.getFrames().entries()) {
-        const el = canvas
-          .getElement()
-          .querySelectorAll<HTMLIFrameElement>("iframe.gjs-frame")[i];
+      for (const frame of canvas.getFrames()) {
+        if(frame.get('monzCanvasObject'))continue;
+        const i = formats.findIndex(f=>f.id===(frame.get('monzFormat')||'Desktop'));
+        const el = frame.view?.el;
         if (!el) continue;
         el.title = `${formats[i]?.label || "Page"} design frame`;
         const parent = el.closest<HTMLElement>(".gjs-frame-wrapper");
@@ -210,8 +223,7 @@ export function CanvasTools({
       if (width > 0) {
         editor.Canvas.refresh();
         if (previousWidth > 0 && width !== previousWidth) {
-          const index = formats.findIndex((f) => f.id === fitTarget.current);
-          const frame = editor.Canvas.getFrames()[index];
+          const frame = editor.Canvas.getFrames().find(f=>!f.get('monzCanvasObject')&&(f.get('monzFormat')||'Desktop')===fitTarget.current);
           if (frame)
             editor.Canvas.fitViewport({
               frame,
@@ -255,10 +267,20 @@ export function CanvasTools({
     };
     const up = (e: KeyboardEvent) => { if (e.code === "Space") setSpacePan(false); };
     const reset = () => setSpacePan(false);
+    let zoomFrame=0;
+    const zoomAt=(e:WheelEvent)=>{
+      const source=e.view?.frameElement?.getBoundingClientRect();const currentScale=canvas.getZoom()/100;
+      const x=source?source.left+e.clientX*currentScale:e.clientX,y=source?source.top+e.clientY*currentScale:e.clientY;
+      const main=editor.Pages.getSelected()?.getMainFrame();const before=main?.view?.el.getBoundingClientRect();
+      if(!before)return;
+      const local={x:(x-before.left)/currentScale,y:(y-before.top)/currentScale};
+      canvas.setZoom(Math.max(10,Math.min(200,canvas.getZoom()*Math.exp(-e.deltaY*.006))));
+      cancelAnimationFrame(zoomFrame);zoomFrame=requestAnimationFrame(()=>{const after=main?.view?.el.getBoundingClientRect();if(!after)return;const pos=canvas.getCoords(),scale=canvas.getZoom()/100;canvas.setCoords(pos.x+x-after.left-local.x*scale,pos.y+y-after.top-local.y*scale);});
+    };
     const zoomWheel = (e: WheelEvent) => {
-      if (!e.ctrlKey && !e.metaKey) return;
       e.preventDefault();
-      canvas.setZoom(Math.max(10, Math.min(200, canvas.getZoom() * Math.exp(-e.deltaY * .006))));
+      if(!e.ctrlKey && !e.metaKey){const c=canvas.getCoords();canvas.setCoords(c.x-(e.shiftKey?e.deltaY:e.deltaX),c.y-(e.shiftKey?0:e.deltaY));return;}
+      zoomAt(e);
     };
     const bind = () => {
       [document, ...canvas.getFrames().map(f=>f.view?.el.contentDocument)].forEach(doc=>{
@@ -270,7 +292,7 @@ export function CanvasTools({
     const wheel = (e: WheelEvent) => {
       e.preventDefault();
       if (e.ctrlKey || e.metaKey) {
-        canvas.setZoom(Math.max(10, Math.min(200, canvas.getZoom() * Math.exp(-e.deltaY * .006))));
+        zoomAt(e);
       } else {
         const c = canvas.getCoords();
         canvas.setCoords(c.x - (e.shiftKey ? e.deltaY : e.deltaX), c.y - (e.shiftKey ? 0 : e.deltaY));
@@ -284,6 +306,7 @@ export function CanvasTools({
       editor.off("canvas:frame:load:body",bind);
       canvas.getElement().removeEventListener("wheel",wheel);
       window.removeEventListener("blur",reset);
+      cancelAnimationFrame(zoomFrame);
     };
   }, [editor, fitAll]);
   useEffect(() => {
@@ -322,8 +345,7 @@ export function CanvasTools({
   const focus = (id: string) => {
     fitTarget.current = id;
     if (!editor) return;
-    const i = formats.findIndex((f) => f.id === id);
-    const frame = editor.Canvas.getFrames()[i];
+    const frame = editor.Canvas.getFrames().find(f=>!f.get('monzCanvasObject')&&(f.get('monzFormat')||'Desktop')===id);
     if (!frame) return;
     editor.getModel().setCurrentFrame(frame.view);
     editor.setDevice(id);
@@ -333,6 +355,7 @@ export function CanvasTools({
       ignoreHeight: true,
       zoom: (z) => Math.min(z, 100),
     });
+    revealFrameHeader(editor,frame);
     setActive(id);
     onDevice(id);
   };

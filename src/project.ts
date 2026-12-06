@@ -47,6 +47,7 @@ export function cleanProject(value: unknown): unknown {
         continue;
       out[k] =
         typeof v === "string" &&
+        !(node.type === "textnode" && k === "content") &&
         ["content", "components", "component"].includes(k)
           ? DOMPurify.sanitize(v, {
               FORBID_TAGS: forbidden,

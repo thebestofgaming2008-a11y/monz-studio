@@ -20,7 +20,7 @@ import {
   moveSection,
   toggleSection,
 } from "./composerModel";
-export function SectionOutline({ editor, onAdd }: { editor: Editor | null; onAdd?: () => void }) {
+export function SectionOutline({ editor, onAdd }: { editor: Editor | null; onAdd?: (parent?: Component) => void }) {
   const [, refresh] = useState(0),
     [expanded, setExpanded] = useState<Set<string>>(new Set());
   useEffect(() => {
@@ -91,7 +91,7 @@ export function SectionOutline({ editor, onAdd }: { editor: Editor | null; onAdd
           <button
             className="layer-chevron"
             aria-label={`${open ? "Collapse" : "Expand"} ${name}`}
-            disabled={!children.length}
+            disabled={!children.length && /^(img|input|br|hr)$/.test(c.get('tagName')||'')}
             onClick={() =>
               setExpanded((old) => {
                 const next = new Set(old);
@@ -105,7 +105,7 @@ export function SectionOutline({ editor, onAdd }: { editor: Editor | null; onAdd
               size={12}
               style={{
                 transform: open ? "rotate(90deg)" : undefined,
-                visibility: children.length ? "visible" : "hidden",
+                visibility: children.length || c.get('tagName')==='section' ? "visible" : "hidden",
               }}
             />
           </button>
@@ -146,6 +146,7 @@ export function SectionOutline({ editor, onAdd }: { editor: Editor | null; onAdd
         {open && (
           <div role="group">
             {children.map((child) => row(child, depth + 1))}
+            {onAdd && !/^(img|input|p|h[1-6]|span|a|button)$/.test(c.get('tagName')||'') && <button className="add-inline-element" onClick={()=>onAdd(c)}><Plus size={12}/>Add element</button>}
           </div>
         )}
       </div>
@@ -154,16 +155,17 @@ export function SectionOutline({ editor, onAdd }: { editor: Editor | null; onAdd
   return (
     <div className="layers-panel">
       <div className="layers-heading">
-        <h3>Page structure</h3>
+        <h3>Layers</h3>
         <span>{editor.Pages.getSelected()?.getName()}</span>
       </div>
-      <div role="tree" aria-label="Page layers">
+      <details className="frame-layers" open><summary>Page frames <span>Shared content</span></summary><div role="tree" aria-label="Page layers">
         {contentSections(editor).map((c, i, sections) => {
           const group = (node: Component) => /^(header|nav)$/.test(node.get("tagName") || "") ? "Header" : node.get("tagName") === "footer" ? "Footer" : "Page content";
           return <div key={c.cid} role="none">{(i === 0 || group(c) !== group(sections[i-1])) && <div className="section-group-label" role="presentation">{group(c)}</div>}{row(c)}</div>;
         })}
       </div>
-      {onAdd && <button className="add-page-section" onClick={()=>{editor.selectRemove(editor.getSelectedAll());onAdd();}}><Plus size={14}/>Add block at page end</button>}
+      {onAdd && <button className="add-page-section" onClick={()=>{editor.selectRemove(editor.getSelectedAll());onAdd();}}><Plus size={14}/>Add section</button>}</details>
+      <details className="frame-layers" open><summary>On canvas</summary><div role="tree" aria-label="Canvas objects">{editor.Canvas.getFrames().filter(f=>f.get('monzCanvasObject')).map(f=><div key={f.id}>{f.getComponent().components().map((c:Component)=>row(c))}<button className="add-inline-element" onClick={()=>{f.collection?.remove(f);editor.trigger('update');}}>Remove canvas object</button></div>)}</div><p className="panel-hint">Drop or paste images and text outside the page frames.</p></details>
       {!contentSections(editor).length && (
         <p className="panel-hint">Your page is empty. Add your first block.</p>
       )}

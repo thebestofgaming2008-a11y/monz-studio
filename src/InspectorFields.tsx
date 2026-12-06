@@ -61,6 +61,8 @@ export function InspectorFields({
   if (group === "Layout")
     return (
       <div className="custom-properties">
+        <div className="position-fields">{[['X','left'],['Y','top'],['W','width'],['H','height']].map(([label,property])=><label key={property}>{label}<input aria-label={`Element ${property}`} value={cssValue(style[property], '')} placeholder="Auto" onChange={e=>{const value=e.target.value;setStyle(property,/^-?\d+(\.\d+)?$/.test(value)?value+'px':value);}}/></label>)}</div>
+        {selectStyle("Position", "position", [["relative","In flow"],["absolute","Free position"]])}
         <p className="panel-hint">
           Smaller widths inherit these settings.
         </p>
