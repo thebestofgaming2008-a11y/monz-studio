@@ -1,3 +1,4 @@
+import { attachLooseObject } from "./looseCanvasObject";
 import inventory from "../vendor/bencho/inventory.json";
 import type {
   Editor,
@@ -161,8 +162,14 @@ export function installCanvasStudio(
     measurements.remove();
   });
   const enableResize = (component: Component) => {
+    const loose = canvas
+      .getFrames()
+      .some(
+        (f) =>
+          f.get("monzCanvasObject") && f.getComponent().contains(component),
+      );
     if (!component.is("wrapper"))
-      component.set("resizable", true, { silent: true });
+      component.set("resizable", !loose, { silent: true });
   };
   const snapGuides = (data: ComponentDragEventProps) => {
     const command = data.command,
@@ -425,6 +432,26 @@ export function installCanvasStudio(
         doc.body.style.background = "transparent";
         doc.documentElement.style.background = "transparent";
         frame.view!.el.style.background = "transparent";
+        frame.view!.el.style.colorScheme = "normal";
+        doc.documentElement.style.colorScheme = "normal";
+        doc.body.style.setProperty("background", "transparent", "important");
+        doc.documentElement.style.setProperty(
+          "background",
+          "transparent",
+          "important",
+        );
+        if (!frame.get("monzManualSize")) {
+          const component = frame.getComponent().components().at(0);
+          const el = component ? doc.getElementById(component.getId()) : null;
+          const height = el
+            ? Math.max(
+                48,
+                Math.ceil(el.offsetTop + el.getBoundingClientRect().height),
+              )
+            : 96;
+          if (height > 0 && Math.abs(Number(frame.get("height")) - height) > 1)
+            editor.UndoManager.skip(() => frame.set("height", height));
+        }
       }
       if (!wrappers.has(wrap)) {
         wrappers.add(wrap);
@@ -445,70 +472,9 @@ export function installCanvasStudio(
           play.onclick = () => preview(device);
           bar.append(play);
         } else {
-          bar.title = "Drag to move canvas object";
-          bar.onpointerdown = (e) => {
-            if ((e.target as HTMLElement).closest("button")) return;
-            e.preventDefault();
-            root.setPointerCapture(e.pointerId);
-            const start = {
-              x: e.clientX,
-              y: e.clientY,
-              fx: Number(frame.get("x")),
-              fy: Number(frame.get("y")),
-            };
-            const move = (ev: PointerEvent) => {
-              frame.set({
-                x: Math.round(
-                  start.fx + (ev.clientX - start.x) / (canvas.getZoom() / 100),
-                ),
-                y: Math.round(
-                  start.fy + (ev.clientY - start.y) / (canvas.getZoom() / 100),
-                ),
-              });
-            };
-            const up = (event?: PointerEvent) => {
-              if (root.hasPointerCapture(e.pointerId))
-                root.releasePointerCapture(e.pointerId);
-              document.removeEventListener("pointermove", move);
-              document.removeEventListener("pointerup", up);
-              if (event) {
-                const destination = canvas.getFrames().find((f) => {
-                  if (f.get("monzCanvasObject")) return false;
-                  const r = f.view?.el.getBoundingClientRect();
-                  return (
-                    r &&
-                    event.clientX >= r.left &&
-                    event.clientX <= r.right &&
-                    event.clientY >= r.top &&
-                    event.clientY <= r.bottom
-                  );
-                });
-                if (destination) {
-                  const r = destination.view!.el.getBoundingClientRect(),
-                    scale = canvas.getZoom() / 100;
-                  editor.getModel().setCurrentFrame(destination.view);
-                  editor.setDevice(destination.get("monzFormat") || "Desktop");
-                  const node = frame.getComponent().components().at(0);
-                  if (node) {
-                    node.move(destination.getComponent());
-                    node.addStyle({
-                      position: "absolute",
-                      left: Math.round((event.clientX - r.left) / scale) + "px",
-                      top: Math.round((event.clientY - r.top) / scale) + "px",
-                    });
-                    editor.select(node);
-                  }
-                  frame.collection?.remove(frame);
-                }
-              }
-              editor.trigger("update");
-            };
-            document.addEventListener("pointermove", move);
-            document.addEventListener("pointerup", up, { once: true });
-            disposers.push(up);
-          };
+          disposers.push(attachLooseObject(editor, frame, wrap));
         }
-        wrap.append(bar);
+        if (!loose) wrap.append(bar);
       }
       if (!docs.has(doc)) {
         docs.add(doc);
@@ -561,7 +527,8 @@ export function installCanvasStudio(
         // Intercept library gestures before GrapesJS' document-level HTML
         // importer can insert an empty native drop target into the page.
         const libraryDrag = (e: DragEvent) => {
-          if (!e.dataTransfer?.types.includes("application/monz-library")) return;
+          if (!e.dataTransfer?.types.includes("application/monz-library"))
+            return;
           e.preventDefault();
           e.stopImmediatePropagation();
           if (e.type === "drop") drop(e);

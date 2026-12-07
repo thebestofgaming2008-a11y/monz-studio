@@ -51,3 +51,17 @@
 .editor-app .editor-panel-dock .gdock-item{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;height:48px;padding:4px}
 .editor-panel-dock .gdock-caption{position:static;transform:none;font-size:10px;line-height:12px;opacity:1;color:inherit}
 .editor-panel-dock .gdock-dot{display:none}
+
+/* Loose objects have one editor-owned drag surface; no nested page chrome. */
+.loose-canvas-object,.loose-canvas-object .gjs-frame-wrapper__body,.loose-canvas-object iframe{background:transparent!important;box-shadow:none!important}
+.loose-object-surface{position:absolute;inset:0;z-index:5;cursor:move;touch-action:none;outline:1px solid transparent}
+.loose-canvas-object.is-selected .loose-object-surface{outline-color:#80a8ff}
+.loose-object-surface:focus-visible{outline:2px solid #80a8ff}
+.loose-object-tools{position:absolute;left:0;top:calc(-34px / var(--canvas-scale,1));height:calc(28px / var(--canvas-scale,1));display:flex;align-items:center;gap:calc(6px / var(--canvas-scale,1));width:100%;font-size:calc(11px / var(--canvas-scale,1));color:#aaa;white-space:nowrap;z-index:6}
+.loose-object-name{margin-right:auto;overflow:hidden;text-overflow:ellipsis}
+.loose-object-tools button{display:none;font:inherit!important;height:100%;min-height:0!important;padding:0 calc(8px / var(--canvas-scale,1))!important;border:0;background:#303030;color:#eee;border-radius:6px;cursor:pointer}
+.is-selected .loose-object-tools button,.is-interacting .loose-object-tools button{display:block}
+.loose-canvas-object.is-interacting .loose-object-surface{pointer-events:none;outline-style:dashed}
+.loose-object-resize{position:absolute;right:-4px;bottom:-4px;width:8px;height:8px;min-height:0!important;padding:0!important;border:1px solid #80a8ff;background:#fff;cursor:nwse-resize;display:none}
+.is-selected .loose-object-resize{display:block}
+.has-loose-selection .gjs-toolbar,.has-loose-selection .gjs-badge,.has-loose-selection .gjs-highlighter,.has-loose-selection .gjs-resizer{display:none!important}
