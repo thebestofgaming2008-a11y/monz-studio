@@ -1,3 +1,4 @@
+import inventory from "../vendor/bencho/inventory.json";
 import type {
   Editor,
   Frame,
@@ -318,6 +319,7 @@ export function installCanvasStudio(
     );
     const text = data.getData("text/plain");
     const imageUrl = data.getData("application/monz-image");
+    const library = data.getData("application/monz-library");
     const insert = (component: object) => {
       if (frame) {
         editor.getModel().setCurrentFrame(frame.view);
@@ -332,10 +334,40 @@ export function installCanvasStudio(
           });
           editor.select(node);
         }
-      } else addCanvasObject(editor, component, x, y);
+      } else {
+        const loose = addCanvasObject(editor, component, x, y);
+        editor.select(loose.getComponent().components().at(0));
+      }
       editor.trigger("update");
     };
     try {
+      if (library) {
+        const item = JSON.parse(library);
+        if (item.kind === "content") {
+          const block = inventory.blocks.find((b) => b.id === item.id);
+          if (!block) return;
+          insert({
+            type: "monz-content-block",
+            name: block.name,
+            attributes: {
+              "data-content-block": block.id,
+              "data-block-version": "1",
+              "data-block-instance": crypto.randomUUID(),
+              "data-block-props": "{}",
+            },
+            components: [],
+          });
+        } else if (item.kind === "native") {
+          const block = editor.Blocks.get(item.id);
+          if (!block) return;
+          const value = block.getContent(),
+            content = typeof value === "function" ? value() : value;
+          if (content) insert(content as object);
+        } else return;
+        document.body.classList.remove("canvas-library-dragging");
+        editor.trigger("monz:library-inserted");
+        return;
+      }
       if (imageUrl && /^https?:\/\//.test(imageUrl)) {
         insert({
           type: "image",
@@ -497,7 +529,8 @@ export function installCanvasStudio(
           if (
             e.dataTransfer?.types.includes("Files") ||
             e.dataTransfer?.types.includes("text/plain") ||
-            e.dataTransfer?.types.includes("application/monz-image")
+            e.dataTransfer?.types.includes("application/monz-image") ||
+            e.dataTransfer?.types.includes("application/monz-library")
           )
             e.preventDefault();
         };
@@ -505,7 +538,8 @@ export function installCanvasStudio(
           if (
             !e.dataTransfer?.files.length &&
             !e.dataTransfer?.getData("text/plain") &&
-            !e.dataTransfer?.getData("application/monz-image")
+            !e.dataTransfer?.getData("application/monz-image") &&
+            !e.dataTransfer?.getData("application/monz-library")
           )
             return;
           e.preventDefault();
@@ -663,7 +697,8 @@ export function installCanvasStudio(
     if (
       !e.dataTransfer?.files.length &&
       !e.dataTransfer?.getData("text/plain") &&
-      !e.dataTransfer?.getData("application/monz-image")
+      !e.dataTransfer?.getData("application/monz-image") &&
+      !e.dataTransfer?.getData("application/monz-library")
     )
       return;
     e.preventDefault();
@@ -674,7 +709,8 @@ export function installCanvasStudio(
     if (
       e.dataTransfer?.types.includes("Files") ||
       e.dataTransfer?.types.includes("text/plain") ||
-      e.dataTransfer?.types.includes("application/monz-image")
+      e.dataTransfer?.types.includes("application/monz-image") ||
+      e.dataTransfer?.types.includes("application/monz-library")
     )
       e.preventDefault();
   };

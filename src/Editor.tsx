@@ -54,6 +54,7 @@ import "./contentEditor.css";
 
 import './builderWorkspace.css';
 import './editorRefinement.css';
+import './blockPropertyControls.css';
 import {EditorPanelNav} from './BuilderControls';
 import { publicationIssues } from "./publication";
 import { InspectorFields } from "./InspectorFields";
@@ -294,6 +295,7 @@ function EditorLoaded({
   const [themeBusy, setThemeBusy] = useState(false);
   const [previewPages, setPreviewPages] = useState<ExportPage[]>([]);
   const [previewDevice,setPreviewDevice] = useState("Desktop");
+  const [canvasInsert,setCanvasInsert] = useState(false);
   const [insertTarget,setInsertTarget] = useState<Component | null>(null);
   const [themeEditor, setThemeEditor] = useState<GEditor | null>(null);
   const host = useRef<HTMLDivElement>(null),
@@ -477,6 +479,7 @@ function EditorLoaded({
     });
     ed.on("component:selected", (c: Component) => {
       setSelected(c);
+      if(c.getAttributes()["data-content-block"])setRight("Content");
       tick((t) => t + 1);
     });
     ed.on("component:deselected", () => setSelected(ed.getSelected() || null));
@@ -834,7 +837,7 @@ function EditorLoaded({
             )}
             <div hidden><div id="monz-blocks" /></div>
             <div hidden={left !== "Layers"}>
-              <SectionOutline editor={themeEditor} onAdd={(target)=>{setInsertTarget(target||null);setDialog("insert");}} />
+              <SectionOutline editor={themeEditor} onAddCanvas={()=>{setCanvasInsert(true);setInsertTarget(null);setDialog("insert");}} onAdd={(target)=>{setCanvasInsert(false);setInsertTarget(target||null);setDialog("insert");}} />
               <div id="monz-layers" hidden />
             </div>
             {left === "Pages" && (
@@ -1336,7 +1339,7 @@ function EditorLoaded({
           </div>
         </aside>
       </div>
-      {dialog === "insert" && themeEditor && <InsertDialog editor={themeEditor} target={insertTarget} projectType={site.projectType??'store'} onClose={()=>{setDialog("");setLeft("Layers");}}/>}
+      {dialog === "insert" && themeEditor && <InsertDialog editor={themeEditor} canvasMode={canvasInsert} target={insertTarget} projectType={site.projectType??'store'} onClose={()=>{setDialog("");setLeft("Layers");}}/>}
       {preview && (
         <SitePreview
           initialDevice={previewDevice}

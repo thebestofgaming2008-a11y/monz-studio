@@ -23,9 +23,11 @@ import {
 export function SectionOutline({
   editor,
   onAdd,
+  onAddCanvas,
 }: {
   editor: Editor | null;
   onAdd?: (parent?: Component) => void;
+  onAddCanvas?: () => void;
 }) {
   const [, refresh] = useState(0),
     [expanded, setExpanded] = useState<Set<string>>(new Set());
@@ -217,6 +219,12 @@ export function SectionOutline({
               </div>
             ))}
         </div>
+        {onAddCanvas && (
+          <button className="add-canvas-element" onClick={onAddCanvas}>
+            <Plus size={14} />
+            Add element
+          </button>
+        )}
       </details>
       {!contentSections(editor).length && (
         <p className="panel-hint">No sections yet.</p>

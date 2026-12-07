@@ -15,29 +15,47 @@ import { createRoot } from "react-dom/client";
 import type { Editor, Component } from "grapesjs";
 import inventory from "../vendor/bencho/inventory.json";
 import tokens from "../vendor/bencho/tokens.css?raw";
+import { addCanvasObject, canvasPoint } from "./canvasStudio";
 import { Modal } from "./ui";
-import {BuilderSearch,BuilderToggle} from './BuilderControls';
+import { BuilderSearch, BuilderToggle } from "./BuilderControls";
 
 const modules = import.meta.glob("../vendor/bencho/blocks/*/*.tsx");
 const styles = import.meta.glob("../vendor/bencho/blocks/*/*.css", {
   query: "?raw",
   import: "default",
 });
-export const contentBlocks = inventory.blocks.map(block=>({...block,visualStyle:"neutral"}));
-const capabilityNotes:Record<string,string>={
- 'bencho-asset-swap':'A local exchange interaction with fixed example rates. No wallet, market feed or transaction service is connected.',
- 'bencho-huddle':'A local call interface. It does not start a call or connect other people.',
- 'bencho-voice-note':'A recording interaction preview. It does not access the microphone or store audio.',
- 'bencho-sound':'A silent player interface. No audio files or sound library are bundled.',
- 'bencho-generate':'Local loading feedback. No generation service is connected.',
- 'bencho-one-time-code':'Code-entry control. Verification must be connected by the site developer.',
- 'bencho-pull':'A local chart interaction with example values, not account data.',
- 'bencho-stacked-bars':'An editable chart example, not connected analytics.',
- 'bencho-context-meter':'A local meter example, not connected usage data.',
- 'bencho-signature':'A local drawing pad. No signed document or submission is created.'
+export const contentBlocks = inventory.blocks.map((block) => ({
+  ...block,
+  visualStyle: "neutral",
+}));
+const capabilityNotes: Record<string, string> = {
+  "bencho-asset-swap":
+    "A local exchange interaction with fixed example rates. No wallet, market feed or transaction service is connected.",
+  "bencho-huddle":
+    "A local call interface. It does not start a call or connect other people.",
+  "bencho-voice-note":
+    "A recording interaction preview. It does not access the microphone or store audio.",
+  "bencho-sound":
+    "A silent player interface. No audio files or sound library are bundled.",
+  "bencho-generate":
+    "Local loading feedback. No generation service is connected.",
+  "bencho-one-time-code":
+    "Code-entry control. Verification must be connected by the site developer.",
+  "bencho-pull":
+    "A local chart interaction with example values, not account data.",
+  "bencho-stacked-bars": "An editable chart example, not connected analytics.",
+  "bencho-context-meter": "A local meter example, not connected usage data.",
+  "bencho-signature":
+    "A local drawing pad. No signed document or submission is created.",
 };
 export type ProjectType = "content" | "store";
-function scalar(value:unknown){return typeof value==='string'||typeof value==='number'||typeof value==='boolean'?String(value):'';}
+function scalar(value: unknown) {
+  return typeof value === "string" ||
+    typeof value === "number" ||
+    typeof value === "boolean"
+    ? String(value)
+    : "";
+}
 export function blockFields(id: string) {
   return (contentBlocks.find((b) => b.id === id)?.properties || []).map(
     (row) => {
@@ -150,7 +168,8 @@ export async function mountContentBlock(
   };
   mounted.set(host, () => dispose());
   const shadow = host.shadowRoot || host.attachShadow({ mode: "open" });
-  if (!host.hasAttribute('data-theme')) host.setAttribute('data-theme','light');
+  if (!host.hasAttribute("data-theme"))
+    host.setAttribute("data-theme", "light");
   shadow.replaceChildren();
   const style = host.ownerDocument.createElement("style");
   style.textContent =
@@ -165,23 +184,25 @@ export async function mountContentBlock(
     ).join("\n");
   const stage = host.ownerDocument.createElement("div");
   stage.className = "content-stage";
-  const minimumHeight=Number(host.getAttribute('data-block-height'));
-  if(minimumHeight>0)stage.style.minHeight=`${Math.max(64,Math.min(1200,minimumHeight))}px`;
+  const minimumHeight = Number(host.getAttribute("data-block-height"));
+  if (minimumHeight > 0)
+    stage.style.minHeight = `${Math.max(64, Math.min(1200, minimumHeight))}px`;
   if (cancelled) return () => {};
   shadow.append(style, stage);
   const root = createRoot(stage);
   const { _text = {}, _images = {}, _links = {}, ...componentProps } = props;
   const navigate = (event: Event) => {
-    const button = (event.target as Element).closest?.('button,a');
+    const button = (event.target as Element).closest?.("button,a");
     if (!button) return;
-    const name = button.getAttribute('aria-label') || button.textContent?.trim() || '';
-    const destination = (_links as Record<string,string>)[name];
+    const name =
+      button.getAttribute("aria-label") || button.textContent?.trim() || "";
+    const destination = (_links as Record<string, string>)[name];
     if (destination && /^(https?:\/\/|#|\/(?!\/))/.test(destination)) {
       event.preventDefault();
       host.ownerDocument.defaultView?.location.assign(destination);
     }
   };
-  stage.addEventListener('click', navigate);
+  stage.addEventListener("click", navigate);
   const applyContent = () => {
     observer.disconnect();
     const walker = host.ownerDocument.createTreeWalker(
@@ -190,13 +211,16 @@ export async function mountContentBlock(
     );
     while (walker.nextNode()) {
       const node = walker.currentNode;
-      let replacement=node.textContent || "";
-      const visited=new Set<string>();
-      while(!visited.has(replacement)&&typeof (_text as Record<string,string>)[replacement]==='string'){
+      let replacement = node.textContent || "";
+      const visited = new Set<string>();
+      while (
+        !visited.has(replacement) &&
+        typeof (_text as Record<string, string>)[replacement] === "string"
+      ) {
         visited.add(replacement);
-        replacement=(_text as Record<string,string>)[replacement];
+        replacement = (_text as Record<string, string>)[replacement];
       }
-      if(replacement!==node.textContent)node.textContent=replacement;
+      if (replacement !== node.textContent) node.textContent = replacement;
     }
     stage.querySelectorAll<HTMLElement>("img,[style]").forEach((el) => {
       for (const [from, to] of Object.entries(
@@ -246,7 +270,7 @@ export async function mountContentBlock(
     cancelled = true;
     observer.disconnect();
     resize.disconnect();
-    stage.removeEventListener('click', navigate);
+    stage.removeEventListener("click", navigate);
     root.unmount();
   };
   return dispose;
@@ -335,11 +359,106 @@ function BlockThumbnail({ id }: { id: string }) {
     </div>
   );
 }
+function PropertyControls({
+  id,
+  values,
+  onChange,
+}: {
+  id: string;
+  values: Record<string, unknown>;
+  onChange: (name: string, value: unknown) => void;
+}) {
+  return (
+    <div className="bench-property-controls">
+      {blockFields(id).map((f) => {
+        const value = values[f.name] ?? f.defaultValue;
+        const bounded = f.numeric && f.min !== undefined && f.max !== undefined;
+        const percent = bounded
+          ? Math.max(
+              0,
+              Math.min(
+                100,
+                ((Number(value) - f.min!) / (f.max! - f.min!)) * 100,
+              ),
+            )
+          : 0;
+        return (
+          <div
+            className={`bench-property-row ${bounded ? "is-range" : ""}`}
+            key={f.name}
+            style={
+              bounded
+                ? ({ "--property-fill": percent + "%" } as React.CSSProperties)
+                : undefined
+            }
+          >
+            <span>{f.label}</span>
+            {f.options.length ? (
+              <select
+                aria-label={f.label}
+                value={scalar(value)}
+                onChange={(e) => onChange(f.name, e.target.value)}
+              >
+                {f.options.map((x) => (
+                  <option key={x}>{x}</option>
+                ))}
+              </select>
+            ) : typeof f.defaultValue === "boolean" ? (
+              <BuilderToggle
+                label={f.label}
+                checked={Boolean(value)}
+                onChange={(v) => onChange(f.name, v)}
+              />
+            ) : (
+              <>
+                {bounded && (
+                  <input
+                    className="property-range"
+                    aria-label={`${f.label} slider`}
+                    type="range"
+                    min={f.min}
+                    max={f.max}
+                    step={Number(f.defaultValue) % 1 !== 0 ? 0.01 : 1}
+                    value={Number(value)}
+                    onChange={(e) => onChange(f.name, Number(e.target.value))}
+                  />
+                )}
+                <input
+                  className="property-value"
+                  aria-label={f.label}
+                  type={f.numeric ? "number" : "text"}
+                  min={f.min}
+                  max={f.max}
+                  step="any"
+                  value={scalar(value)}
+                  onChange={(e) =>
+                    onChange(
+                      f.name,
+                      f.numeric
+                        ? Math.min(
+                            f.max ?? Infinity,
+                            Math.max(
+                              f.min ?? -Infinity,
+                              Number(e.target.value),
+                            ),
+                          )
+                        : e.target.value,
+                    )
+                  }
+                />
+              </>
+            )}
+          </div>
+        );
+      })}
+    </div>
+  );
+}
 export function BlockSettings({ selected }: { selected: Component | null }) {
   const [, refresh] = useState(0);
   const [copy, setCopy] = useState<string[]>([]),
     [images, setImages] = useState<string[]>([]);
-  const [actions,setActions]=useState<string[]>([]);
+  const [actions, setActions] = useState<string[]>([]);
   useEffect(() => {
     const timer = setTimeout(() => {
       const root = selected
@@ -353,11 +472,29 @@ export function BlockSettings({ selected }: { selected: Component | null }) {
         if (s.trim().length > 1 && s.length < 150) values.push(s);
       }
       setCopy([...new Set(values)].slice(0, 30));
-      setActions([...new Set(Array.from(root.querySelectorAll('button,a')).map(el=>el.getAttribute('aria-label') || el.textContent?.trim() || '').filter(Boolean))].slice(0,20));
+      setActions(
+        [
+          ...new Set(
+            Array.from(root.querySelectorAll("button,a"))
+              .map(
+                (el) =>
+                  el.getAttribute("aria-label") || el.textContent?.trim() || "",
+              )
+              .filter(Boolean),
+          ),
+        ].slice(0, 20),
+      );
       setImages([
         ...new Set(
           Array.from(root.querySelectorAll<HTMLElement>("img,[style]"))
-            .map((el) => el.getAttribute("src") || el.style.backgroundImage.match(/^url\(["']?(.*?)["']?\)$/)?.[1] || "")
+            .map(
+              (el) =>
+                el.getAttribute("src") ||
+                el.style.backgroundImage.match(
+                  /^url\(["']?(.*?)["']?\)$/,
+                )?.[1] ||
+                "",
+            )
             .filter(Boolean),
         ),
       ]);
@@ -385,48 +522,35 @@ export function BlockSettings({ selected }: { selected: Component | null }) {
     });
   return (
     <section className="block-settings">
-      <h3>Block settings</h3>
-      {capabilityNotes[id]&&<p className="muted">{capabilityNotes[id]}</p>}
-      {actions.length>0 && <details><summary>Action destinations</summary><p>Optional links for buttons. Leave empty to keep the block’s local interaction.</p>{actions.map(name=><label key={name}>{name}<input type="text" placeholder="https://… or #section" value={scalar((values._links as Record<string,string>)?.[name] || '')} onChange={e=>update('_links',{...(values._links as object),[name]:e.target.value})}/></label>)}</details>}
-      {blockFields(id).map((f) => (
-        <label key={f.name}>
-          {f.label}
-          {f.options.length ? (
-            <select
-                value={scalar(values[f.name] ?? f.defaultValue)}
-              onChange={(e) => update(f.name, e.target.value)}
-            >
-              {f.options.map((x) => (
-                <option key={x}>{x}</option>
-              ))}
-            </select>
-          ) : typeof f.defaultValue === "boolean" ? (
-            <BuilderToggle label={f.label}
-              checked={Boolean(values[f.name] ?? f.defaultValue)}
-              onChange={(checked) => update(f.name, checked)}
-            />
-          ) : (
-            <input
-              type={f.numeric ? "number" : "text"}
-              min={f.min}
-              max={f.max}
-              step="any"
-                value={scalar(values[f.name] ?? f.defaultValue)}
-              onChange={(e) =>
-                update(
-                  f.name,
-                  f.numeric
-                    ? Math.min(
-                        f.max ?? Infinity,
-                        Math.max(f.min ?? -Infinity, Number(e.target.value)),
-                      )
-                    : e.target.value,
-                )
-              }
-            />
-          )}
-        </label>
-      ))}
+      {capabilityNotes[id] && <p className="muted">{capabilityNotes[id]}</p>}
+      {actions.length > 0 && (
+        <details>
+          <summary>Action destinations</summary>
+          <p>
+            Optional links for buttons. Leave empty to keep the block’s local
+            interaction.
+          </p>
+          {actions.map((name) => (
+            <label key={name}>
+              {name}
+              <input
+                type="text"
+                placeholder="https://… or #section"
+                value={scalar(
+                  (values._links as Record<string, string>)?.[name] || "",
+                )}
+                onChange={(e) =>
+                  update("_links", {
+                    ...(values._links as object),
+                    [name]: e.target.value,
+                  })
+                }
+              />
+            </label>
+          ))}
+        </details>
+      )}
+      <PropertyControls id={id} values={values} onChange={update} />
       {!!copy.length && (
         <details>
           <summary>Labels and content</summary>
@@ -483,16 +607,18 @@ export function ContentLibrary({
   onInserted,
   projectType = "content",
   insertInto,
+  canvasMode = false,
 }: {
   editor: Editor | null;
   onInserted: () => void;
   projectType?: ProjectType;
-  insertInto?: import('grapesjs').Component | null;
+  insertInto?: import("grapesjs").Component | null;
+  canvasMode?: boolean;
 }) {
   const [query, setQuery] = useState(""),
     [category, setCategory] = useState("All"),
     [selected, setSelected] = useState<string | null>(null);
-  const [previewProps,setPreviewProps] = useState<Record<string,unknown>>({});
+  const [previewProps, setPreviewProps] = useState<Record<string, unknown>>({});
   const order = [
     "Media",
     "Forms & Controls",
@@ -522,8 +648,10 @@ export function ContentLibrary({
     );
   return (
     <div className="content-library">
-      <div className="library-heading"><h3>Blocks</h3></div>
-      <BuilderSearch value={query} onChange={setQuery}/>
+      <div className="library-heading">
+        <h3>Blocks</h3>
+      </div>
+      <BuilderSearch value={query} onChange={setQuery} />
       <select
         aria-label="Block category"
         value={category}
@@ -543,10 +671,27 @@ export function ContentLibrary({
       <p>{entries.length} blocks</p>
       <div className="catalog-list">
         {entries.map((b) => (
-          <article key={b.id}>
+          <article
+            key={b.id}
+            draggable={canvasMode}
+            onDragStart={(e) => {
+              e.dataTransfer.setData(
+                "application/monz-library",
+                JSON.stringify({ kind: "content", id: b.id }),
+              );
+              e.dataTransfer.effectAllowed = "copy";
+              document.body.classList.add("canvas-library-dragging");
+            }}
+            onDragEnd={() =>
+              document.body.classList.remove("canvas-library-dragging")
+            }
+          >
             <BlockThumbnail id={b.id} />
             <button
-              onClick={() => {setSelected(b.id);setPreviewProps({});}}
+              onClick={() => {
+                setSelected(b.id);
+                setPreviewProps({});
+              }}
               aria-label={`Preview ${b.name}`}
             >
               <strong>{b.name}</strong>
@@ -566,11 +711,25 @@ export function ContentLibrary({
         >
           <div className="block-detail">
             <p>{contentBlocks.find((b) => b.id === selected)!.description}</p>
-            {capabilityNotes[selected]&&<p className="muted">{capabilityNotes[selected]}</p>}
-            <div className="component-playground"><LiveBlock key={selected} id={selected} settings={JSON.stringify(previewProps)} /></div>
+            {capabilityNotes[selected] && (
+              <p className="muted">{capabilityNotes[selected]}</p>
+            )}
+            <div className="component-playground">
+              <LiveBlock
+                key={selected}
+                id={selected}
+                settings={JSON.stringify(previewProps)}
+              />
+            </div>
             <div className="preview-settings">
               <h3>Settings</h3>
-              {blockFields(selected).map(f=><label key={f.name}>{f.label}{f.options.length ? <select value={scalar(previewProps[f.name]??f.defaultValue)} onChange={e=>setPreviewProps(p=>({...p,[f.name]:e.target.value}))}>{f.options.map(x=><option key={x}>{x}</option>)}</select> : typeof f.defaultValue==='boolean' ? <BuilderToggle label={f.label} checked={Boolean(previewProps[f.name]??f.defaultValue)} onChange={v=>setPreviewProps(p=>({...p,[f.name]:v}))}/> : <input type={f.numeric?'number':'text'} min={f.min} max={f.max} value={scalar(previewProps[f.name]??f.defaultValue)} onChange={e=>setPreviewProps(p=>({...p,[f.name]:f.numeric?Math.min(f.max??Infinity,Math.max(f.min??-Infinity,Number(e.target.value))):e.target.value}))}/>}</label>)}
+              <PropertyControls
+                id={selected}
+                values={previewProps}
+                onChange={(name, value) =>
+                  setPreviewProps((p) => ({ ...p, [name]: value }))
+                }
+              />
             </div>
             <p className="muted">
               Try the controls above. Insert this utility on your page, then
@@ -581,11 +740,47 @@ export function ContentLibrary({
               disabled={!editor}
               onClick={() => {
                 if (!editor) return;
+                if (canvasMode) {
+                  const area =
+                      editor.Canvas.getElement().getBoundingClientRect(),
+                    point = canvasPoint(
+                      editor,
+                      area.left + area.width * 0.6,
+                      area.top + area.height * 0.35,
+                    );
+                  const frame = addCanvasObject(
+                    editor,
+                    {
+                      type: "monz-content-block",
+                      name: contentBlocks.find((b) => b.id === selected)!.name,
+                      attributes: {
+                        "data-content-block": selected,
+                        "data-block-version": "1",
+                        "data-block-instance": crypto.randomUUID(),
+                        "data-block-props": JSON.stringify(previewProps),
+                      },
+                      components: [],
+                    },
+                    point.x,
+                    point.y,
+                  );
+                  editor.select(frame.getComponent().components().at(0));
+                  setSelected(null);
+                  onInserted();
+                  return;
+                }
                 const current = editor.getSelected();
-                const parent = insertInto || (insertInto === null ? editor.Pages.getSelected()?.getMainComponent() : current?.parent() || editor.getWrapper());
-                const at = insertInto !== undefined ? undefined : current
-                  ? parent?.components().indexOf(current)
-                  : undefined;
+                const parent =
+                  insertInto ||
+                  (insertInto === null
+                    ? editor.Pages.getSelected()?.getMainComponent()
+                    : current?.parent() || editor.getWrapper());
+                const at =
+                  insertInto !== undefined
+                    ? undefined
+                    : current
+                      ? parent?.components().indexOf(current)
+                      : undefined;
                 const block = parent?.append(
                   {
                     type: "monz-content-block",
@@ -605,8 +800,9 @@ export function ContentLibrary({
                 onInserted();
               }}
             >
-              Insert block{" "}
-              {editor?.getSelected() ? "after selection" : "at page end"}
+              {canvasMode
+                ? "Add to canvas"
+                : `Insert block ${editor?.getSelected() ? "after selection" : "at page end"}`}
             </button>
           </div>
         </Modal>
