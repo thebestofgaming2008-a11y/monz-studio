@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-11",
+  "scope": "Storefront v3 development theme previews",
+  "policy": "Pexels assets are admitted only to the private development preview until redistribution inside reusable themes and customer exports is confirmed in writing or the assets are replaced. CC0 assets are cleared for all four distribution paths. Customer-site publication remains disabled for unresolved assets.",
+  "licenses": {
+    "pexels": {
+      "name": "Pexels License",
+      "url": "https://www.pexels.com/license/",
+      "attributionRequired": false,
+      "developmentPreview": "allowed",
+      "builderBundling": "review-required",
+      "reusableTheme": "review-required",
+      "customerExport": "review-required",
+      "publishedCommercialSite": "allowed when used as part of a completed website; standalone redistribution remains prohibited"
+    },
+    "cc0": {
+      "name": "CC0 1.0 Universal",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "attributionRequired": false,
+      "developmentPreview": "allowed",
+      "builderBundling": "allowed",
+      "reusableTheme": "allowed",
+      "customerExport": "allowed",
+      "publishedCommercialSite": "allowed"
+    }
+  },
+  "assets": [
+    {"path":"public/storefront-v3-assets/form-field/01.jpg","source":"https://www.pexels.com/photo/37704838/","creator":"Daniel & Hannah Snipes","license":"pexels"},
+    {"path":"public/storefront-v3-assets/form-field/02.jpg","source":"https://stocksnap.io/photo/fabric-texture-D03EE022F0","creator":"Leeroy","license":"cc0"},
+    {"path":"public/storefront-v3-assets/form-field/03.jpg","source":"https://www.pexels.com/photo/38446652/","creator":"Taiye Salawu","license":"pexels"},
+    {"path":"public/storefront-v3-assets/form-field/04.jpg","source":"https://www.pexels.com/photo/28994265/","creator":"DISPLACED BY DESIGN CLOTHING","license":"pexels"},
+    {"path":"public/storefront-v3-assets/still-form/01.jpg","source":"https://www.pexels.com/photo/7796499/","creator":"Alesia Kozik","license":"pexels"},
+    {"path":"public/storefront-v3-assets/still-form/02.jpg","source":"https://www.pexels.com/photo/7795763/","creator":"Alesia Kozik","license":"pexels"},
+    {"path":"public/storefront-v3-assets/still-form/03.jpg","source":"https://www.pexels.com/photo/10819535/","creator":"Olga Volkovitskaia","license":"pexels"},
+    {"path":"public/storefront-v3-assets/still-form/04.jpg","source":"https://www.pexels.com/photo/14438178/","creator":"ANVA Marketing","license":"pexels"},
+    {"path":"public/storefront-v3-assets/room-object/01.jpg","source":"https://www.pexels.com/photo/8123029/","creator":"Faruk Tokluoğlu","license":"pexels"},
+    {"path":"public/storefront-v3-assets/room-object/02.jpg","source":"https://www.pexels.com/photo/20437635/","creator":"Gül Işık","license":"pexels"},
+    {"path":"public/storefront-v3-assets/room-object/03.jpg","source":"https://www.pexels.com/photo/13806230/","creator":"Nicholas Derio Palacios","license":"pexels"},
+    {"path":"public/storefront-v3-assets/room-object/04.jpg","source":"https://www.pexels.com/photo/10780943/","creator":"Yusuf P","license":"pexels"},
+    {"path":"public/storefront-v3-assets/daily-ritual/01.jpg","source":"https://www.pexels.com/photo/28678822/","creator":"Abdus Salam","license":"pexels"},
+    {"path":"public/storefront-v3-assets/daily-ritual/02.jpg","source":"https://www.pexels.com/photo/34079/","creator":"Negative Space","license":"pexels"},
+    {"path":"public/storefront-v3-assets/daily-ritual/03.jpg","source":"https://www.pexels.com/photo/7541875/","creator":"bacho nadiradze","license":"pexels"},
+    {"path":"public/storefront-v3-assets/daily-ritual/04.jpg","source":"https://www.pexels.com/photo/11505588/","creator":"Towfiqu barbhuiya","license":"pexels"},
+    {"path":"public/storefront-v3-assets/northline-supply/01.jpg","source":"https://www.pexels.com/photo/7010129/","creator":"Tima Miroshnichenko","license":"pexels"},
+    {"path":"public/storefront-v3-assets/northline-supply/02.jpg","source":"https://www.pexels.com/photo/10433248/","creator":"Ron Lach","license":"pexels"},
+    {"path":"public/storefront-v3-assets/northline-supply/03.jpg","source":"https://www.pexels.com/photo/9186223/","creator":"Timur Weber","license":"pexels"},
+    {"path":"public/storefront-v3-assets/northline-supply/04.jpg","source":"https://www.pexels.com/photo/6271505/","creator":"Uriel Mont","license":"pexels"},
+    {"path":"public/storefront-v3-assets/arc-alloy/01.jpg","source":"https://www.pexels.com/photo/29502931/","creator":"Yusuf Çelik","license":"pexels"},
+    {"path":"public/storefront-v3-assets/arc-alloy/02.jpg","source":"https://www.pexels.com/photo/12194264/","creator":"Melike B","license":"pexels"},
+    {"path":"public/storefront-v3-assets/arc-alloy/03.jpg","source":"https://www.pexels.com/photo/36726310/","creator":"Tamjid Alam","license":"pexels"},
+    {"path":"public/storefront-v3-assets/arc-alloy/04.jpg","source":"https://stocksnap.io/photo/wedding-rings-C1ZAW5IMSC","creator":"Birch Landing Home","license":"cc0"},
+    {"path":"public/storefront-v3-assets/motion-practice/01.jpg","source":"https://www.pexels.com/photo/7187881/","creator":"RDNE Stock project","license":"pexels"},
+    {"path":"public/storefront-v3-assets/motion-practice/02.jpg","source":"https://www.pexels.com/photo/17092538/","creator":"Marta Nogueira","license":"pexels"},
+    {"path":"public/storefront-v3-assets/motion-practice/03.jpg","source":"https://www.pexels.com/photo/13197590/","creator":"Joshua Brown","license":"pexels"},
+    {"path":"public/storefront-v3-assets/motion-practice/04.jpg","source":"https://www.pexels.com/photo/7187871/","creator":"RDNE Stock project","license":"pexels"},
+    {"path":"public/storefront-v3-assets/made-nearby/01.jpg","source":"https://www.pexels.com/photo/34248158/","creator":"Nurgül Kelebek","license":"pexels"},
+    {"path":"public/storefront-v3-assets/made-nearby/02.jpg","source":"https://www.pexels.com/photo/18688173/","creator":"Esma Atak","license":"pexels"},
+    {"path":"public/storefront-v3-assets/made-nearby/03.jpg","source":"https://www.pexels.com/photo/20304752/","creator":"Евгений Шухман","license":"pexels"},
+    {"path":"public/storefront-v3-assets/made-nearby/04.jpg","source":"https://www.pexels.com/photo/37827259/","creator":"Onur Burak Akın","license":"pexels"}
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "deployment": "fortunate-gopher-373",
+  "timestamp": "2026-11-10T18:00:33.905Z",
+  "authTest": "CLI identity simulation; not browser OAuth",
+  "checks": [
+    "snapshot write/read exact match",
+    "idempotent retry retained revision 1",
+    "unauthenticated read rejected",
+    "private snapshot absent from public rendering",
+    "temporary site deleted",
+    "existing sites unchanged"
+  ],
+  "existingSitesUnchanged": true
+}
