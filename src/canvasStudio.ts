@@ -320,6 +320,13 @@ export function installCanvasStudio(
     const text = data.getData("text/plain");
     const imageUrl = data.getData("application/monz-image");
     const library = data.getData("application/monz-library");
+    // Library drags originate in On canvas. A frame underneath the pointer
+    // must not change the destination to the shared page tree.
+    if (library && frame) {
+      x += Number(frame.get("x") || 0);
+      y += Number(frame.get("y") || 0);
+      frame = undefined;
+    }
     const insert = (component: object) => {
       if (frame) {
         editor.getModel().setCurrentFrame(frame.view);
@@ -551,6 +558,21 @@ export function installCanvasStudio(
             e.clientY + doc.documentElement.scrollTop,
           );
         };
+        // Intercept library gestures before GrapesJS' document-level HTML
+        // importer can insert an empty native drop target into the page.
+        const libraryDrag = (e: DragEvent) => {
+          if (!e.dataTransfer?.types.includes("application/monz-library")) return;
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          if (e.type === "drop") drop(e);
+        };
+        const view = doc.defaultView;
+        for (const type of ["dragenter", "dragover", "drop"])
+          view?.addEventListener(type, libraryDrag as EventListener, true);
+        disposers.push(() => {
+          for (const type of ["dragenter", "dragover", "drop"])
+            view?.removeEventListener(type, libraryDrag as EventListener, true);
+        });
         let lastPoint = { x: 32, y: 32 };
         const remember = (e: PointerEvent) => {
           lastPoint = {
